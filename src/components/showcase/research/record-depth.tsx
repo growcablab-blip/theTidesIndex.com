@@ -309,7 +309,23 @@ export function Disagreements({ disagreements }: { disagreements: readonly Disag
                   {d.plainLanguageText}
                 </p>
               )}
-              {d.positions.length === 0 ? null : (
+              {/*
+               * Simple reading again, and the same rule: say what is withheld
+               * rather than show a list with the content missing from it. A
+               * disagreement about an amount states amounts in its positions,
+               * so in simple mode every position arrives without its text and
+               * the list would read as a column of source names.
+               */}
+              {d.positions.length > 0 && d.positions.every((p) => p.positionText === null) ? (
+                <p className="mt-5 text-sm leading-relaxed text-[var(--sx-soft)]">
+                  {d.positions.length === 1
+                    ? 'One source takes a position here.'
+                    : `${String(d.positions.length)} sources take different positions here.`}{' '}
+                  What each one states is an amount, so it is shown at practitioner depth rather
+                  than on this page. The disagreement itself is recorded either way.
+                </p>
+              ) : null}
+              {d.positions.length === 0 || d.positions.every((p) => p.positionText === null) ? null : (
                 <ul className="mt-6 space-y-4 border-t border-[var(--sx-line)] pt-5">
                   {d.positions.map((p) => (
                     <li key={p.id}>

@@ -90,8 +90,8 @@ as open questions in the audit, section 13.
 | 2 | Fix public-site defects | **done** |
 | 3 | Guide card scientific reconciliation | **done** |
 | 4 | Complete the canonical compound page | **done** |
-| 5 | Simple versus practitioner depth | in progress |
-| 6 | Full protocol comparison | not started |
+| 5 | Simple versus practitioner depth | **done** |
+| 6 | Full protocol comparison | in progress |
 | 7 | Practitioner quick reference | not started |
 | 8 | Content completeness across the index | not started |
 | 9 | LaValle / Campbell / Tremblay coverage | not started |
@@ -208,6 +208,36 @@ tests hold that: withheld dose arms, withheld dose context and withheld
 disagreement positions each leave no trace while the rest of the section still
 reads.
 
+### Phase 5 — simple versus practitioner depth (7 December 2026)
+
+Simple reading is a boundary, not a subset with holes in it. Three places
+where it read as a hole are now stated boundaries:
+
+- **Reported protocols.** Every protocol in this library carries
+  `patient_visibility = false`, so the simple query returns nothing while the
+  practitioner count is nine. The section printed one sentence pointing at the
+  other depth. It now states how many source-reported regimens are held, that
+  each is attributed and compared rather than merged, and why the amounts are
+  not on this page.
+- **Opening figures.** The regimen count is shown at both depths. How many
+  sources report a regimen is a fact about the record, not a regimen.
+- **Disagreement positions.** In simple mode every position arrives without its
+  text, so the list read as a column of source names. It now says how many
+  sources take different positions and why the positions themselves are at
+  practitioner depth.
+
+A test holds the display-side half of the dose guarantee: a simple-mode render
+prints no amount even when handed a practitioner protocol, which the query
+should never do.
+
+**Open decision for the owner.** `docs/OWNER_DECISIONS.md` §4 records that a
+patient should see "that named sources describe regimens, what those regimens
+were aiming at, in whom, and by which route", and asks Ian to confirm if he
+meant something stronger. The seed sets `patient_visibility = false` on every
+protocol with a hard-coded literal, so the stronger reading is what ships. Not
+changed here: it is an editorial decision about what patients see, and the
+repository records it as an open question rather than a settled one.
+
 ---
 
 ## 6 · BASELINE TEST RESULTS
@@ -249,6 +279,7 @@ Acquisition queue in `docs/V1_SOURCE_ACQUISITION.md`. The pre-existing queue in
 |---|---|---|---|
 | B-1 | KPV card panel conflicts with the only held KPV source on route and frequency | Decide whether the card is wrong, the extract is wrong, or a second source exists | Recorded in `docs/V1_GUIDE_PROTOCOL_RECONCILIATION.md`; neither side changed |
 | B-5 | Four published card compounds have no record: tirzepatide, SS-31, NAD+, 5-Amino-1MQ | Approve source acquisition, and decide how the two non-peptides are classed | Those panels link nowhere; the cards still serve |
+| B-6 | `patient_visibility` is false on every protocol, so simple mode shows no regimen at all | Confirm or reverse, as `docs/OWNER_DECISIONS.md` §4 asks | Simple mode states the count and the boundary instead of showing an empty section |
 | B-2 | No human scientific review has been recorded on any compound | Decide whether owner-authorised publication remains the only route | Records are published and labelled "Human review: not yet", as the 24 September amendment permits |
 | B-3 | Research-service URL and liveness unknown | Supply the Railway preview URL | Work proceeds against the local PGlite database |
 | B-4 | 95 sources at abstract level | Purchase decision, already answered in principle (D-05): sources are obtained when named specifically | Claims are limited to what the abstract supports, and say so |

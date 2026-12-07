@@ -401,9 +401,14 @@ export function CompoundProfile({
               label="Human-evidence findings"
               detail={lanes.human.size === 0 ? 'None recorded' : undefined}
             />
-            {simple ? null : (
-              <Readout value={String(peptide.protocols.length)} label="Reported protocols" />
-            )}
+            {/* The count holds at both depths: how many sources report a
+                regimen is a fact about the record, not a regimen. Simple mode
+                withholds the amounts, not the existence of the sources. */}
+            <Readout
+              value={String(peptide.protocolCountAll)}
+              label="Reported protocols"
+              detail={simple && peptide.protocolCountAll > 0 ? 'Amounts at practitioner depth' : undefined}
+            />{' '}
             <Readout
               value={peptide.lastReviewedAt === null ? 'Not yet' : 'Recorded'}
               label="Human review"
@@ -562,11 +567,40 @@ export function CompoundProfile({
             Tides never averages them into a single dose.
           </p>
           {peptide.protocols.length === 0 ? (
-            <p className="mt-10 text-[var(--sx-soft)]">
-              {simple
-                ? 'Source-reported protocols are shown in the practitioner view.'
-                : 'No source has published a protocol for this compound.'}
-            </p>
+            /*
+             * Simple reading is a boundary, not an empty section.
+             *
+             * In simple mode the query reads a relation with no dosing columns,
+             * and on this library it returns nothing, so the reader would
+             * otherwise meet a heading with a sentence under it pointing
+             * somewhere else. What this index knows and can say here is the
+             * count — how many named sources report a regimen — and why the
+             * amounts are not on this page. Both are true at every depth, and
+             * the count is not a dose.
+             */
+            <div className="mt-10 max-w-[58ch]">
+              {simple && peptide.protocolCountAll > 0 ? (
+                <>
+                  <p className="text-[var(--sx-text)]">
+                    {peptide.protocolCountAll === 1
+                      ? 'One source-reported regimen is held for this compound.'
+                      : `${String(peptide.protocolCountAll)} source-reported regimens are held for this compound.`}{' '}
+                    Each is held in full, attributed to the source that published it, and
+                    compared with the others rather than merged with them.
+                  </p>
+                  <p className="mt-4 text-[var(--sx-soft)]">
+                    The amounts themselves are not shown at this reading depth. They are not
+                    hidden for being uncertain; they are reported practice, and reported practice
+                    read as instruction is the one thing this index will not be. Switch to
+                    practitioner depth above to see each regimen as its source stated it.
+                  </p>
+                </>
+              ) : (
+                <p className="text-[var(--sx-soft)]">
+                  No source held here publishes a regimen for this compound.
+                </p>
+              )}
+            </div>
           ) : (
             <div className="mt-10 grid gap-6 lg:grid-cols-2">
               {peptide.protocols.map((p, i) => (

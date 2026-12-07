@@ -186,7 +186,12 @@ describe('disagreement', () => {
     });
     const out = text(renderToStaticMarkup(<Disagreements disagreements={[suppressed]} />));
     expect(out).toContain('1 recorded disagreement');
-    expect(out).toContain('Practitioner reference');
+    // The reader learns that the sources differ, how many differ, and why the
+    // positions are not printed — not a column of source names with the
+    // content missing from it.
+    expect(out).toContain('2 sources take different positions here');
+    expect(out).toContain('shown at practitioner depth');
+    expect(out).toContain('The disagreement itself is recorded either way');
     expect(out).not.toContain('mcg');
   });
 
