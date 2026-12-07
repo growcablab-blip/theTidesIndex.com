@@ -141,7 +141,10 @@ function GuideCard({ guide }: { guide: ProtocolGuide }) {
             fill
             {...artworkPlaceholder(guide.slug)}
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
-            quality={82}
+            // 90, not 82: 82 is not in `images.qualities`, so Next refused it
+            // and logged a warning on every render of the library. These are
+            // text-dense cards, and 90 is the configured step above.
+            quality={90}
             className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
           />
         </div>

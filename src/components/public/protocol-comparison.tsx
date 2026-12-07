@@ -7,6 +7,15 @@ import {
   type ComparisonGroup,
   type ProtocolFieldComparison,
 } from '@/domain/protocols/protocol-comparison';
+import {
+  evidenceContextLabel as contextLabel,
+  evidenceContextTone as contextTone,
+  fieldStateDetail,
+  fieldStateLabel,
+  type ContextTone as PresentationTone,
+} from '@/domain/presentation/protocol-fields';
+
+export { fieldStateDetail, fieldStateLabel };
 
 /**
  * Source-reported regimens, side by side.
@@ -37,81 +46,25 @@ import {
    Evidence context
    ========================================================================== */
 
-type ContextTone = 'approved' | 'human' | 'reported' | 'preclinical';
-
-/**
- * What kind of thing a regimen is.
- *
- * The single most consequential label in the product. A clinic reading a table
- * of regimens must never take "reported by a practitioner handbook" for
- * "validated in a trial", and the distinction has to be visible on each column
- * rather than inferable from a citation underneath it.
+/*
+ * The wording lives in `@/domain/presentation/protocol-fields` so the showcase
+ * and the research surface cannot describe the same record two ways. Only the
+ * tone-to-class mapping is this surface's own.
  */
-const EVIDENCE_CONTEXT: Readonly<Record<string, { label: string; tone: ContextTone }>> = {
-  approved_label_evidence: { label: 'Approved-label regimen', tone: 'approved' },
-  human_rct: { label: 'Human trial regimen', tone: 'human' },
-  human_controlled_nonrandomized: { label: 'Human trial regimen', tone: 'human' },
-  human_prospective_uncontrolled: { label: 'Human study regimen', tone: 'human' },
-  human_observational: { label: 'Human observational', tone: 'human' },
-  human_case_series: { label: 'Human case series', tone: 'human' },
-  human_case_report: { label: 'Human case report', tone: 'human' },
-  human_pk_pd: { label: 'Human pharmacokinetic study', tone: 'human' },
-  animal_in_vivo: { label: 'Preclinical — animal', tone: 'preclinical' },
-  in_vitro: { label: 'Preclinical — laboratory', tone: 'preclinical' },
-  practitioner_reference: { label: 'Practitioner handbook', tone: 'reported' },
-  expert_commentary: { label: 'Expert commentary', tone: 'reported' },
-  experiential_anecdotal: { label: 'Experiential report', tone: 'reported' },
-  regulatory_reference: { label: 'Regulatory reference', tone: 'approved' },
-  academic_reference: { label: 'Academic reference', tone: 'reported' },
-};
+type ContextTone = PresentationTone;
 
-/**
- * The taxonomy's public label, mapped to the context wording.
- *
- * The protocol shape carries the display label rather than the key, and
- * "Practitioner reference" is the taxonomy's word for a *source type*. What a
- * clinic needs on a regimen is what kind of thing the regimen is, which is not
- * quite the same sentence — so the mapping is by label where the key is not to
- * hand, and falls through to the label itself when it is a type this component
- * has no wording for.
- */
-const BY_LABEL: Readonly<Record<string, string>> = {
-  // The taxonomy's current public labels, exactly as evidence_types.json has
-  // them. When the first human-study regimens arrived these were missing, so a
-  // trial column in the comparison read "Randomised human trial" while the
-  // same record's card read "Human trial regimen" — one regimen, two wordings.
-  'Approved product labelling': 'approved_label_evidence',
-  'Randomised human trial': 'human_rct',
-  'Controlled human study, not randomised': 'human_controlled_nonrandomized',
-  'Uncontrolled human study': 'human_prospective_uncontrolled',
-  'Human observational study': 'human_observational',
-  'Human case series': 'human_case_series',
-  'Human case report': 'human_case_report',
-  'Human pharmacokinetic study': 'human_pk_pd',
-  'Animal study': 'animal_in_vivo',
-  'Laboratory (in vitro) study': 'in_vitro',
-  'Practitioner reference': 'practitioner_reference',
-  'Expert commentary': 'expert_commentary',
-  'Experiential report': 'experiential_anecdotal',
-  'Academic reference': 'academic_reference',
-  // Older wordings, kept so a stale label still maps.
-  'Approved label': 'approved_label_evidence',
-  'Approved-label evidence': 'approved_label_evidence',
-  'Randomised controlled trial': 'human_rct',
-  'Human pharmacokinetics': 'human_pk_pd',
-};
+export function evidenceContextLabel(evidenceTypeLabel: string, evidenceTypeKey?: string): string {
+  return contextLabel(evidenceTypeLabel, evidenceTypeKey);
+}
 
 function contextFor(
   evidenceTypeLabel: string,
   evidenceTypeKey?: string,
 ): { label: string; tone: ContextTone } {
-  const key = evidenceTypeKey ?? BY_LABEL[evidenceTypeLabel];
-  if (key !== undefined && key in EVIDENCE_CONTEXT) return EVIDENCE_CONTEXT[key]!;
-  return { label: evidenceTypeLabel, tone: 'reported' };
-}
-
-export function evidenceContextLabel(evidenceTypeLabel: string, evidenceTypeKey?: string): string {
-  return contextFor(evidenceTypeLabel, evidenceTypeKey).label;
+  return {
+    label: contextLabel(evidenceTypeLabel, evidenceTypeKey),
+    tone: contextTone(evidenceTypeLabel, evidenceTypeKey),
+  };
 }
 
 /** The key where the record carries one (library rows do; compound-page rows do not). */
@@ -181,26 +134,6 @@ const GROUP_LABEL: Readonly<Record<ComparisonGroup, string>> = {
   safety: 'Monitoring, cautions and standing',
 };
 
-/** The row label for a field's state. Words carry the meaning; the mark repeats it. */
-export function fieldStateLabel(
-  comparison: Pick<ProtocolFieldComparison, 'state' | 'acrossSources'>,
-): string {
-  switch (comparison.state) {
-    case 'difference':
-      return 'Difference between sources';
-    case 'variation':
-      return 'Within-source variation';
-    case 'agreement':
-      return comparison.acrossSources
-        ? 'Agreement between sources'
-        : 'Agreement within one source’s records';
-    case 'single':
-      return 'Reported by one source only';
-    default:
-      return 'Not reported by any source';
-  }
-}
-
 /**
  * The mark beside each state. Always beside a word, never alone.
  *
@@ -258,28 +191,6 @@ const STATE_TEXT: Readonly<Record<FieldState, string>> = {
   single: 'text-slate',
   none: 'text-slate',
 };
-
-/** The line under a state label: counts only, never a value. */
-export function fieldStateDetail(comparison: ProtocolFieldComparison): string | null {
-  const { state, total, reportedCount, wordings, reportingSourceCount, sourcesWithVariation } = comparison;
-  const of = `${String(reportedCount)} of ${String(total)}`;
-  switch (state) {
-    case 'difference':
-      return [
-        `${String(wordings.length)} distinct wordings from ${String(reportingSourceCount)} sources`,
-        `reported by ${of}`,
-        ...(sourcesWithVariation.length > 0 ? [`also varies within ${sourcesWithVariation.join(', ')}`] : []),
-      ].join(' · ');
-    case 'variation':
-      return `${String(wordings.length)} wordings, all from ${sourcesWithVariation[0] ?? 'one source'} · reported by ${of}`;
-    case 'agreement':
-      return `Reported alike by ${of}`;
-    case 'single':
-      return `Reported by 1 of ${String(total)} · nothing to compare it with`;
-    default:
-      return null;
-  }
-}
 
 function StateMark({ comparison }: { comparison: ProtocolFieldComparison }) {
   const { state } = comparison;

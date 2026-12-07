@@ -91,8 +91,8 @@ as open questions in the audit, section 13.
 | 3 | Guide card scientific reconciliation | **done** |
 | 4 | Complete the canonical compound page | **done** |
 | 5 | Simple versus practitioner depth | **done** |
-| 6 | Full protocol comparison | in progress |
-| 7 | Practitioner quick reference | not started |
+| 6 | Full protocol comparison | **done** |
+| 7 | Practitioner quick reference | in progress |
 | 8 | Content completeness across the index | not started |
 | 9 | LaValle / Campbell / Tremblay coverage | not started |
 | 10 | Combinations and stacks | not started |
@@ -237,6 +237,34 @@ meant something stronger. The seed sets `patient_visibility = false` on every
 protocol with a hard-coded literal, so the stronger reading is what ships. Not
 changed here: it is an editorial decision about what patients see, and the
 repository records it as an open question rather than a settled one.
+
+### Phase 6 — full protocol comparison (7 December 2026)
+
+The research surface's comparison is now on the public page, with the logic
+untouched: `compareProtocols` for the prose summary, `compareProtocolFields`
+for the matrix, and the tests behind both unchanged. Only the type, the colour
+and the shape on screen are new.
+
+- `src/domain/presentation/protocol-fields.ts` now holds the wording both
+  surfaces use — the kind of record a regimen is, and the label and detail line
+  for a field's state. It was inside the research component, which meant the
+  showcase would have had to copy it, and a regimen described as "Human trial
+  regimen" on one page and "Randomised human trial" on another is one record
+  read as two. The research component re-exports from it, so nothing that
+  imported those helpers changed.
+- `src/components/showcase/research/protocol-comparison.tsx` renders the
+  grouped summary (agreed / differ / unstated, each point labelled with the
+  kind of record it is about) and the field matrix, with a legend that states
+  the rules rather than assuming them.
+- Tests hold the two rules across the move: a trial regimen and a handbook
+  regimen never pool into one statement, columns carry no rank, a wording
+  letter is an index and not a score, nothing is converted, and silence is not
+  disagreement. A ninth test holds that simple depth compares no dose-bearing
+  field even if it is ever reached.
+
+Also fixed: the guide library asked `next/image` for quality 82, which is not
+in `images.qualities`, so Next refused it and logged a warning on every render.
+These are text-dense cards; they now ask for 90, the configured step above.
 
 ---
 

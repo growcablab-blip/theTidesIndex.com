@@ -10,6 +10,7 @@ import {
   type PageReference,
 } from '@/domain/presentation/page-references';
 import { rankProse } from '@/domain/presentation/prose';
+import { ProtocolComparison } from './protocol-comparison';
 import {
   Disagreements,
   Identity,
@@ -349,6 +350,18 @@ export function CompoundProfile({
   const pathway = resolvePathway(peptide.slug, peptide.claims);
   const pathwayHuman = pathwayHasHumanEvidence(pathway);
 
+  /*
+   * The comparison reads fields that exist only on the practitioner shape. In
+   * simple mode the query returns records from a relation that has no such
+   * columns, so there is nothing to compare and the section does not render —
+   * which is also why the assertion below is safe: it is reached only on the
+   * practitioner path, and the comparison itself filters to non-dosing fields
+   * if it is ever reached on the other one.
+   */
+  const comparable: readonly PractitionerProtocol[] = simple
+    ? []
+    : (peptide.protocols as readonly PractitionerProtocol[]);
+
   // The whole page's sources, collected once. Counted from the same records
   // every section above is drawn from, so the list cannot drift from them.
   const references = collectPageReferences(peptide.claims, peptide.protocols);
@@ -615,6 +628,9 @@ export function CompoundProfile({
           )}
         </div>
       </section>
+
+      {/* The regimens read across, not down ------------------------------- */}
+      <ProtocolComparison protocols={comparable} simple={simple} />
 
       {/* Safety and open questions --------------------------------------- */}
       {safety.length === 0 && peptide.gaps.length === 0 ? null : (
