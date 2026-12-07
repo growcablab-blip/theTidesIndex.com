@@ -101,7 +101,18 @@ export const PROTOCOL_GUIDES: readonly ProtocolGuide[] = [
     title: 'GH-Axis & Body Recomposition',
     focus: 'Body recomposition · immune support',
     compounds: ['Tesamorelin', 'Sermorelin', 'CJC-1295 (no DAC)', 'Ipamorelin', 'Thymosin Alpha-1'],
-    compoundSlugs: ['tesamorelin', 'sermorelin', 'cjc-1295', 'ipamorelin', 'thymosin-alpha-1'],
+    /*
+     * 'CJC-1295 (no DAC)' resolves to `mod-grf-1-29`, not `cjc-1295`.
+     *
+     * The register holds "CJC-1295 without DAC" as a common misnomer of
+     * Modified GRF (1-29), and says on both records that evidence must not
+     * cross between the two: the originator's CJC-1295 is the albumin-binding
+     * molecule, and a product sold under that name was analysed and found to
+     * be the 29-residue peptide. The guide used to point at `cjc-1295`, so a
+     * reader following the card's no-DAC panel landed on the DAC record.
+     * Found by `npm run qa:guide-reconciliation`.
+     */
+    compoundSlugs: ['tesamorelin', 'sermorelin', 'mod-grf-1-29', 'ipamorelin', 'thymosin-alpha-1'],
     description:
       'A research-focused protocol framework exploring GH-axis support, body recomposition pathways and immune support.',
     state: 'ready',

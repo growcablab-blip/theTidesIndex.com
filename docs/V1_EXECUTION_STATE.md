@@ -88,8 +88,8 @@ as open questions in the audit, section 13.
 | 0 | Preflight and safety | **done** |
 | 1 | Document and stabilise the current product | **done** |
 | 2 | Fix public-site defects | **done** |
-| 3 | Guide card scientific reconciliation | in progress |
-| 4 | Complete the canonical compound page | not started |
+| 3 | Guide card scientific reconciliation | **done** |
+| 4 | Complete the canonical compound page | in progress |
 | 5 | Simple versus practitioner depth | not started |
 | 6 | Full protocol comparison | not started |
 | 7 | Practitioner quick reference | not started |
@@ -157,6 +157,30 @@ as open questions in the audit, section 13.
   source listed once with what the page uses it for. Statements and reported
   protocols are counted apart, never summed.
 
+### Phase 3 — guide card reconciliation (7 December 2026)
+
+- `scripts/qa/guide-reconciliation.ts` (`npm run qa:guide-reconciliation`)
+  holds the hand-written register of every operational value printed on the
+  seven published cards, verifies it against the seed packets, and generates
+  `docs/V1_GUIDE_PROTOCOL_RECONCILIATION.md`. Neither side is derived from the
+  other: the card values were read off the artwork by eye.
+- 56 printed values reconciled: 21 exact source matches, 9 inside a
+  source-stated range, 3 partial, 14 Tides-created frameworks, 5 with no source
+  held, 3 conflicts, 1 not applicable.
+- Every dose, concentration, volume and U-100 figure on all seven cards
+  recomputed. All internally consistent, the recovery card's combined 42 U draw
+  included.
+- **Conflict found:** the KPV panel prints 500 mcg subcutaneously once daily;
+  the only held KPV record states 500 mcg orally, twice daily.
+- **Defect found and fixed:** the GH-axis card's "CJC-1295 (no DAC)" panel was
+  routed to `cjc-1295`, the molecule with DAC. The register holds that name as
+  a common misnomer of Modified GRF (1-29) and states on both records that
+  evidence must not cross between them. Now routed to `mod-grf-1-29`, with a
+  test that holds the line, and a second test recording why the
+  Kisspeptin-10 panel is deliberately not linked at all.
+- **Four card compounds have no record:** tirzepatide, SS-31, NAD+ (injectable
+  and nasal) and 5-Amino-1MQ. Two are not peptides. Added to the gaps below.
+
 ---
 
 ## 6 · BASELINE TEST RESULTS
@@ -196,7 +220,8 @@ Acquisition queue in `docs/V1_SOURCE_ACQUISITION.md`. The pre-existing queue in
 
 | # | Blocker | Owner action needed | Workaround in use |
 |---|---|---|---|
-| B-1 | Guide artwork may state amounts the evidence system has not gated | Confirm whether the cards' operational values were derived from held sources | Phase 3 builds a reconciliation register rather than changing either side |
+| B-1 | KPV card panel conflicts with the only held KPV source on route and frequency | Decide whether the card is wrong, the extract is wrong, or a second source exists | Recorded in `docs/V1_GUIDE_PROTOCOL_RECONCILIATION.md`; neither side changed |
+| B-5 | Four published card compounds have no record: tirzepatide, SS-31, NAD+, 5-Amino-1MQ | Approve source acquisition, and decide how the two non-peptides are classed | Those panels link nowhere; the cards still serve |
 | B-2 | No human scientific review has been recorded on any compound | Decide whether owner-authorised publication remains the only route | Records are published and labelled "Human review: not yet", as the 24 September amendment permits |
 | B-3 | Research-service URL and liveness unknown | Supply the Railway preview URL | Work proceeds against the local PGlite database |
 | B-4 | 95 sources at abstract level | Purchase decision, already answered in principle (D-05): sources are obtained when named specifically | Claims are limited to what the abstract supports, and say so |

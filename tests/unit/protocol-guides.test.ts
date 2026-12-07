@@ -63,6 +63,34 @@ describe('protocol guide register', () => {
     expect(guideBySlug('recovery-protocol')?.compounds).toEqual(['BPC-157', 'TB-500', 'GHK-Cu', 'KPV']);
   });
 
+  /*
+   * The conflation the compound register exists to refuse, in the one place
+   * the register's own rule cannot reach: a guide card prints a compound name,
+   * and the slug beside it decides which record a reader is sent to.
+   *
+   * "CJC-1295 no DAC" is a common misnomer of Modified GRF (1-29). Pointing it
+   * at `cjc-1295` sends a reader to the albumin-binding molecule, whose
+   * evidence both records say must not cross to the other.
+   */
+  it('sends the GH-axis card’s no-DAC panel to Modified GRF (1-29), never to CJC-1295', () => {
+    const guide = guideBySlug('gh-axis-protocol');
+    expect(guide?.compounds).toContain('CJC-1295 (no DAC)');
+    expect(guide?.compoundSlugs).toContain('mod-grf-1-29');
+    expect(guide?.compoundSlugs).not.toContain('cjc-1295');
+  });
+
+  /*
+   * The reverse case, and the reason it is not a bug. The sexual/reproductive
+   * card prints "Kisspeptin-10"; the index holds "Kisspeptin" and records that
+   * its source does not say which member of the family it means. Linking the
+   * two would assert an identity no held source establishes.
+   */
+  it('does not link the Kisspeptin-10 panel to the kisspeptin record', () => {
+    const guide = guideBySlug('sexual-reproductive-protocol');
+    expect(guide?.compounds).toContain('Kisspeptin-10');
+    expect(guide?.compoundSlugs).not.toContain('kisspeptin');
+  });
+
   it('never marks a guide ready without its artwork file', () => {
     for (const guide of PROTOCOL_GUIDES) {
       if (guide.state !== 'ready') continue;
