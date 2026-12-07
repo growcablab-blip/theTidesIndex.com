@@ -4,6 +4,11 @@ import type { ReadingMode } from '@/domain/presentation/reading-mode';
 import type { PeptidePage, PublicClaim } from '@/server/public/queries';
 import type { Citation, PractitionerProtocol, SimpleProtocol } from '@/server/public/shapes';
 import { pathwayHasHumanEvidence, resolvePathway } from '@/domain/presentation/mechanism-pathway';
+import {
+  collectPageReferences,
+  useSentence,
+  type PageReference,
+} from '@/domain/presentation/page-references';
 import { rankProse } from '@/domain/presentation/prose';
 
 /**
@@ -115,6 +120,47 @@ function Sources({ citations, label }: { citations: readonly Citation[]; label?:
         ))}
       </ul>
     </details>
+  );
+}
+
+/**
+ * One entry in the page-level reference list.
+ *
+ * Deliberately plainer than the per-section drawers: this list is read down,
+ * not opened, so each line carries the source, what the page uses it for, and
+ * where in it the page looked.
+ */
+function ReferenceEntry({ reference }: { reference: PageReference }) {
+  const { citation, use } = reference;
+  const byline = [citation.authors[0] ?? null, citation.year === null ? null : String(citation.year)]
+    .filter((v): v is string => v !== null)
+    .join(' · ');
+  return (
+    <li className="border-t border-[var(--sx-line)] py-5 first:border-t-0 first:pt-0">
+      <Link
+        href={`/research/sources/${citation.sourceKey}`}
+        className="text-[0.9375rem] leading-snug text-[var(--sx-text)] underline decoration-[var(--sx-line-strong)] underline-offset-4 transition-colors hover:text-[var(--sx-cyan-soft)]"
+      >
+        {citation.sourceTitle}
+      </Link>
+      {byline === '' ? null : (
+        <span className="mt-1 block text-sm text-[var(--sx-faint)]">{byline}</span>
+      )}
+      <span className="mt-2 block text-sm leading-relaxed text-[var(--sx-soft)]">
+        {useSentence(use)}
+      </span>
+      {use.locators.length === 0 ? null : (
+        <span className="sx-mono mt-2 block text-[0.6875rem] leading-relaxed tracking-[0.06em] text-[var(--sx-faint)]">
+          {use.locators.join(' · ')}
+        </span>
+      )}
+      {citation.isCitable ? null : (
+        <span className="mt-2 block text-sm leading-relaxed text-[var(--sx-soft)]">
+          The copy held of this source is partial or awaiting replacement, so statements are not
+          rested on it.
+        </span>
+      )}
+    </li>
   );
 }
 
@@ -295,6 +341,11 @@ export function CompoundProfile({
 
   const pathway = resolvePathway(peptide.slug, peptide.claims);
   const pathwayHuman = pathwayHasHumanEvidence(pathway);
+
+  // The whole page's sources, collected once. Counted from the same records
+  // every section above is drawn from, so the list cannot drift from them.
+  const references = collectPageReferences(peptide.claims, peptide.protocols);
+  const referenceCount = references.reduce((n, g) => n + g.references.length, 0);
 
   const allCitations = (claims: readonly PublicClaim[]): Citation[] => {
     const seen = new Map<string, Citation>();
@@ -586,6 +637,47 @@ export function CompoundProfile({
                 ))}
               </ul>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* References ------------------------------------------------------ */}
+      {referenceCount === 0 ? null : (
+        <section className="sx-section" aria-labelledby="references-title">
+          <div className="sx-wrap">
+            <p className="sx-kicker">References</p>
+            <h2 id="references-title" className="sx-h2 mt-5">
+              Everything this page <span className="sx-glow-text">rests on.</span>
+            </h2>
+            <p className="sx-lede mt-6 max-w-[58ch]">
+              {referenceCount === 1
+                ? 'One source stands behind this record.'
+                : `${String(referenceCount)} sources stand behind this record.`}{' '}
+              Each is listed once, with what the page uses it for and where in it the page looked.
+              Follow any of them to its record.
+            </p>
+            <div className="mt-12 space-y-12">
+              {references.map((group) => (
+                <div key={group.typeLabel}>
+                  <h3 className="sx-mono text-[0.6875rem] tracking-[0.14em] text-[var(--sx-faint)] uppercase">
+                    {group.typeLabel}
+                    {' · '}
+                    {group.references.length === 1
+                      ? '1 source'
+                      : `${String(group.references.length)} sources`}
+                  </h3>
+                  <ul className="mt-6 border-t border-[var(--sx-line)] pt-6">
+                    {group.references.map((r) => (
+                      <ReferenceEntry key={r.citation.sourceKey} reference={r} />
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-12 max-w-[58ch] text-sm leading-relaxed text-[var(--sx-faint)]">
+              The Tides Index publishes the record of a source, never the source itself. Each record
+              names the publisher and links out to the work.
+            </p>
           </div>
         </section>
       )}

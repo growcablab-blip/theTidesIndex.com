@@ -86,9 +86,9 @@ as open questions in the audit, section 13.
 | Phase | Name | State |
 |---|---|---|
 | 0 | Preflight and safety | **done** |
-| 1 | Document and stabilise the current product | in progress |
-| 2 | Fix public-site defects | not started |
-| 3 | Guide card scientific reconciliation | not started |
+| 1 | Document and stabilise the current product | **done** |
+| 2 | Fix public-site defects | **done** |
+| 3 | Guide card scientific reconciliation | in progress |
 | 4 | Complete the canonical compound page | not started |
 | 5 | Simple versus practitioner depth | not started |
 | 6 | Full protocol comparison | not started |
@@ -129,6 +129,33 @@ as open questions in the audit, section 13.
   are in `public/guides/`. The Spanish set has no product home.
 - Baseline suite started: lint, typecheck, unit.
 - Live site captured at 1440 and 375; home, guide and compound profile all serve.
+
+### Phase 1 — document and stabilise (7 December 2026)
+
+- `docs/TIDES_UNIFICATION_AUDIT.md` corrected against the repository in
+  section 16, after four of its figures were found wrong on re-check.
+- `docs/PUBLIC_DEPLOYMENT.md` rewritten around the trunk and release-branch
+  model, with the verified-live table for 7 December 2026.
+- `scripts/qa/v1-coverage.ts` (`npm run qa:v1-coverage`) generates
+  `docs/V1_CONTENT_COVERAGE.md` from the seed packets, with no database.
+- `scripts/sources/acquisition-queue.ts` (`npm run sources:queue`) generates
+  `docs/V1_SOURCE_ACQUISITION.md` from `SOURCE_MANIFEST.json`.
+
+### Phase 2 — public-site defects (7 December 2026)
+
+- Hero first paint: the four-second black frame was runtime optimisation of
+  2.4 MB JPEGs. Replaced with committed WebP derivatives at two widths each,
+  plus an inline LQIP per breakpoint. `scripts/showcase/optimise-artwork.ts`
+  (`npm run showcase:optimise`) regenerates both, and the guide artwork blur
+  placeholders with them.
+- Public source links: `/research/sources` and `/research/sources/<key>` now
+  serve on the public surface, in the showcase's own language. The path
+  allowlist admits those two shapes and nothing else under `/research`.
+- Page-level references: every compound page now ends with the whole list of
+  sources it rests on, collected by
+  `src/domain/presentation/page-references.ts`, grouped by source type, each
+  source listed once with what the page uses it for. Statements and reported
+  protocols are counted apart, never summed.
 
 ---
 
