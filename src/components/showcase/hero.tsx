@@ -1,5 +1,5 @@
-import { getImageProps } from 'next/image';
 import { HeroStage } from './hero/hero-stage';
+import { HERO_STILL_LQIP } from './hero/still-lqip';
 
 /**
  * The opening: a human research system, entered through a peptide.
@@ -20,21 +20,57 @@ const PHASES = [
   { key: 'system', label: 'System response' },
 ] as const;
 
+/**
+ * The still, and the thing that paints before it.
+ *
+ * Served as static files rather than through the image optimiser. This is the
+ * page's largest contentful element, and producing it on demand meant the first
+ * visitor after a deploy waited for a half-megabyte JPEG to be transcoded: about
+ * four seconds of black screen on a cold mobile load. The WebP derivatives are
+ * built by `npm run hero:optimise` and committed, so the first request is a file
+ * read.
+ *
+ * Underneath sits a twenty-four-pixel placeholder inlined as a data URI, one per
+ * breakpoint, so the very first paint is the picture's own colours. It costs a
+ * few hundred bytes and is covered as soon as the still decodes.
+ */
 function HeroStill() {
-  const common = { alt: '', sizes: '100vw', quality: 90 } as const;
-  const {
-    props: { srcSet: desktop },
-  } = getImageProps({ ...common, src: '/hero/still-desktop.jpg', width: 2400, height: 1350 });
-  const {
-    props: { srcSet: mobile, ...rest },
-  } = getImageProps({ ...common, src: '/hero/still-mobile.jpg', width: 1170, height: 2532 });
   return (
-    <picture className="sx-hero-still">
-      <source media="(min-width: 820px)" srcSet={desktop} />
-      <source media="(max-width: 819px)" srcSet={mobile} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- decorative; alt="" comes from getImageProps */}
-      <img {...rest} fetchPriority="high" />
-    </picture>
+    <div className="sx-hero-still">
+      <div
+        className="sx-hero-lqip sx-hero-lqip-desktop"
+        style={{ backgroundImage: `url("${HERO_STILL_LQIP.desktop}")` }}
+        aria-hidden="true"
+      />
+      <div
+        className="sx-hero-lqip sx-hero-lqip-mobile"
+        style={{ backgroundImage: `url("${HERO_STILL_LQIP.mobile}")` }}
+        aria-hidden="true"
+      />
+      <picture>
+        <source
+          type="image/webp"
+          media="(min-width: 820px)"
+          sizes="100vw"
+          srcSet="/hero/still-desktop-1600.webp 1600w, /hero/still-desktop.webp 2400w"
+        />
+        <source
+          type="image/webp"
+          media="(max-width: 819px)"
+          sizes="100vw"
+          srcSet="/hero/still-mobile-780.webp 780w, /hero/still-mobile.webp 1170w"
+        />
+        <source media="(min-width: 820px)" srcSet="/hero/still-desktop.jpg" />
+        <img
+          src="/hero/still-mobile.jpg"
+          alt=""
+          width={1170}
+          height={2532}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
+    </div>
   );
 }
 

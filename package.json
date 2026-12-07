@@ -38,6 +38,7 @@
     "evidence:locators": "tsx scripts/evidence/verify-locators.ts",
     "evidence:transcript-locators": "tsx --tsconfig tsconfig.scripts.json scripts/sources/verify-transcript-locators.ts",
     "pdf": "tsx scripts/publishing/build-pdf.ts",
+    "showcase:optimise": "tsx --tsconfig tsconfig.scripts.json scripts/showcase/optimise-artwork.ts",
     "qa:v1-coverage": "tsx --tsconfig tsconfig.scripts.json scripts/qa/v1-coverage.ts",
     "qa:metrics": "tsx scripts/qa/metrics.ts",
     "screenshots": "tsx scripts/qa/screenshots.ts",

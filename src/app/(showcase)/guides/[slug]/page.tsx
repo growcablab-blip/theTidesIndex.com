@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { guideBySlug, guideHref, isGuideReady, PROTOCOL_GUIDES } from '@/domain/showcase/protocol-guides';
+import { artworkPlaceholder } from '@/domain/showcase/guide-artwork';
 import { isExposedCompound, readGuideCompounds, type GuideCompound } from '@/server/public/guide-research';
 
 /**
@@ -110,6 +111,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 height={guide.artwork.height}
                 alt={guide.artwork.alt}
                 priority
+                {...artworkPlaceholder(guide.slug)}
                 sizes="(min-width: 1024px) 64vw, 100vw"
                 quality={90}
                 className="h-auto w-full"

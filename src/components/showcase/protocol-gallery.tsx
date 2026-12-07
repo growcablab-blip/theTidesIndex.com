@@ -7,6 +7,7 @@ import {
   UPCOMING_GUIDE_SLOTS,
   type ProtocolGuide,
 } from '@/domain/showcase/protocol-guides';
+import { artworkPlaceholder } from '@/domain/showcase/guide-artwork';
 
 /**
  * The Tides Protocol Library — the useful centre of the page.
@@ -84,6 +85,7 @@ function FeaturedGuide({ guide }: { guide: ProtocolGuide }) {
               width={guide.artwork.width}
               height={guide.artwork.height}
               alt={guide.artwork.alt}
+              {...artworkPlaceholder(guide.slug)}
               sizes="(min-width: 1024px) 40vw, 92vw"
               quality={90}
               className="h-auto w-full"
@@ -133,7 +135,15 @@ function GuideCard({ guide }: { guide: ProtocolGuide }) {
       {ready ? (
         <div className="relative aspect-[4/3] overflow-hidden">
           {/* The card's own title band: the artwork introduces itself. */}
-          <Image src={guide.artwork.src} alt={guide.artwork.alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" quality={90} className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+          <Image
+            src={guide.artwork.src}
+            alt={guide.artwork.alt}
+            fill
+            {...artworkPlaceholder(guide.slug)}
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+            quality={82}
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+          />
         </div>
       ) : (
         <PosterSlot guide={guide} compact />

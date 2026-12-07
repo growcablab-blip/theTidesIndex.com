@@ -280,14 +280,38 @@
   inset: 0;
   z-index: 0;
 }
+.sx-hero-still picture,
 .sx-hero-still img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+.sx-hero-still img {
   object-fit: cover;
   object-position: 50% 0%;
 }
 @media (min-width: 820px) {
   .sx-hero-still img { object-position: 70% 50%; }
+}
+
+/*
+ * The placeholder beneath the still: twenty-four pixels, inlined, upscaled by
+ * the browser. It exists so the first paint is the picture's own colours rather
+ * than the page background, and it is covered the moment the still decodes.
+ * One per breakpoint, because the two stills are different compositions.
+ */
+.sx-hero-lqip {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 0%;
+}
+.sx-hero-lqip-desktop { display: none; background-position: 70% 50%; }
+@media (min-width: 820px) {
+  .sx-hero-lqip-desktop { display: block; }
+  .sx-hero-lqip-mobile { display: none; }
 }
 
 .sx-hero-gl {
