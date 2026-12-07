@@ -95,7 +95,14 @@ function Sources({ citations, label }: { citations: readonly Citation[]; label?:
       <ul className="mt-4 space-y-3">
         {citations.map((c) => (
           <li key={`${c.sourceKey}-${c.locatorText ?? ''}`} className="text-sm leading-relaxed">
-            <span className="text-[var(--sx-text)]">{c.sourceTitle}</span>
+            {/* The title resolves to the source record. A citation a reader
+                cannot follow is most of the way to no citation at all. */}
+            <Link
+              href={`/research/sources/${c.sourceKey}`}
+              className="text-[var(--sx-text)] underline decoration-[var(--sx-line-strong)] underline-offset-4 transition-colors hover:text-[var(--sx-cyan-soft)]"
+            >
+              {c.sourceTitle}
+            </Link>
             <span className="mt-0.5 block text-[var(--sx-faint)]">
               {c.authors[0] ?? ''}
               {c.year === null ? '' : ` · ${String(c.year)}`}

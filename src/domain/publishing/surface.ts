@@ -39,6 +39,13 @@ export function isPublicSurfacePath(pathname: string): boolean {
   // on the exposure list, so widening the allowlist here does not publish the
   // library — it only lets the gate be reached.
   if (/^\/compounds\/[a-z0-9-]+$/.test(path)) return true;
+  // The source register, and a record in it. No exposure list stands in front
+  // of these: `public_v_sources` already decides what is public, and it carries
+  // no filename, path, hash or extracted text. A citation that cannot be
+  // followed is most of the way to no citation at all.
+  if (path === '/research/sources') return true;
+  // At least one alphanumeric, so a key made only of dots cannot be formed.
+  if (/^\/research\/sources\/[A-Za-z0-9._-]*[A-Za-z0-9][A-Za-z0-9._-]*$/.test(path)) return true;
   // A guide's own artwork files (images pass the matcher already; a PDF would not).
   if (/^\/guides\/[a-z0-9-]+\.(png|jpe?g|webp|avif|pdf)$/i.test(path)) return true;
   // The hero's own assets: its geometry file and stills. The proxy's matcher

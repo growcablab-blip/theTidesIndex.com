@@ -23,8 +23,44 @@ describe('currentSurface', () => {
 
 describe('isPublicSurfacePath', () => {
   it('serves the home page and guide pages', () => {
-    for (const path of ['/', '/guides/recovery-protocol', '/guides/recovery-protocol/', '/robots.txt', '/hero/figure.bin', '/hero/still-desktop.jpg', '/guides/recovery-protocol.webp', '/guides/recovery-protocol.pdf']) {
+    for (const path of ['/', '/guides/recovery-protocol', '/guides/recovery-protocol/', '/robots.txt', '/hero/figure.bin', '/hero/still-desktop.jpg', '/hero/still-mobile-780.webp', '/guides/recovery-protocol.webp', '/guides/recovery-protocol.pdf']) {
       expect(isPublicSurfacePath(path), path).toBe(true);
+    }
+  });
+
+  it('serves compound profiles, whose own gate decides which slug resolves', () => {
+    for (const path of ['/compounds/bpc-157', '/compounds/not-a-compound']) {
+      expect(isPublicSurfacePath(path), path).toBe(true);
+    }
+  });
+
+  /**
+   * The source register. No exposure list stands in front of it, so the
+   * allowlist is the whole gate and is tested as one: a citation must resolve,
+   * and nothing shaped like a file may be reached through it.
+   */
+  it('serves the source register and its records', () => {
+    for (const path of [
+      '/research/sources',
+      '/research/sources/',
+      '/research/sources/SRC-002',
+      '/research/sources/SRC-002/',
+    ]) {
+      expect(isPublicSurfacePath(path), path).toBe(true);
+    }
+  });
+
+  it('refuses anything else under /research', () => {
+    for (const path of [
+      '/research/sources/SRC-002/file.pdf',
+      '/research/sources/nested/key',
+      '/research/sources/../../admin',
+      '/research/sources/..',
+      '/research/sources/...',
+      '/research/trials',
+      '/research/evidence',
+    ]) {
+      expect(isPublicSurfacePath(path), path).toBe(false);
     }
   });
 
