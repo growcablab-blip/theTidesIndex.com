@@ -41,6 +41,7 @@
     "showcase:optimise": "tsx --tsconfig tsconfig.scripts.json scripts/showcase/optimise-artwork.ts",
     "qa:v1-coverage": "tsx --tsconfig tsconfig.scripts.json scripts/qa/v1-coverage.ts",
     "qa:guide-reconciliation": "tsx --tsconfig tsconfig.scripts.json scripts/qa/guide-reconciliation.ts",
+    "qa:practitioner-coverage": "tsx --tsconfig tsconfig.scripts.json scripts/qa/practitioner-coverage.ts",
     "qa:metrics": "tsx scripts/qa/metrics.ts",
     "screenshots": "tsx scripts/qa/screenshots.ts",
     "shots:peptides": "tsx scripts/qa/peptide-shots.ts",

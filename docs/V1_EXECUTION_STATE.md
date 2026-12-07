@@ -94,7 +94,7 @@ as open questions in the audit, section 13.
 | 6 | Full protocol comparison | **done** |
 | 7 | Practitioner quick reference | **done** |
 | 8 | Content completeness across the index | in progress |
-| 9 | LaValle / Campbell / Tremblay coverage | not started |
+| 9 | LaValle / Campbell / Tremblay coverage | **done** |
 | 10 | Combinations and stacks | not started |
 | 11 | Quality | not started |
 | 12 | Sources | not started |
@@ -288,6 +288,33 @@ the comparison immediately below.
 
 Verified against BPC-157: 9 regimens from 7 sources, 5 routes, 10 fields
 differing between sources.
+
+### Phase 9 — practitioner source coverage (7 December 2026)
+
+`scripts/qa/practitioner-coverage.ts` (`npm run qa:practitioner-coverage`)
+generates `docs/V1_PRACTITIONER_SOURCE_COVERAGE.md` from the seed packets and
+the source manifest. It counts extraction, not quality: a source with few
+citations is one this index has not finished reading.
+
+What it found:
+
+- **LaValle carries most of the practice.** The Peptide Handbook is cited on 25
+  of 28 records, behind 128 statements and 40 regimens, over pp. 19-164 of its
+  281 pages. No other practitioner source is close. A reader meeting several of
+  these records in a row is largely meeting one book.
+- **Two sources contribute regimens and no statements at all:** The Complete
+  Guide to Peptides (15 regimens, 0 statements, 10 records) and the Peptide
+  Cheat Sheet (14 regimens, 0 statements, 9 records). Their dosing has been
+  extracted and what they say about the compounds has not, which on a page
+  reads as a source that reports a regimen and explains nothing about it.
+- **Campbell is thin:** Optimize Your Health is cited on 8 records with 2
+  statements and 11 regimens, from 10 of 24 registered locations.
+- **Tremblay is three interviews deep.** Of 20 registered Tremblay interviews,
+  3 are cited at all, carrying 19 statements and 2 regimens across 5 records.
+  The rest are mostly marked QC pending.
+- **Six sources have locations registered that nothing rests on** — reading
+  done and not yet turned into a statement, which is the cheapest gap to close.
+- **21 of 29 registered practitioner sources support nothing.**
 
 ---
 
