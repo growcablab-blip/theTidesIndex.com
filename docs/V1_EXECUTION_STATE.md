@@ -1,0 +1,188 @@
+# V1 EXECUTION STATE
+
+The canonical implementation ledger for The Tides Index V1 build. If a session
+ends, the next agent continues from this file plus `docs/TIDES_UNIFICATION_AUDIT.md`.
+
+Update this file after every meaningful phase. Newest status at the top of each
+section; do not rewrite history, append to it.
+
+---
+
+## 1 · CURRENT POSITION
+
+| | |
+|---|---|
+| Last updated | 7 December 2026 |
+| Development trunk | `main` |
+| Trunk commit at last update | fast-forwarded to `098cd81` |
+| Public release branch | `public-holding-experience` (deploys thetidesindex.com) |
+| Research release branch | `phase-a-foundation` (deploys the Railway research service) |
+| Archive tag | `archive/phase-a-foundation-2026-09-29` at `23c1f19` |
+| Phase in progress | Phase 1 — document and stabilise |
+| Next exact action | Write `V1_SOURCE_ACQUISITION.md` and `V1_CONTENT_COVERAGE.md`, then update `PUBLIC_DEPLOYMENT.md` |
+
+### Branching rule for this build
+
+**All V1 work lands on `main`. Nothing is pushed to `public-holding-experience`
+until a release.**
+
+Railway deploys the live public site from `public-holding-experience`. A push to
+that branch is a production deploy of thetidesindex.com. The branch is therefore
+treated as a release branch for the duration of this build, and `main` is the
+trunk. A release is a fast-forward of `public-holding-experience` to a `main`
+commit that has passed the Phase 25 checklist.
+
+`phase-a-foundation` is kept alive because the research service deploys from it.
+It is also tagged, so it survives any later branch cleanup.
+
+Verified before consolidation, 7 December 2026:
+
+```
+public-holding-experience..phase-a-foundation   0 commits   (strict superset confirmed)
+public-holding-experience..main                 0 commits
+phase-a-foundation..public-holding-experience  12 commits
+```
+
+---
+
+## 2 · DEPLOYMENTS
+
+| | Public production | Research / editorial |
+|---|---|---|
+| Railway service | `tides-public` | `theTidesIndex.com` (service name, not the domain) |
+| Branch | `public-holding-experience` | `phase-a-foundation` |
+| Domain | https://thetidesindex.com (live, verified 7 Dec 2026) | Railway preview domain (URL not recorded in the repository) |
+| `TIDES_SURFACE` | `public` | unset |
+| Database | shared Railway Postgres | same |
+| Indexing | `noindex, nofollow`; robots disallows all | same |
+| Healthcheck | `/`, which reads four counts with a 2.5 s deadline and fails closed | same |
+
+Verified live on 7 December 2026: the home page serves with a live telemetry
+band reading 28 compounds, 220 research sources, 924 evidence records, 113
+reported protocols. `/compounds/bpc-157` serves the research profile.
+`/guides/recovery-protocol` serves artwork plus live per-compound counts.
+
+**Not verified from here:** research-service URL and liveness, Cloudflare proxy
+mode, database role permissions for the public service, backup schedule. Logged
+as open questions in the audit, section 13.
+
+---
+
+## 3 · LOCAL ENVIRONMENT
+
+| | |
+|---|---|
+| Node | v24.19.0 |
+| npm | 11.9.0 |
+| Next.js | 16.3.4 |
+| Local database | PGlite under `.pglite/`, started by `npm run tides` |
+| `.env.local` keys present | `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL` (localhost), `DATABASE_POOL_MAX`, `TIDES_PREVIEW_UNPUBLISHED` |
+| Supabase keys locally | absent, so admin surfaces will not render locally |
+
+---
+
+## 4 · PHASE CHECKLIST
+
+| Phase | Name | State |
+|---|---|---|
+| 0 | Preflight and safety | **done** |
+| 1 | Document and stabilise the current product | in progress |
+| 2 | Fix public-site defects | not started |
+| 3 | Guide card scientific reconciliation | not started |
+| 4 | Complete the canonical compound page | not started |
+| 5 | Simple versus practitioner depth | not started |
+| 6 | Full protocol comparison | not started |
+| 7 | Practitioner quick reference | not started |
+| 8 | Content completeness across the index | not started |
+| 9 | LaValle / Campbell / Tremblay coverage | not started |
+| 10 | Combinations and stacks | not started |
+| 11 | Quality | not started |
+| 12 | Sources | not started |
+| 13 | Search and discovery | not started |
+| 14 | Protocol explorer | not started |
+| 15 | Learning / simple entry point | not started |
+| 16 | Navigation | not started |
+| 17 | Home page, building to built | not started |
+| 18 | Research pulse | not started |
+| 19 | Mobile, performance, accessibility | not started |
+| 20 | QA and scientific integrity | not started |
+| 21 | Full content QA | not started |
+| 22 | Public exposure | not started |
+| 23 | Old experience retirement | not started |
+| 24 | SEO and indexability preparation | not started |
+| 25 | Production release | not started |
+
+---
+
+## 5 · COMPLETED WORK
+
+### Phase 0 — preflight (7 December 2026)
+
+- Branch topology verified; strict-superset finding from the audit still holds.
+- `archive/phase-a-foundation-2026-09-29` tag created at `23c1f19`.
+- `main` fast-forwarded to `098cd81`; trunk switched to `main`.
+- 39 stray `.log` files removed from the repository root. None was tracked;
+  `*.log` was already in `.gitignore`.
+- Untracked assets identified: `Documents and Presentations/English Cards/`
+  (6 PNG masters, 14 MB) and `Spanish Cards/` (7 PNG masters, 17 MB). The
+  English set corresponds to the seven published guides whose WebP derivatives
+  are in `public/guides/`. The Spanish set has no product home.
+- Baseline suite started: lint, typecheck, unit.
+- Live site captured at 1440 and 375; home, guide and compound profile all serve.
+
+---
+
+## 6 · BASELINE TEST RESULTS
+
+| Run | Date | Result |
+|---|---|---|
+| lint, typecheck, unit | 7 Dec 2026 | see section 10, recorded on completion |
+
+Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
+29 September 2026): 455 unit tests across 33 files, 435 integration tests across
+37 files in 32 minutes, `qa:publication-integrity` 938 rows with 924 published.
+
+---
+
+## 7 · CONTENT GAPS
+
+Tracked in detail in `docs/V1_CONTENT_COVERAGE.md`. Headline figures at the start
+of the build:
+
+- 28 compound records; 10 carry six or fewer claims.
+- 220 registered sources; 97 held in full, 95 abstract only, 20 not retrieved,
+  4 subscription required, 4 unavailable.
+- 19 quality topics recognised, 4 written.
+- 1 combination definition for 7 published guides.
+- `EXPOSED_COMPOUNDS` contains one slug: `bpc-157`.
+
+---
+
+## 8 · SOURCES
+
+Acquisition queue in `docs/V1_SOURCE_ACQUISITION.md`. The pre-existing queue in
+`docs/OWNER_SOURCE_ACQUISITION_QUEUE.md` is its ancestor and is not deleted.
+
+---
+
+## 9 · KNOWN BLOCKERS
+
+| # | Blocker | Owner action needed | Workaround in use |
+|---|---|---|---|
+| B-1 | Guide artwork may state amounts the evidence system has not gated | Confirm whether the cards' operational values were derived from held sources | Phase 3 builds a reconciliation register rather than changing either side |
+| B-2 | No human scientific review has been recorded on any compound | Decide whether owner-authorised publication remains the only route | Records are published and labelled "Human review: not yet", as the 24 September amendment permits |
+| B-3 | Research-service URL and liveness unknown | Supply the Railway preview URL | Work proceeds against the local PGlite database |
+| B-4 | 95 sources at abstract level | Purchase decision, already answered in principle (D-05): sources are obtained when named specifically | Claims are limited to what the abstract supports, and say so |
+
+None of these blocks the build.
+
+---
+
+## 10 · RUN LOG
+
+Append one line per meaningful action. Newest at the bottom.
+
+| Date | Action | Result |
+|---|---|---|
+| 2026-12-07 | Audit delivered (`docs/TIDES_UNIFICATION_AUDIT.md`) | One application, two surfaces, migration mechanism already live |
+| 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

@@ -1,12 +1,15 @@
 # Public and research deployments
 
-The Tides Index runs as two independently deployable Railway services from two
-branches of this repository. They are never merged into each other.
+The Tides Index runs as two independently deployable Railway services from one
+repository. Since 7 December 2026 development happens on a single trunk, `main`,
+and each service's branch is a release branch that `main` is fast-forwarded into
+when a release passes its checks.
 
 | | Public production | Research / development |
 |---|---|---|
-| Branch | `public-holding-experience` | `phase-a-foundation` |
-| Domain | thetidesindex.com (once approved) | the existing Railway preview domain |
+| Development trunk | `main` | `main` |
+| Release branch | `public-holding-experience` | `phase-a-foundation` |
+| Domain | **thetidesindex.com, live** | the existing Railway preview domain |
 | Serves | the holding home page and finished protocol guides only | the full research application: compounds, evidence, sources, search, quality, admin |
 | `TIDES_SURFACE` | `public` | unset |
 
@@ -56,14 +59,33 @@ See the header of `src/domain/showcase/protocol-guides.ts`: put the artwork in
 `public/guides/`, set `artwork` with its path and pixel size, and set `state` to
 `'ready'`. The guide then appears in the library and at `/guides/<slug>`.
 
-## Switching thetidesindex.com to the public service (after owner approval)
+## Releasing to the public service
 
-Current state: `tides-public` (branch `public-holding-experience`) serves the
-holding experience at its Railway preview domain; `theTidesIndex.com`
-(branch `phase-a-foundation`) is the research service. The main domain is not
-attached to either yet.
+**A push to `public-holding-experience` is a production deploy of
+thetidesindex.com.** Work is therefore committed to `main` and reaches the
+public branch only as a release:
 
-Before the switch, confirm on the preview:
+```bash
+git checkout public-holding-experience
+git merge --ff-only main        # refuse anything that is not a clean advance
+git push origin public-holding-experience
+```
+
+If the merge is not a fast-forward, the public branch has drifted and the
+difference is inspected before anything is pushed.
+
+The same applies to `phase-a-foundation` for the research service.
+
+Run the Phase 25 checklist in `docs/V1_EXECUTION_STATE.md` before a public
+release. At minimum: `npm run verify`, `npm run qa:production`,
+`npm run qa:publication-integrity`, `npm run qa:doses`.
+
+## History: switching the domain to the public service
+
+Done. `tides-box` notes from the original switch are kept below because the
+checks are the ones a later domain change would repeat.
+
+Before the switch, confirmed on the preview:
 
 - [ ] the home page answers 200 with live telemetry, and 200 with the band
       hidden when the database is unreachable (the band fails closed)
@@ -73,10 +95,10 @@ Before the switch, confirm on the preview:
 - [ ] `robots.txt` disallows everything and pages carry `noindex, nofollow`
 - [ ] tested on at least one real phone
 
-The switch itself:
+The switch itself, now completed:
 
 1. In Railway, attach `thetidesindex.com` (and `www`, redirecting to the apex)
-   as a custom domain on **`tides-public`** — not on the research service.
+   as a custom domain on **`tides-public`**, not on the research service.
 2. Point DNS (Cloudflare) at the target Railway gives; keep the proxy mode the
    research service already uses.
 3. `NEXT_PUBLIC_SITE_URL` may stay unset on `tides-public`: metadata already
@@ -87,3 +109,19 @@ The switch itself:
 5. Re-run the checks above against `https://thetidesindex.com`.
 
 The research service keeps its Railway domain and is not changed by the switch.
+
+## Verified live state, 7 December 2026
+
+| Check | Result |
+|---|---|
+| `https://thetidesindex.com/` | 200, hero renders, telemetry band live |
+| Telemetry band | 28 compounds, 220 research sources, 924 evidence records, 113 reported protocols |
+| `/guides/recovery-protocol` | 200, artwork plus live per-compound research counts |
+| `/compounds/bpc-157` | 200, full research profile with reading-depth switch |
+| Mobile at 375 px | renders correctly; hero resolves after roughly four seconds on a cold load |
+| Indexing | unchanged, `noindex` and robots disallow all |
+
+Not verified from the repository, and still open: the research service's URL and
+liveness, the Cloudflare proxy mode in use, whether the public service's database
+role is read-only, and whether the documented backup schedule is operating.
+
