@@ -92,8 +92,8 @@ as open questions in the audit, section 13.
 | 4 | Complete the canonical compound page | **done** |
 | 5 | Simple versus practitioner depth | **done** |
 | 6 | Full protocol comparison | **done** |
-| 7 | Practitioner quick reference | in progress |
-| 8 | Content completeness across the index | not started |
+| 7 | Practitioner quick reference | **done** |
+| 8 | Content completeness across the index | in progress |
 | 9 | LaValle / Campbell / Tremblay coverage | not started |
 | 10 | Combinations and stacks | not started |
 | 11 | Quality | not started |
@@ -265,6 +265,29 @@ and the shape on screen are new.
 Also fixed: the guide library asked `next/image` for quality 82, which is not
 in `images.qualities`, so Next refused it and logged a warning on every render.
 These are text-dense cards; they now ask for 90, the configured step above.
+
+### Phase 7 — practitioner quick reference (7 December 2026)
+
+The quick reference already existed in print: each compound in the Protocol
+Quick Reference PDF opens with a one-page overview built by
+`@/domain/protocols/compound-overview`. The web page had the regimens and the
+full comparison and nothing in front of them, so a clinician arriving with a
+question had to read nine cards to learn that two of them disagree on route.
+
+`src/components/showcase/research/quick-reference.tsx` renders that overview at
+the head of the protocols section: sources and the kinds of record each
+contributes, routes, then what the regimens differ on, agree on, vary on within
+one source, what only one source reports, which key fields some leave unstated,
+and which fields nobody reports. The builder selects and counts; it draws no
+range and singles out no regimen.
+
+The print fitting rule is kept rather than relaxed. A quick reference that
+prints everything is not quick, so the caps apply and whatever a cap leaves out
+is still named — "and 3 more: Timing · Titration · Cycle" — with the detail in
+the comparison immediately below.
+
+Verified against BPC-157: 9 regimens from 7 sources, 5 routes, 10 fields
+differing between sources.
 
 ---
 

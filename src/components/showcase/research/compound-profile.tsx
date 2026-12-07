@@ -11,6 +11,7 @@ import {
 } from '@/domain/presentation/page-references';
 import { rankProse } from '@/domain/presentation/prose';
 import { ProtocolComparison } from './protocol-comparison';
+import { QuickReference } from './quick-reference';
 import {
   Disagreements,
   Identity,
@@ -579,6 +580,9 @@ export function CompoundProfile({
             Each card is one source&rsquo;s approach, published under that source&rsquo;s name.
             Tides never averages them into a single dose.
           </p>
+          {/* The summary a clinician reads first, then the regimens it
+              summarises, then the field-by-field comparison. */}
+          <QuickReference protocols={comparable} simple={simple} />
           {peptide.protocols.length === 0 ? (
             /*
              * Simple reading is a boundary, not an empty section.
