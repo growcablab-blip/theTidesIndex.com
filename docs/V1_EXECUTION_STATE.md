@@ -89,8 +89,8 @@ as open questions in the audit, section 13.
 | 1 | Document and stabilise the current product | **done** |
 | 2 | Fix public-site defects | **done** |
 | 3 | Guide card scientific reconciliation | **done** |
-| 4 | Complete the canonical compound page | in progress |
-| 5 | Simple versus practitioner depth | not started |
+| 4 | Complete the canonical compound page | **done** |
+| 5 | Simple versus practitioner depth | in progress |
 | 6 | Full protocol comparison | not started |
 | 7 | Practitioner quick reference | not started |
 | 8 | Content completeness across the index | not started |
@@ -180,6 +180,33 @@ as open questions in the audit, section 13.
   Kisspeptin-10 panel is deliberately not linked at all.
 - **Four card compounds have no record:** tirzepatide, SS-31, NAD+ (injectable
   and nasal) and 5-Amino-1MQ. Two are not peptides. Added to the gaps below.
+
+### Phase 4 — complete the canonical compound page (7 December 2026)
+
+The showcase profile rendered claims, protocols, gaps, routes and regulatory
+status, and stopped. Five relations `getPeptidePage` already returned were
+never shown, and they are the ones that make this index different from a list
+of peptides. Added in `src/components/showcase/research/record-depth.tsx`:
+
+- **Repeatability.** Each finding's replication state, leading with the state
+  rather than the study count, with the basis and the limitations.
+- **Registered trials.** Design, population, comparator, enrolment, duration,
+  primary outcome, sponsor, registry status and the date the registry was last
+  checked. The lede counts registrations and results posted separately.
+- **What has been measured.** Every pharmacokinetic observation with the
+  conditions that produced it, and how many were made in people.
+- **Where the sources disagree.** Each position with its source and the kind of
+  record it is, the candidate explanation, and whether it is settled.
+- **Identity.** Sequence, molecule, chemical forms with the basis each weight
+  is expressed on, identity claims with their verification state, and the
+  aliases split three ways: also called, called this wrongly, and a different
+  substance.
+
+Every dose-bearing field in these sections is suppressed by the query in simple
+mode. The components render around the nulls rather than blanking a space, and
+tests hold that: withheld dose arms, withheld dose context and withheld
+disagreement positions each leave no trace while the rest of the section still
+reads.
 
 ---
 

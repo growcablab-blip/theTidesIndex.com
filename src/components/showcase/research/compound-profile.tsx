@@ -10,6 +10,13 @@ import {
   type PageReference,
 } from '@/domain/presentation/page-references';
 import { rankProse } from '@/domain/presentation/prose';
+import {
+  Disagreements,
+  Identity,
+  Measured,
+  RegisteredTrials,
+  Replication,
+} from './record-depth';
 
 /**
  * A compound's published record, in the showcase's own register.
@@ -534,6 +541,15 @@ export function CompoundProfile({
         </section>
       )}
 
+      {/* How far the findings have been repeated -------------------------- */}
+      <Replication assessments={peptide.replication} />
+
+      {/* Registered trials ------------------------------------------------ */}
+      <RegisteredTrials trials={peptide.trials} compound={peptide.canonicalName} />
+
+      {/* What has been measured ------------------------------------------- */}
+      <Measured observations={peptide.pharmacokinetics} />
+
       {/* Protocols ------------------------------------------------------- */}
       <section className="sx-section" aria-labelledby="protocols-title">
         <div className="sx-wrap">
@@ -600,6 +616,18 @@ export function CompoundProfile({
           </div>
         </section>
       )}
+
+      {/* Where the sources disagree --------------------------------------- */}
+      <Disagreements disagreements={peptide.disagreements} />
+
+      {/* What the name refers to ------------------------------------------ */}
+      <Identity
+        identities={peptide.identities}
+        forms={peptide.forms}
+        aliases={peptide.aliases}
+        sequence={peptide.sequence}
+        molecularDescription={peptide.molecularDescription}
+      />
 
       {/* Routes and regulatory ------------------------------------------- */}
       {routeNames.length === 0 && peptide.regulatoryStatuses.length === 0 ? null : (
