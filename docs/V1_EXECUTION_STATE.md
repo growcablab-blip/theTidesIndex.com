@@ -100,7 +100,7 @@ as open questions in the audit, section 13.
 | 12 | Sources | **done** |
 | 13 | Search and discovery | **done** |
 | 14 | Protocol explorer | **done** |
-| 15 | Learning / simple entry point | not started |
+| 15 | Learning / simple entry point | **done** |
 | 16 | Navigation | not started |
 | 17 | Home page, building to built | not started |
 | 18 | Research pulse | not started |
@@ -607,6 +607,38 @@ chrome; these are the paths that stay when it is retired.
 
 ---
 
+### Phase 15 — the entry point (9 December 2026)
+
+The index assumes a reader who knows what a peptide is, what a receptor does,
+and why almost everything here is injected. Most arrivals do not, and a
+compound record read without that is a wall of qualified statements.
+
+Ten topics answering it already existed, finished, on the reference surface:
+166 cited statements, syntheses that name the statements they rest on, and 29
+recorded open questions. They are now read on the public surface in its own
+register, at `/research/learn`, called "Foundations" in the navigation.
+
+The page keeps the three editorial states visibly apart, which is the reason
+this is not an explainer. Source statements are what sources say, at a page. A
+synthesis is this index's own reading, under a heading that says so, with its
+working and its limits shown rather than folded away. An open question is what
+the sources do not establish, which is not a source establishing the opposite.
+A reader who cannot tell those three apart has no way to judge any of it.
+
+No exposure list applies: these topics are about the science, not about any one
+compound, so a topic is public exactly when it is published.
+
+The index page claims that no amount appears anywhere in this area. That was
+true of all 166 statements when checked, and `tests/unit/foundations-coverage`
+now holds it, along with the other two promises the pages make: every statement
+cited to a location, every synthesis resting on at least two statements that
+exist and saying what it does not conclude. A pharmacology topic is exactly
+where a figure from a study arrives unnoticed, and this is the one area a
+reader meets before they can weigh anything, so it also holds that nothing here
+recommends anything.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -617,6 +649,7 @@ chrome; these are the paths that stay when it is retired.
 | lint, typecheck, unit, migration + quality integration | 9 Dec 2026 | clean; 703 unit tests across 49 files; migration 0033 applies, schema parity holds, quality area seeds and renders |
 | lint, typecheck, unit, surface + source integration | 9 Dec 2026 | clean; 709 unit tests across 50 files; migration 0034 applies, no private column reaches a public relation |
 | lint, typecheck, unit, protocol library integration, production build | 9 Dec 2026 | clean; 718 unit tests across 51 files; the gated library reads nothing outside its list and no amount at simple depth; both new routes build |
+| lint, typecheck, unit, production build | 9 Dec 2026 | clean; 726 unit tests across 52 files; no amount in any of the 166 foundation statements; both foundations routes build |
 
 Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
 29 September 2026): 455 unit tests across 33 files, 435 integration tests across
@@ -683,4 +716,5 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phase 12: the register narrows by text, kind and hold state | One vocabulary in `src/domain/sources/access.ts`; counts derived from the rows |
 | 2026-12-09 | Phase 13: search on the public surface, over what it can serve | A result it cannot open stays and says why; quality topics deliberately out of scope until phase 22 |
 | 2026-12-09 | Phase 14: the protocol explorer, gated in the query | Records, facets and totals all describe what the page can show |
+| 2026-12-09 | Phase 15: foundations on the public surface, 10 topics | Source statement, synthesis and open question kept visibly apart |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

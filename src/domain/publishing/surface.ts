@@ -63,6 +63,12 @@ export function isPublicSurfacePath(pathname: string): boolean {
    * the page prints.
    */
   if (path === '/research/protocols') return true;
+  /*
+   * Foundations. Generic science, no compound and no amount, so no editorial
+   * exposure list applies: a topic is public exactly when it is published.
+   */
+  if (path === '/research/learn') return true;
+  if (/^\/research\/learn\/[a-z0-9-]+$/.test(path)) return true;
   // At least one alphanumeric, so a key made only of dots cannot be formed.
   if (/^\/research\/sources\/[A-Za-z0-9._-]*[A-Za-z0-9][A-Za-z0-9._-]*$/.test(path)) return true;
   // A guide's own artwork files (images pass the matcher already; a PDF would not).

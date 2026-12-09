@@ -23,6 +23,7 @@ export const SHOWCASE_NAV = [
   { href: '/#protocols', label: 'Protocols' },
   { href: '/#research', label: 'Research' },
   { href: '/#quality', label: 'Quality' },
+  { href: '/research/learn', label: 'Foundations' },
   { href: '/research/search', label: 'Search' },
   { href: '/research/sources', label: 'Sources' },
   { href: '/#about', label: 'About' },

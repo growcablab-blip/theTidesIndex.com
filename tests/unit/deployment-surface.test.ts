@@ -56,9 +56,33 @@ describe('isPublicSurfacePath', () => {
     }
   });
 
+  /*
+   * The readings the public surface serves in its own register. Each is the
+   * path that stays when the reference application's older chrome is retired,
+   * which is why the refusal list below still contains /search, /protocols
+   * and /learn: those are that application's, in that chrome, and serving
+   * them here is how a reader finds out there are two Tides experiences.
+   */
+  it('serves search, the protocol explorer and foundations', () => {
+    for (const path of [
+      '/research/search',
+      '/research/search/',
+      '/research/protocols',
+      '/research/learn',
+      '/research/learn/what-is-a-peptide',
+      '/research/learn/routes-of-administration/',
+    ]) {
+      expect(isPublicSurfacePath(path), path).toBe(true);
+    }
+  });
+
   it('refuses anything else under /research', () => {
     for (const path of [
       '/research/sources/SRC-002/file.pdf',
+      '/research/learn/a/b',
+      '/research/learn/../../admin',
+      '/research/protocols/stacks/x',
+      '/research/search/q',
       '/research/sources/nested/key',
       '/research/sources/../../admin',
       '/research/sources/..',

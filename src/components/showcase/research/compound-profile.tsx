@@ -173,7 +173,7 @@ function ReferenceEntry({ reference }: { reference: PageReference }) {
   );
 }
 
-function ClaimBlock({ claim, simple }: { claim: PublicClaim; simple: boolean }) {
+export function ClaimBlock({ claim, simple }: { claim: PublicClaim; simple: boolean }) {
   const body =
     simple && claim.plainLanguageText !== null ? claim.plainLanguageText : claim.claimText;
   const { lead, rest } = rankProse(body);
