@@ -47,13 +47,31 @@ export async function createStaff(db: TestDb): Promise<Staff> {
 
 export async function createSource(
   db: TestDb,
-  options: { key: string; title: string; sourceType: string; qcStatus?: string },
+  options: {
+    key: string;
+    title: string;
+    sourceType: string;
+    qcStatus?: string;
+    /**
+     * What the index holds of the work. Defaults to `held`, which is what a
+     * fixture standing in for a real source should be: the column reaches the
+     * public register, and a fixture left on the table default would publish a
+     * row saying nothing is recorded about it.
+     */
+    accessStatus?: string;
+  },
 ): Promise<string> {
   const [row] = await query<{ id: string }>(
     db,
-    `insert into sources (source_key, title, source_type_key, qc_status)
-     values ($1, $2, $3, $4::source_qc_status) returning id`,
-    [options.key, options.title, options.sourceType, options.qcStatus ?? 'usable'],
+    `insert into sources (source_key, title, source_type_key, qc_status, access_status)
+     values ($1, $2, $3, $4::source_qc_status, $5) returning id`,
+    [
+      options.key,
+      options.title,
+      options.sourceType,
+      options.qcStatus ?? 'usable',
+      options.accessStatus ?? 'held',
+    ],
   );
   return row!.id;
 }

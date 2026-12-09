@@ -239,6 +239,13 @@
       "when": 1789181445681,
       "tag": "0033_quality_topic_records_its_own_absence",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1789181505681,
+      "tag": "0034_source_register_says_what_it_holds",
+      "breakpoints": true
     }
   ]
 }

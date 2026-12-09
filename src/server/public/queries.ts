@@ -1350,6 +1350,16 @@ export interface PublicSource {
   readonly doi: string | null;
   readonly canonicalUrl: string | null;
   readonly qcStatus: string;
+  /**
+   * What this index holds of the work: `held`, `abstract_held`,
+   * `public_not_yet_retrieved`, `subscription_required` or `unavailable`.
+   *
+   * A statement about this index rather than about the work, carried to the
+   * public side by migration 0034. It is the difference between a register and
+   * a library, and a reader scanning 220 titles cannot infer it from anything
+   * else on the row.
+   */
+  readonly accessStatus: string;
   readonly isCitable: boolean;
   readonly primaryRole: string | null;
   readonly limitationsNotes: string | null;
@@ -1455,6 +1465,7 @@ function toPublicSource(r: Record<string, unknown>): PublicSource {
     doi: str(r.doi),
     canonicalUrl: str(r.canonical_url),
     qcStatus: String(r.qc_status),
+    accessStatus: typeof r.access_status === 'string' ? r.access_status : 'unknown',
     isCitable: Boolean(r.is_citable),
     primaryRole: str(r.primary_role),
     limitationsNotes: str(r.limitations_notes),

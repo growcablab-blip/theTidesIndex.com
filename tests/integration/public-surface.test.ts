@@ -171,6 +171,46 @@ describe('public read surface', () => {
       expect(columns).not.toContain('local_file_sha256');
       expect(columns).not.toContain('copyright_access_notes');
     });
+
+    /*
+     * And carries the one thing about the held copy that a reader does need.
+     *
+     * `access_status` says whether this index has read the work. It is a
+     * statement about this index, not a route to anything: no filename, no
+     * path, no hash. The register page is built on it, and a view rewrite that
+     * dropped it would not break the page — every row would quietly read "not
+     * recorded", which is the failure worth catching here rather than in the
+     * browser.
+     */
+    it('carries what the index holds of a source, which the register publishes', async () => {
+      const rows = await query<{ column_name: string }>(
+        db,
+        `select column_name from information_schema.columns
+         where table_name = 'public_v_sources'`,
+      );
+      expect(rows.map((r) => r.column_name)).toContain('access_status');
+
+      const values = await query<{ access_status: string }>(
+        db,
+        `select distinct access_status from public_v_sources`,
+      );
+      expect(values.length).toBeGreaterThan(1);
+
+      /*
+       * Every registered work says what is held of it. Scoped to the register's
+       * own keys because the demonstration fixture's two sources do not: there
+       * is no truthful hold state for a work that does not exist, and dressing
+       * one up would make a fabricated row read like a real absence. Those rows
+       * show "not recorded", which is what they are.
+       */
+      const unrecorded = await query<{ source_key: string }>(
+        db,
+        `select source_key from public_v_sources
+          where source_key like 'SRC-%' and access_status = 'unknown'
+          order by source_key`,
+      );
+      expect(unrecorded.map((r) => r.source_key)).toEqual([]);
+    });
   });
 
   describe('anonymous privileges', () => {

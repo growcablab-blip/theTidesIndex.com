@@ -97,7 +97,7 @@ as open questions in the audit, section 13.
 | 9 | LaValle / Campbell / Tremblay coverage | **done** |
 | 10 | Combinations and stacks | **done** |
 | 11 | Quality | **done** |
-| 12 | Sources | not started |
+| 12 | Sources | **done** |
 | 13 | Search and discovery | not started |
 | 14 | Protocol explorer | not started |
 | 15 | Learning / simple entry point | not started |
@@ -525,6 +525,45 @@ note nobody reads, and fails.
 
 ---
 
+### Phase 12 — sources (9 December 2026)
+
+A citation on this site already resolved to a record, and the record was
+already honest about the copy: a defective one said so, a work registered and
+never obtained said so. Two things were wrong with the register itself.
+
+**It did not say what it holds.** Of 220 registered works, 97 are held, 95 are
+abstracts, 20 are publicly available and not yet fetched, and 8 are behind a
+paywall or have no known route to a copy. That is recorded in `access_status`
+and already drives `npm run sources:queue`, and it had never reached the public
+view: the page showed 220 titles with nothing to separate a book somebody read
+from a work known only by its summary. A reader scanning that list would take
+the register for a library. Migration 0034 publishes the field, which is a
+statement about this index and carries no filename, path, hash or extracted
+text — the three things `public_v_sources` exists to exclude, and an existing
+integration case still proves none of them is there.
+
+**And it could not be worked through.** 220 rows grouped by type, no search.
+The register now narrows by text, by kind of source and by what is held, over a
+list the server sends whole, so the page stays one request and the figures above
+the list are counted from the rows below it rather than written down.
+
+**One vocabulary, in `src/domain/sources/access.ts`.** The same five states were
+being described in three places and three wordings. They now have one, drawing
+the two distinctions a reader needs rather than one: whether this index has read
+the work, and whether anybody could. Those are different, and collapsing them
+would turn a paywall into a to-do item. Nothing in this index is obtained by
+bypassing a paywall, so a paywalled work is marked as an absence this index
+cannot close, and a unit case fails if that ever flips.
+
+A fixture defect surfaced on the way: `createSource` left `access_status` at the
+table default, so any test source reached the public register saying nothing was
+recorded about it. Fixtures now default to held, and the two demonstration
+sources deliberately do not — there is no truthful hold state for a work that
+does not exist, and inventing one would make a fabricated row read like a real
+absence.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -533,6 +572,7 @@ note nobody reads, and fails.
 | lint, typecheck, unit | 9 Dec 2026 | clean; 658 unit tests across 47 files |
 | lint, typecheck, unit, combination + seed integration | 9 Dec 2026 | clean; 695 unit tests across 48 files; every combination renders both depths |
 | lint, typecheck, unit, migration + quality integration | 9 Dec 2026 | clean; 703 unit tests across 49 files; migration 0033 applies, schema parity holds, quality area seeds and renders |
+| lint, typecheck, unit, surface + source integration | 9 Dec 2026 | clean; 709 unit tests across 50 files; migration 0034 applies, no private column reaches a public relation |
 
 Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
 29 September 2026): 455 unit tests across 33 files, 435 integration tests across
@@ -595,4 +635,6 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phase 10: integration run caught two unseedable phase 8 gaps | Both completed; `packetGapSchema` now checks the pairing on parse |
 | 2026-12-09 | Phase 11: mass spectrometry, GMP and administration topics built from held usable sources | 16 of 21 quality topics carry statements, up from 13 |
 | 2026-12-09 | Phase 11: migration 0033, a quality topic records its own absence | The other 5 name what is missing and what would close it; none is unexplained |
+| 2026-12-09 | Phase 12: migration 0034 publishes what the index holds of each source | 97 held, 95 abstracts, 20 unfetched, 8 unobtainable, stated on every row |
+| 2026-12-09 | Phase 12: the register narrows by text, kind and hold state | One vocabulary in `src/domain/sources/access.ts`; counts derived from the rows |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

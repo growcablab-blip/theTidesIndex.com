@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { PublicSource, SourceFunding } from '@/server/public/queries';
+import { describeAccess } from '@/domain/sources/access';
 
 /**
  * A source record, in the public reading language.
@@ -58,6 +59,14 @@ export function SourceRecord({
   funding: readonly SourceFunding[];
 }) {
   const qcNote = QC_NOTE[source.qcStatus];
+  /*
+   * Two different facts, kept apart. The access state says whether this index
+   * holds the work; the QC state says whether the copy it holds is sound. A
+   * defective copy of a held work and an abstract of a work nobody fetched are
+   * both reasons a statement cannot rest on a page, and they are not the same
+   * reason. The register page shows the first; this page shows both.
+   */
+  const held = describeAccess(source.accessStatus);
   const external =
     source.doi !== null ? `https://doi.org/${source.doi}` : source.canonicalUrl;
 
@@ -126,6 +135,12 @@ export function SourceRecord({
               {source.isCitable
                 ? 'Yes. Statements may rest on this work.'
                 : 'No. Nothing published rests on this work.'}
+            </Field>
+            <Field label="What this index holds">
+              {held.label}
+              <span className="mt-1.5 block text-sm leading-relaxed text-[var(--sx-soft)]">
+                {held.detail}
+              </span>
             </Field>
             {source.doi === null ? null : (
               <Field label="DOI">
