@@ -52,10 +52,17 @@ const artifacts = intake.flatMap((row) => (row.artifact ? [row.artifact] : []));
 const trials = read<{
   trials: {
     trialKey: string;
+    registryId: string;
+    acronym: string | null;
     population: string;
     design: string;
     comparator: string | null;
+    doseArmsText: string | null;
     notes: string | null;
+    /** When the registry record was read, which is not when anything happened. */
+    registryCheckedAt: string;
+    startDate: string | null;
+    resultsPostedDate: string | null;
     documents: { sourceKey: string; role: string }[];
     comparisons: { comparisonKey: string; aReports: string; bReports: string; doseSpecific: boolean }[];
   }[];
@@ -291,13 +298,77 @@ describe('Understanding Peptides chapter five', () => {
 });
 
 describe('retatrutide trials', () => {
+  /*
+   * Stated as the property rather than as a number. A trial is one trial
+   * however many documents describe it, and the failure this guards against is
+   * a substudy or a post hoc analysis arriving as a fourteenth or fifteenth
+   * trial and inflating the human evidence base. A fixed count would also have
+   * to be edited every time the registry is read again, which is how a guard
+   * quietly becomes a chore.
+   */
   it('counts trials by registration, never by publication', () => {
     const ids = trials.map((t) => t.trialKey);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(trials).toHaveLength(5);
+    const registered = trials.map((t) => t.registryId);
+    expect(new Set(registered).size).toBe(trials.length);
+    expect(trials.length).toBeGreaterThanOrEqual(14);
     // The MASLD substudy and the post hoc analysis are documents of trials.
     const substudy = trials.flatMap((t) => t.documents).filter((d) => d.sourceKey === 'SRC-051');
     expect(substudy.map((d) => d.role)).toEqual(['substudy_publication']);
+  });
+
+  /*
+   * The TRIUMPH programme, which this record showed none of until 9 December
+   * 2026. Nine named trials, not the five the refresh task named: the registry
+   * is the authority on what exists, and a record that stopped at five would
+   * have understated the programme by four trials and about 2,000 people.
+   */
+  it('holds the whole named TRIUMPH programme, read from the registry', () => {
+    const triumph = trials.filter((t) => (t.acronym ?? '').startsWith('TRIUMPH-'));
+    expect(triumph.map((t) => t.acronym).sort()).toEqual([
+      'TRIUMPH-1',
+      'TRIUMPH-2',
+      'TRIUMPH-3',
+      'TRIUMPH-4',
+      'TRIUMPH-5',
+      'TRIUMPH-6',
+      'TRIUMPH-7',
+      'TRIUMPH-8',
+      'TRIUMPH-9',
+    ]);
+    for (const t of triumph) {
+      expect(t.registryId, t.trialKey).toMatch(/^NCT\d{8}$/);
+      expect(t.registryCheckedAt, t.trialKey).toBe('2026-12-09');
+      // Every arm in the programme is labelled "Dose 1", "Dose 2" or an
+      // escalation scheme, and the registry states no amount for any of them.
+      expect(t.doseArmsText, t.trialKey).toBeNull();
+      expect(t.documents.length, t.trialKey).toBeGreaterThan(0);
+    }
+  });
+
+  /*
+   * When the registry was read is not when the thing happened. TRIUMPH-4's
+   * results were first posted on the day this record was read, and a record
+   * that carried only one date could not say that.
+   */
+  it('keeps when a record was read apart from when its events happened', () => {
+    for (const t of trials) {
+      expect(t.registryCheckedAt, t.trialKey).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (t.startDate !== null) {
+        expect(
+          t.startDate <= t.registryCheckedAt,
+          `${t.trialKey} starts after it was read`,
+        ).toBe(true);
+      }
+      if (t.resultsPostedDate !== null) {
+        expect(
+          t.resultsPostedDate <= t.registryCheckedAt,
+          `${t.trialKey} posts results after it was read`,
+        ).toBe(true);
+      }
+    }
+    const posted = trials.filter((t) => t.resultsPostedDate !== null).map((t) => t.registryId);
+    expect(posted).toContain('NCT05931367');
   });
 
   it('keeps arm amounts out of every trial field that simple mode receives', () => {

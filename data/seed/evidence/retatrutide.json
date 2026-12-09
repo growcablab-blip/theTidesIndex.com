@@ -1219,15 +1219,15 @@
     {
       "gapType": "no_current_reviewed_evidence",
       "statement": "What happens after stopping, and whether on/off cycling as described by practitioner sources has any effect.",
-      "why": "No identified trial tested cycling. A maintenance trial is registered and had not reported in the screened literature.",
+      "why": "No identified trial tested cycling. TRIUMPH-6 (NCT06859268) is registered as a maintenance study in which every arm starts on retatrutide and one is switched to placebo, so it asks what happens when treatment stops; it is active, not recruiting, with no results posted.",
       "whatWouldResolveIt": "Results of the registered weight-maintenance trial, or a randomised withdrawal study.",
       "verificationIssueKey": "V-003",
       "researchQuestion": "How much of the weight and metabolic change persists after stopping, and does intermittent treatment preserve it?",
       "opportunityType": "long_term_outcomes",
       "resolution": {
         "state": "open",
-        "note": "Checked 14 September 2026. The posted results cover the treatment period plus a four-week safety follow-up; no held document reports weight or metabolic measures after stopping.",
-        "checkedAt": "2026-09-14"
+        "note": "Checked 9 December 2026 against the TRIUMPH-6 registry record. No result is posted.",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -1275,15 +1275,15 @@
     {
       "gapType": "no_current_reviewed_evidence",
       "statement": "How retatrutide compares directly with tirzepatide or semaglutide.",
-      "why": "Comparisons in the literature and in practitioner sources are across different trials. A head-to-head trial against tirzepatide and one against semaglutide are registered and had not reported.",
-      "whatWouldResolveIt": "Results of the registered head-to-head trials.",
+      "why": "Comparisons in the literature and in practitioner sources are across different trials. The head-to-head against tirzepatide is TRIUMPH-5 (NCT06662383), registered as active and not recruiting with no results posted, and a trial against semaglutide is registered separately. Neither has reported.",
+      "whatWouldResolveIt": "Results of TRIUMPH-5 and of the registered trial against semaglutide.",
       "verificationIssueKey": null,
       "researchQuestion": "In a randomised head-to-head trial, how do weight, glycaemic and tolerability outcomes compare between retatrutide and tirzepatide?",
       "opportunityType": "human_evidence",
       "resolution": {
         "state": "open",
-        "note": "Checked 14 September 2026. No head-to-head result is in any held document.",
-        "checkedAt": "2026-09-14"
+        "note": "Checked 9 December 2026 against the TRIUMPH-5 registry record. No head-to-head result is in any held document.",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -1349,6 +1349,34 @@
       "researchQuestion": null,
       "opportunityType": null,
       "resolution": null
+    },
+    {
+      "gapType": "no_current_reviewed_evidence",
+      "statement": "Results of the four completed TRIUMPH phase 3 obesity trials, which together randomised about 5,900 people.",
+      "why": "TRIUMPH-1, TRIUMPH-2, TRIUMPH-3 and TRIUMPH-4 are all registered as completed. Three of the four have no results posted to the registry and no peer-reviewed publication is held here. The fourth, TRIUMPH-4, had its sponsor-submitted registry results first posted on 9 December 2026, the day this record was read; a registry results submission is not peer-reviewed and nothing is stated from it here.",
+      "whatWouldResolveIt": "Peer-reviewed publication of the trials, or posted registry results read against the registered design.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What weight, comorbidity and tolerability outcomes did the completed TRIUMPH phase 3 obesity trials report, and how do they compare with the registered endpoints?",
+      "opportunityType": "human_evidence",
+      "resolution": {
+        "state": "open",
+        "note": "Checked 9 December 2026, reading the nine TRIUMPH registry records directly. Four completed; only TRIUMPH-4 carries posted results, dated that same day.",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "gapType": "no_current_reviewed_evidence",
+      "statement": "What amount of retatrutide any phase 3 arm used.",
+      "why": "Across all nine registered TRIUMPH trials the arms are labelled Dose 1, Dose 2, Dose 3 or an escalation scheme, and the registry states no amount for any of them. The amounts reported anywhere in this record come from the phase 1 and phase 2 trials, which were smaller and in different populations.",
+      "whatWouldResolveIt": "Publication of the phase 3 protocols or results, which would name the arms.",
+      "verificationIssueKey": null,
+      "researchQuestion": "Which once-weekly amounts were taken into the phase 3 programme, and how were they escalated?",
+      "opportunityType": "dose_response",
+      "resolution": {
+        "state": "open",
+        "note": "Checked 9 December 2026 against all nine registry records. No arm states an amount.",
+        "checkedAt": "2026-12-09"
+      }
     }
   ],
   "routes": [

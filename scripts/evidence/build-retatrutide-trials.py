@@ -24,7 +24,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REG = ROOT / "data" / "sources" / "registry"
 OUT = ROOT / "data" / "seed" / "trials" / "retatrutide-trials.json"
-CHECKED = "2026-09-14"
+# When each record was read. The TRIUMPH records were read later than the rest,
+# and a single constant would have backdated nine of the fourteen.
+CHECKED_DEFAULT = "2026-09-14"
+CHECKED_BY_NCT = {
+    "NCT05929066": "2026-12-09", "NCT05929079": "2026-12-09", "NCT05882045": "2026-12-09",
+    "NCT05931367": "2026-12-09", "NCT06662383": "2026-12-09", "NCT06859268": "2026-12-09",
+    "NCT07035093": "2026-12-09", "NCT07232719": "2026-12-09", "NCT07357415": "2026-12-09",
+}
 
 
 def full_date(struct):
@@ -71,7 +78,7 @@ def registry_fields(nct: str) -> dict:
         "completionDate": full_date(status.get("completionDateStruct")),
         "resultsPostedDate": full_date(status.get("resultsFirstPostDateStruct")),
         "registryLastUpdate": full_date(status.get("lastUpdatePostDateStruct")),
-        "registryCheckedAt": CHECKED,
+        "registryCheckedAt": CHECKED_BY_NCT.get(nct, CHECKED_DEFAULT),
         "_monthOnly": month_only,
         "_hasDmc": (p.get("oversightModule") or {}).get("oversightHasDmc"),
     }
@@ -277,6 +284,186 @@ TRIALS = [
         ],
         "comparisons": [],
     },
+    # --- The TRIUMPH programme ---------------------------------------------
+    #
+    # Nine named phase 3 and 3b trials, read from the registry on 9 December
+    # 2026. The task that asked for this refresh named five; the registry lists
+    # nine, so nine are recorded. Together they register 8,757 participants,
+    # which is the human evidence base this record had been showing none of.
+    #
+    # Two facts hold across the whole programme and are not repeated in every
+    # note. The registered arms are labelled "Dose 1", "Dose 2" and "Dose 3";
+    # the registry states no amount for any of them, so there is no dose-arm
+    # text to record and inventing one would be the exact failure this index
+    # exists to avoid. And none of the nine has a peer-reviewed publication
+    # held here: what is held is the registered design, which is what each
+    # record claims and no more.
+    {
+        "trialKey": "retatrutide-triumph-1",
+        "nct": "NCT05929066",
+        "acronym": "TRIUMPH-1",
+        "population": "Adults 18 and over with BMI 30.0 or more, or 27.0 or more with hypertension, dyslipidaemia, obstructive sleep apnoea or cardiovascular disease, and a history of at least one unsuccessful dietary effort; without type 2 diabetes. A master protocol with two subsets enrolled against their own criteria: knee osteoarthritis (GOA1) and obstructive sleep apnoea (GSA1), as registered.",
+        "comparator": "Placebo, with a retatrutide extension period after week 80",
+        "durationText": "80 weeks placebo-controlled, with a 24-week extension to week 104 for an extension subset, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "No results posted. No protocol or statistical analysis plan posted. Registered as a master protocol: the body-weight endpoint is measured in the whole population, and the apnoea-hypopnoea and WOMAC pain endpoints only in their own subsets, so the three are not endpoints of one comparison.",
+        "documents": [
+            doc("SRC-224", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: design, arms, subsets, eligibility, outcomes, sites, dates and status."),
+        ],
+        "comparisons": [],
+    },
+    {
+        "trialKey": "retatrutide-triumph-2",
+        "nct": "NCT05929079",
+        "acronym": "TRIUMPH-2",
+        "population": "Adults 18 and over with type 2 diabetes on stable treatment for at least 90 days, BMI 27.0 or more, and a history of at least one unsuccessful dietary effort. A subset with moderate-to-severe obstructive sleep apnoea (GSA2) was enrolled against its own criteria, as registered.",
+        "comparator": "Placebo",
+        "durationText": "80 weeks, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "No results posted. No protocol or statistical analysis plan posted. The only trial of the nine enrolling people with type 2 diabetes, which is why its weight result cannot be read beside the others as though the populations matched.",
+        "documents": [
+            doc("SRC-225", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: design, arms, the apnoea subset, eligibility, outcomes, sites, dates and status."),
+        ],
+        "comparisons": [],
+    },
+    {
+        "trialKey": "retatrutide-triumph-3",
+        "nct": "NCT05882045",
+        "acronym": "TRIUMPH-3",
+        "population": "Adults 18 and over with BMI 35.0 or more and established cardiovascular disease, defined as prior myocardial infarction, prior ischaemic or haemorrhagic stroke, or symptomatic peripheral arterial disease, with a history of at least one unsuccessful dietary effort, as registered.",
+        "comparator": "Placebo",
+        "durationText": "80 weeks, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "No results posted. No protocol or statistical analysis plan posted. Registered in the highest-risk population of the nine; its primary endpoint is still percentage weight change, not a cardiovascular outcome, which the separate cardiovascular outcomes trial addresses.",
+        "documents": [
+            doc("SRC-226", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: design, arms, eligibility, outcomes, sites, dates and status."),
+        ],
+        "comparisons": [],
+    },
+    {
+        "trialKey": "retatrutide-triumph-4",
+        "nct": "NCT05931367",
+        "acronym": "TRIUMPH-4",
+        "population": "Adults 18 and over with BMI 27 or more, knee pain for more than 12 weeks and on more than 15 days of the previous month, Kellgren-Lawrence grade 2 or 3 radiographic change on central reading, meeting American College of Rheumatology criteria for osteoarthritis, with a history of at least one unsuccessful dietary effort, as registered.",
+        "comparator": "Placebo",
+        "durationText": "68 weeks, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "The only one of the nine with results posted, and they were first posted on 9 December 2026, the day this record was read. The posted results are the sponsor's structured submission to the registry: not peer-reviewed, and not a regulator's decision. They are recorded here as a document that exists; nothing is yet stated from them, because reading a results submission into claims is editorial work this record does not pretend to have done. Two co-primary endpoints: WOMAC pain and percentage weight change, both at week 68.",
+        "documents": [
+            doc("SRC-227", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: design, arms, eligibility, outcomes, sites, dates and status."),
+            doc("SRC-227", "posted_results", "posted_to_registry", "structured_record_held",
+                "The sponsor's posted participant flow, outcome measures with analyses, and adverse events.",
+                date="2026-12-09",
+                notes="Posted the day this record was read. Held, not yet read into any statement on the compound record."),
+        ],
+        "comparisons": [],
+    },
+    {
+        "trialKey": "retatrutide-triumph-5",
+        "nct": "NCT06662383",
+        "acronym": "TRIUMPH-5",
+        "population": "Adults with obesity and a history of at least one unsuccessful dietary effort, as registered.",
+        "comparator": "Tirzepatide, as an active comparator",
+        "durationText": "80 weeks, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "No results posted. The only head-to-head of the nine: retatrutide against tirzepatide rather than against placebo, which is the comparison a reader weighing the two compounds actually wants and the one no held source can yet answer.",
+        "documents": [
+            doc("SRC-228", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: design, both arms, eligibility, outcomes, sites, dates and status."),
+        ],
+        "comparisons": [],
+    },
+    {
+        "trialKey": "retatrutide-triumph-6",
+        "nct": "NCT06859268",
+        "acronym": "TRIUMPH-6",
+        "population": "Adults with obesity and a history of at least one unsuccessful dietary effort, as registered.",
+        "comparator": "Placebo, after an initial retatrutide period in every arm",
+        "durationText": "To week 116, measured from week 0, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "No results posted. Registered as a maintenance study: every arm begins on retatrutide and one is then switched to placebo, so it asks what happens when treatment stops rather than what happens when it starts.",
+        "documents": [
+            doc("SRC-229", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: the three arms including the switch to placebo, eligibility, outcomes, dates and status."),
+        ],
+        "comparisons": [],
+    },
+    {
+        "trialKey": "retatrutide-triumph-7",
+        "nct": "NCT07035093",
+        "acronym": "TRIUMPH-7",
+        "population": "Adults with axial-predominant chronic low back pain restricted to the low back or referred no further than the proximal legs, BMI 27 or more, and a history of at least one unsuccessful dietary effort, as registered.",
+        "comparator": "Placebo",
+        "durationText": "Up to 72 weeks, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "No results posted. Two co-primary endpoints: pain intensity on a numeric rating scale, and percentage weight change.",
+        "documents": [
+            doc("SRC-230", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: design, arms, eligibility, both primary outcomes, dates and status."),
+        ],
+        "comparisons": [],
+    },
+    {
+        "trialKey": "retatrutide-triumph-8",
+        "nct": "NCT07232719",
+        "acronym": "TRIUMPH-8",
+        "population": "Adults with BMI 30 or more, or 27 or more with high blood pressure, abnormal lipids, obstructive sleep apnoea or heart disease, and at least one unsuccessful attempt to lose weight by dieting; without type 2 diabetes, as registered.",
+        "comparator": "Placebo",
+        "durationText": "56 weeks, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "No results posted. The smallest of the nine as registered, and the shortest.",
+        "documents": [
+            doc("SRC-231", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: design, arms, eligibility, outcomes, dates and status."),
+        ],
+        "comparisons": [],
+    },
+    {
+        "trialKey": "retatrutide-triumph-9",
+        "nct": "NCT07357415",
+        "acronym": "TRIUMPH-9",
+        "population": "Adults with BMI 30 or more, or 27 or more with high blood pressure, abnormal lipids, obstructive sleep apnoea or heart disease, and at least one unsuccessful attempt to lose weight by dieting; without type 2 diabetes, as registered.",
+        "comparator": "No placebo arm: three escalation schemes compared with one another",
+        "durationText": "104 weeks, as registered.",
+        "analysisPopulations": None,
+        "statisticalPlan": None,
+        "oversight": None,
+        "doseArmsText": None,
+        "notes": "No results posted. Registered to compare three dose-escalation schemes against each other, with no placebo arm. The registry labels the arms Escalation 1, 2 and 3 and states no amount and no schedule for any of them, so what is registered is that the schemes differ, not how.",
+        "documents": [
+            doc("SRC-232", "registry_record", "posted_to_registry", "structured_record_held",
+                "What was registered: the three escalation arms, eligibility, outcomes, dates and status."),
+        ],
+        "comparisons": [],
+    },
 ]
 
 
@@ -305,7 +492,7 @@ def main() -> None:
     packet = {
         "packetKey": "retatrutide-trials",
         "peptideKey": "retatrutide",
-        "note": "Five registered retatrutide trials with published or registered human results, each counted once however many documents describe it. Registry facts are read from the committed snapshots in data/sources/registry (retrieved 14 September 2026). Every comparison cites two exact locations defined in data/seed/evidence/retatrutide.json. Dose arms are study-design data for practitioner depth and are never a recommended regimen.",
+        "note": "Fourteen registered retatrutide trials: the five early-phase and type 2 diabetes records read on 14 September 2026, and the nine named TRIUMPH phase 3 and 3b trials read on 9 December 2026. Each trial is counted once however many documents describe it. Registry facts are read from the committed snapshots in data/sources/registry, never retyped. Every comparison cites two exact locations defined in data/seed/evidence/retatrutide.json. Dose arms are study-design data for practitioner depth and are never a recommended regimen; across the whole TRIUMPH programme the registry states no amount for any arm, so none is recorded.",
         "trials": trials,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
