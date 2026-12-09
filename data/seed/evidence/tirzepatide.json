@@ -15,14 +15,6 @@
       {
         "alias": "LY3298176",
         "note": "The development code. Not printed by any held source; recorded because it is how the compound appears in the trial literature this index does not hold."
-      },
-      {
-        "alias": "Retatrutide",
-        "note": "A different compound with its own record. The held sources discuss the two together as successive generations; no evidence crosses between the records."
-      },
-      {
-        "alias": "Semaglutide",
-        "note": "A different compound with its own record. Used as the comparator throughout the held sources; its evidence is not tirzepatide's."
       }
     ],
     "sequence": null,

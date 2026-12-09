@@ -143,16 +143,27 @@ describe('tirzepatide', () => {
 
   /*
    * Retatrutide and semaglutide are discussed in the same passages as
-   * tirzepatide by every held source. Retatrutide has held trial evidence and
-   * tirzepatide has none, so a plain synonym between them would move real trial
-   * data onto a record built from two handbooks.
+   * tirzepatide by every held source, and the obvious way to record that is an
+   * alias. It is the wrong way twice over. A packet inserts aliases without a
+   * type, so the column default would make another record's canonical name a
+   * synonym of this one and move real trial evidence onto a record built from
+   * two handbooks. Typing it `related_but_distinct` avoids that and causes a
+   * different problem: combination pages build their match terms from every
+   * alias, so the term "Retatrutide" would be owned by two records and every
+   * report naming it would surface as an ambiguity no source actually has.
+   * The distinction belongs in the nomenclature note, which is prose for a
+   * reader and not an index entry.
    */
-  it('names the neighbouring compounds as distinct, never as synonyms', () => {
-    const aliases = new Map(
-      (peptides.get('tirzepatide')?.aliases ?? []).map((a) => [a.alias, a.aliasType]),
-    );
-    expect(aliases.get('Retatrutide')).toBe('related_but_distinct');
-    expect(aliases.get('Semaglutide')).toBe('related_but_distinct');
+  it('carries no other record’s canonical name as an alias', () => {
+    const names = new Set(seedData.peptides.map((p) => p.canonicalName.toLowerCase()));
+    const packet = packets.get('tirzepatide');
+    for (const alias of peptides.get('tirzepatide')?.aliases ?? []) {
+      expect(names.has(alias.alias.toLowerCase()), alias.alias).toBe(false);
+    }
+    for (const alias of packet?.compound.aliases ?? []) {
+      expect(names.has(alias.alias.toLowerCase()), alias.alias).toBe(false);
+    }
+    expect(packet?.compound.nomenclatureNote).toMatch(/separate compounds with separate records/i);
   });
 
   it('records the frequency disagreement rather than choosing a side', () => {

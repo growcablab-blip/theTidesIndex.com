@@ -582,16 +582,6 @@
         "alias": "GIP/GLP-1 dual agonist",
         "aliasType": "chemical_name",
         "notes": "The mechanism description both held sources lead with. Recorded so a reader searching the class reaches the record."
-      },
-      {
-        "alias": "Retatrutide",
-        "aliasType": "related_but_distinct",
-        "notes": "A different compound with its own record. The held practitioner sources discuss the two together as successive generations of the same idea, which is exactly how evidence crosses between records; it must not cross here. Retatrutide has held trial evidence and tirzepatide has none."
-      },
-      {
-        "alias": "Semaglutide",
-        "aliasType": "related_but_distinct",
-        "notes": "A different compound with its own record. Used as the comparator throughout the held sources, including in a head-to-head claim this index cannot check. Its evidence is not tirzepatide's."
       }
     ],
     "notes": "Added because two ready protocol cards name it. What is held is practitioner reference only: both sources describe Phase 3 trials without identifying them, and this index holds none of those trials. Distinguish from retatrutide, which has its own record and its own held trial evidence: tirzepatide's own trial literature is not held here, so the two records are not comparable on weight of evidence."

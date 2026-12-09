@@ -299,7 +299,22 @@ const packetGapSchema = z.object({
     })
     .nullable()
     .default(null),
-});
+})
+  /*
+   * Both fields or neither, checked here and not only in the database.
+   *
+   * The constraint has always existed; it fires when a packet is seeded. That
+   * is far too late. Four compound records sat in this repository with a
+   * half-written gap while the type checker, the linter and the whole unit
+   * suite passed, because nothing outside the seeder looked. Validating it on
+   * parse moves the failure to the moment the packet is written, and names the
+   * gap that is wrong rather than printing a constraint violation.
+   */
+  .refine((gap) => (gap.researchQuestion === null) === (gap.opportunityType === null), {
+    message:
+      'a gap needs a research question and an opportunity type together, or neither: a question with no type cannot be grouped, and a type with no question says nothing',
+    path: ['researchQuestion'],
+  });
 
 const packetTopicSchema = z.object({
   shortDescription: z.string().min(1),

@@ -34,6 +34,12 @@ describe('isPublicSurfacePath', () => {
     }
   });
 
+  it('serves combination records, whose own gate decides which slug resolves', () => {
+    for (const path of ['/combinations/bpc-157-tb-500', '/combinations/not-a-combination']) {
+      expect(isPublicSurfacePath(path), path).toBe(true);
+    }
+  });
+
   /**
    * The source register. No exposure list stands in front of it, so the
    * allowlist is the whole gate and is tested as one: a citation must resolve,
@@ -92,6 +98,10 @@ describe('isPublicSurfacePath', () => {
       '/hero/nested/file.bin',
       '/guides/recovery-protocol.exe',
       '/guides/nested/file.png',
+      '/combinations',
+      '/combinations/',
+      '/combinations/a/b',
+      '/combinations/../admin',
     ]) {
       expect(isPublicSurfacePath(path), path).toBe(false);
     }

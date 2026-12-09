@@ -95,7 +95,7 @@ as open questions in the audit, section 13.
 | 7 | Practitioner quick reference | **done** |
 | 8 | Content completeness across the index | **done** |
 | 9 | LaValle / Campbell / Tremblay coverage | **done** |
-| 10 | Combinations and stacks | not started |
+| 10 | Combinations and stacks | done |
 | 11 | Quality | not started |
 | 12 | Sources | not started |
 | 13 | Search and discovery | not started |
@@ -411,12 +411,71 @@ What it found:
 
 ---
 
+### Phase 10 — combinations and stacks (9 December 2026)
+
+The index held one combination page, for BPC-157 + TB-500, against seven
+published guide cards. A reader who followed a card to a compound and wanted to
+know what it is reported alongside had nowhere to go.
+
+**Six more now exist, and not one of them was invented.** Thirty-eight protocol
+records across the library carry the source's own words about what it reports
+the regimen alongside. Grouping them gave six pairings a held source actually
+states: the recovery card's four compounds, the releasing-hormone-analogue and
+secretagogue pairing, tesamorelin with ipamorelin, Semax with Selank, the
+metabolic group one source lists together, and the three-compound blend another
+tabulates in a single vial.
+
+Two of those are worth naming for what the page has to carry:
+
+- **Semax + Selank is an alternation, not a combination.** Both held sources
+  say to alternate them. The page says so in its own summary rather than
+  letting the headline imply otherwise.
+- **The metabolic group offers two of its five as alternatives to each other.**
+  The source writes "or". The page says the source writes "or".
+
+**The register lost its licence to say anything of its own.** The subtitle rule
+was previously enforced against a list of record objectives typed into the test
+by hand — correct for one page, and a copy that would have drifted at the
+second. `tests/unit/stack-register.test.ts` now derives that corpus from the
+seed packets using the same attribution functions the page itself uses, for
+every combination. A subtitle word of four letters or more that no record on
+that page says fails the suite, with six words of page vocabulary allowed and
+listed. A combination with no held report of its own members together fails too,
+which is the case that stops a pairing being added because it sounds plausible.
+
+**The public surface gets combination records, gated at the reading.** A new
+`/combinations/[slug]` route renders in the showcase's own register, and the
+exposure list is passed into `readStackPage` rather than applied to its result.
+That matters: attribution is built from the member list, so a compound the
+editorial gate has not released cannot reach the page through its own report or
+through another record naming it. Below two released members the route 404s, on
+the ground that one compound beside a list of names it is reported with is a
+teaser for records that are not public. `EXPOSED_COMPOUNDS` is still one
+compound, so nothing is reachable yet and a unit case asserts exactly that — it
+will fail when the list widens, which is the right moment to look.
+
+**A compound page now says what it is reported alongside**, linking only to
+combinations the same gate would open.
+
+**The integration run found a defect four days of green unit tests had not.**
+`tests/integration/every-combination-renders.test.ts` seeds the library and
+renders every combination in both depths. It failed on the first run — not on a
+combination, but on a database check constraint: two of the phase 8 packets
+carried an evidence gap with an opportunity type and no research question, which
+the schema comment said was enforced and the Zod schema did not check. Those
+packets had never been seeded. Both gaps now carry a question, and
+`packetGapSchema` validates the pairing on parse, so the failure arrives when a
+packet is written instead of when it is seeded.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
 |---|---|---|
 | lint, typecheck, unit | 7 Dec 2026 | see section 10, recorded on completion |
 | lint, typecheck, unit | 9 Dec 2026 | clean; 658 unit tests across 47 files |
+| lint, typecheck, unit, combination + seed integration | 9 Dec 2026 | clean; 695 unit tests across 48 files; every combination renders both depths |
 
 Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
 29 September 2026): 455 unit tests across 33 files, 435 integration tests across
@@ -474,4 +533,7 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-08 | Phase 8: thymosin alpha-1 safety extracted from the held LaValle copy, pp. 148-149 | Record reaches COMPLETE; nothing invented |
 | 2026-12-08 | Phase 8: four new compound records built from held sources | Tirzepatide, SS-31, 5-Amino-1MQ, NAD+; blocker B-5 closed |
 | 2026-12-09 | Phase 8: amounts moved out of claim text after the patient-boundary test refused them | 658 unit tests pass; `qa:v1-coverage` shows every record COMPLETE and no unexplained orphan |
+| 2026-12-09 | Phase 10: six combination records registered, subtitle rule derived from the packets | 7 combinations, each resting on a held report of its own members |
+| 2026-12-09 | Phase 10: `/combinations/[slug]` on the public surface, exposure passed into the reading | Nothing reachable at the current exposure, asserted; 695 unit tests pass |
+| 2026-12-09 | Phase 10: integration run caught two unseedable phase 8 gaps | Both completed; `packetGapSchema` now checks the pairing on parse |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

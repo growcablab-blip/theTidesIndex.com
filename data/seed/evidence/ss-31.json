@@ -167,7 +167,7 @@
       "why": "Neither held source prints a sequence, a formula or a molecular weight, and neither uses the name elamipretide. The identification is a reasonable inference from the mitochondrial and cardiolipin description and nothing in this library establishes it.",
       "whatWouldResolveIt": "An analytical or primary source giving the sequence, which would let this index either confirm the identity or record two compounds.",
       "verificationIssueKey": null,
-      "researchQuestion": null,
+      "researchQuestion": "Is the compound practitioner sources name SS-31 the same molecule as the one published as elamipretide, and does the sequence support it?",
       "opportunityType": "identity_clarification"
     },
     {

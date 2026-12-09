@@ -46,7 +46,7 @@ const LANE_LABEL: Readonly<Record<string, string>> = {
 // Pieces
 // ---------------------------------------------------------------------------
 
-function Readout({ value, label, detail }: { value: string; label: string; detail?: string | undefined }) {
+export function Readout({ value, label, detail }: { value: string; label: string; detail?: string | undefined }) {
   return (
     <div className="flex flex-col border-t border-[rgb(165_243_252/0.16)] pt-5">
       <dt className="order-2 mt-2.5 text-sm font-medium text-[var(--sx-soft)]">{label}</dt>
@@ -61,7 +61,7 @@ function Readout({ value, label, detail }: { value: string; label: string; detai
 }
 
 /** The reading-depth control, in the showcase register. Same action, same cookie. */
-function ReadingDepth({ mode, path }: { mode: ReadingMode; path: string }) {
+export function ReadingDepth({ mode, path }: { mode: ReadingMode; path: string }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <span className="sx-mono text-[0.6875rem] tracking-[0.14em] text-[var(--sx-faint)] uppercase">
@@ -96,7 +96,7 @@ function ReadingDepth({ mode, path }: { mode: ReadingMode; path: string }) {
 }
 
 /** Citations, behind a quiet marker. Provenance is never removed, only folded. */
-function Sources({ citations, label }: { citations: readonly Citation[]; label?: string }) {
+export function Sources({ citations, label }: { citations: readonly Citation[]; label?: string }) {
   if (citations.length === 0) return null;
   return (
     <details className="group mt-6 border-t border-[var(--sx-line)] pt-4">
@@ -314,14 +314,24 @@ function ProtocolCard({
 // The page
 // ---------------------------------------------------------------------------
 
+/** A combination page this reader can open, as the route has already gated it. */
+export interface CombinationLink {
+  readonly href: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly shown: number;
+}
+
 export function CompoundProfile({
   peptide,
   mode,
   backTo,
+  combinations = [],
 }: {
   peptide: PeptidePage;
   mode: ReadingMode;
   backTo: { href: string; label: string } | null;
+  combinations?: readonly CombinationLink[];
 }) {
   const simple = mode === 'simple';
   const path = `/compounds/${peptide.slug}`;
@@ -719,6 +729,46 @@ export function CompoundProfile({
                 ))}
               </ul>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* Reported alongside ---------------------------------------------- */}
+      {combinations.length === 0 ? null : (
+        <section className="sx-section" aria-labelledby="combinations-title">
+          <div className="sx-wrap">
+            <p className="sx-kicker">Reported alongside</p>
+            <h2 id="combinations-title" className="sx-h2 mt-5">
+              What sources report <span className="sx-glow-text">using with this.</span>
+            </h2>
+            <p className="sx-lede mt-6 max-w-[58ch]">
+              {combinations.length === 1
+                ? 'One combination record names this compound.'
+                : `${String(combinations.length)} combination records name this compound.`}{' '}
+              Each keeps three things apart: what is known about each compound alone, what sources
+              report about using them together, and what has been studied about the combination
+              itself. None of them states a combined amount.
+            </p>
+            <ul className="mt-12 grid gap-5 md:grid-cols-2">
+              {combinations.map((c) => (
+                <li
+                  key={c.href}
+                  className="rounded-2xl border border-[var(--sx-line)] bg-[var(--sx-panel)] p-6"
+                >
+                  <h3 className="text-lg leading-snug text-[var(--sx-text)]">{c.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--sx-soft)]">{c.summary}</p>
+                  <Link
+                    href={c.href}
+                    className="sx-mono mt-6 inline-flex items-center gap-2 text-[0.6875rem] tracking-[0.14em] text-[var(--sx-cyan-soft)] uppercase transition-colors hover:text-[var(--sx-text)]"
+                  >
+                    {c.shown === 2
+                      ? 'Open the combination'
+                      : `Open all ${String(c.shown)} records`}{' '}
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

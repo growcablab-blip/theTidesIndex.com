@@ -59,6 +59,62 @@ export const STACK_DEFINITIONS: readonly StackDefinition[] = [
       'What research shows for each compound on its own, which sources report using them together, and how much has been studied about the combination itself.',
     memberSlugs: ['bpc-157', 'tb-500', 'thymosin-beta-4'],
   },
+  /*
+   * The six below were added in V1 phase 8-10. Each one exists because held
+   * sources report the pairing in their own words, on a protocol record, and
+   * `tests/unit/stack-register.test.ts` now derives every subtitle's corpus
+   * from those records rather than from a list typed by hand. A register entry
+   * whose members no source reports together fails that test, which is the
+   * only thing standing between this list and a page that invents a pairing.
+   */
+  {
+    slug: 'recovery-blend',
+    title: 'BPC-157 + TB-500 + GHK-Cu + KPV',
+    subtitle: 'Healing, tissue repair and anti-inflammatory research',
+    summary:
+      'The four compounds the recovery guide names. What research shows for each on its own, which sources report them together, and how much has been studied about any of those groupings.',
+    memberSlugs: ['bpc-157', 'tb-500', 'thymosin-beta-4', 'ghk-cu', 'kpv'],
+  },
+  {
+    slug: 'gh-axis-secretagogue',
+    title: 'Modified GRF (1-29) + Ipamorelin',
+    subtitle: 'Muscle growth, fat loss and recovery research',
+    summary:
+      'A releasing-hormone analogue and a secretagogue, which several sources report in one preparation. CJC-1295 is carried as a member because sources use its name for both molecules; the page says where a report cannot be pinned to one.',
+    memberSlugs: ['mod-grf-1-29', 'ipamorelin', 'cjc-1295'],
+  },
+  {
+    slug: 'tesamorelin-ipamorelin',
+    title: 'Tesamorelin + Ipamorelin',
+    subtitle: 'Fat loss and muscle building research',
+    summary:
+      'What research shows for each compound on its own, which sources report using them together, and how much has been studied about the combination itself.',
+    memberSlugs: ['tesamorelin', 'ipamorelin'],
+  },
+  {
+    slug: 'semax-selank',
+    title: 'Semax + Selank',
+    subtitle: 'Anxiety, cognition and neuroprotection research',
+    summary:
+      'Both held sources describe alternating these two rather than giving them together, and the page keeps that distinction: what research shows for each on its own, which sources report the alternation, and how much has been studied about the pair.',
+    memberSlugs: ['semax', 'selank'],
+  },
+  {
+    slug: 'fat-loss-metabolic',
+    title: 'Metabolic and fat-loss group',
+    subtitle: 'Fat loss, obesity and metabolism research',
+    summary:
+      'Five compounds one source groups in a single list, offering two of them as alternatives to each other rather than together. What research shows for each on its own, which sources report any of them together, and how much has been studied about those groupings.',
+    memberSlugs: ['mots-c', 'tesamorelin', 'ipamorelin', 'retatrutide', 'tirzepatide'],
+  },
+  {
+    slug: 'cellular-energy-blend',
+    title: 'MOTS-c + NAD+ + 5-Amino-1MQ',
+    subtitle: 'Fat loss, reported as one blend',
+    summary:
+      'One source tabulates these three as a single blend in one vial. Two of the three are not peptides. What research shows for each on its own, which sources report the blend, and how much has been studied about it.',
+    memberSlugs: ['mots-c', 'nad-plus', '5-amino-1mq'],
+  },
 ];
 
 export function stackDefinition(slug: string): StackDefinition | null {
@@ -67,6 +123,24 @@ export function stackDefinition(slug: string): StackDefinition | null {
 
 export function stacksForCompound(slug: string): readonly StackDefinition[] {
   return STACK_DEFINITIONS.filter((s) => s.memberSlugs.includes(slug));
+}
+
+/**
+ * The combination pages a gated surface will actually open for a compound.
+ *
+ * Same threshold the route itself applies, in one place rather than two: a
+ * compound page must not offer a link to a combination that answers 404, and
+ * it must not name a pairing whose other half is not published. Pure, so the
+ * compound page pays nothing for it.
+ */
+export function stacksForCompoundWithin(
+  slug: string,
+  only: ReadonlySet<string>,
+): readonly StackDefinition[] {
+  if (!only.has(slug)) return [];
+  return STACK_DEFINITIONS.filter(
+    (s) => s.memberSlugs.includes(slug) && s.memberSlugs.filter((m) => only.has(m)).length >= 2,
+  );
 }
 
 /** A combination page as another page links to it. */
@@ -139,6 +213,15 @@ export interface StackPage {
   readonly combination: readonly CombinationReport[];
   /** The subset that is a record of people, rather than a source's advice. */
   readonly combinationHuman: readonly CombinationReport[];
+  /**
+   * Members of the register's group this reading left out.
+   *
+   * A page that silently shrinks to the compounds it is allowed to show tells
+   * the reader the group is smaller than the source said it was. The count is
+   * carried so the page can say how many are missing; the names are not, which
+   * is the whole point of leaving them out.
+   */
+  readonly withheldMemberCount: number;
 }
 
 /**
@@ -234,16 +317,37 @@ function asRows(result: unknown): readonly Record<string, unknown>[] {
   return Array.isArray(rows) ? (rows as readonly Record<string, unknown>[]) : [];
 }
 
+/**
+ * Which members a reading is allowed to use.
+ *
+ * The public surface migrates one reviewed compound at a time, so a
+ * combination page there must not read a compound the editorial gate has not
+ * released — not merely not render it. Narrowing the member list here does
+ * that at the data boundary: every later step, attribution included, is built
+ * from `members`, so an unreleased record cannot reach the page through a
+ * partner name or a report of its own. The reference application passes
+ * nothing and reads the whole group, as it always has.
+ */
+export interface StackReadingOptions {
+  readonly only?: ReadonlySet<string> | undefined;
+}
+
 export async function readStackPage(
   tx: Database,
   slug: string,
   mode: ReadingMode,
+  options: StackReadingOptions = {},
 ): Promise<StackPage | null> {
   const definition = stackDefinition(slug);
   if (definition === null) return null;
 
+  const allowed =
+    options.only === undefined
+      ? definition.memberSlugs
+      : definition.memberSlugs.filter((m) => options.only?.has(m) === true);
+
   const members: StackMemberReading[] = [];
-  for (const memberSlug of definition.memberSlugs) {
+  for (const memberSlug of allowed) {
     const page = await readPublishedPeptidePage(tx, memberSlug, mode);
     // An unpublished member takes itself out of the page rather than taking
     // the page down: the combination is still describable without it.
@@ -366,12 +470,42 @@ export async function readStackPage(
     members,
     combination,
     combinationHuman: combination.filter((c) => c.isHumanEvidence),
+    withheldMemberCount: definition.memberSlugs.length - members.length,
   };
 }
 
 /** The combination page, on the public read surface. */
-export function getStackPage(slug: string, mode: ReadingMode): Promise<StackPage | null> {
-  return withPublicSession(getPublicDb(), (tx) => readStackPage(tx, slug, mode));
+export function getStackPage(
+  slug: string,
+  mode: ReadingMode,
+  options: StackReadingOptions = {},
+): Promise<StackPage | null> {
+  return withPublicSession(getPublicDb(), (tx) => readStackPage(tx, slug, mode, options));
+}
+
+/**
+ * The combination pages a gated surface can serve, and their member counts.
+ *
+ * Two released members is the minimum: one compound and a list of names it is
+ * reported with is not a combination page, it is a compound page with a
+ * teaser. Publication is checked as well as exposure, so a released slug whose
+ * record is unpublished still does not open a page.
+ */
+export function listStacksFor(
+  only: ReadonlySet<string>,
+): Promise<readonly { stack: StackDefinition; shown: number; withheld: number }[]> {
+  return withPublicSession(getPublicDb(), async (tx) => {
+    const published = new Set(
+      asRows(await tx.execute(sql`select slug from public_v_peptides`)).map((r) =>
+        String(r['slug']),
+      ),
+    );
+    return STACK_DEFINITIONS.flatMap((stack) => {
+      const shown = stack.memberSlugs.filter((m) => only.has(m) && published.has(m)).length;
+      if (shown < 2) return [];
+      return [{ stack, shown, withheld: stack.memberSlugs.length - shown }];
+    });
+  });
 }
 
 /**

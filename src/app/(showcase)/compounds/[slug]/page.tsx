@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPeptidePage } from '@/server/public/queries';
 import { getReadingMode } from '@/server/public/reading-mode';
-import { isExposedCompound } from '@/server/public/guide-research';
+import { EXPOSED_COMPOUNDS, isExposedCompound } from '@/server/public/guide-research';
+import { stacksForCompoundWithin } from '@/server/public/stacks';
 import { PROTOCOL_GUIDES, guideHref, isGuideReady } from '@/domain/showcase/protocol-guides';
 import { CompoundProfile } from '@/components/showcase/research/compound-profile';
 
@@ -49,10 +50,26 @@ export default async function CompoundRoute({ params }: { params: Promise<{ slug
   const guide =
     PROTOCOL_GUIDES.filter(isGuideReady).find((g) => g.compoundSlugs.includes(slug)) ?? null;
 
+  /*
+   * Combinations this reader can actually open. Gated by the same list as the
+   * combination route, so a link here cannot reach a 404 and cannot name a
+   * pairing whose other compound is not published yet. A compound with no
+   * openable combination gets no section at all rather than an empty one.
+   */
+  const combinations = stacksForCompoundWithin(slug, EXPOSED_COMPOUNDS).map((stack) => ({
+    href: `/combinations/${stack.slug}`,
+    title: stack.title,
+    summary: stack.summary,
+    // How many of this reader's other compounds the page will show. The
+    // register's group may be larger; the page says so itself.
+    shown: stack.memberSlugs.filter((m) => EXPOSED_COMPOUNDS.has(m)).length,
+  }));
+
   return (
     <CompoundProfile
       peptide={peptide}
       mode={mode}
+      combinations={combinations}
       backTo={guide === null ? null : { href: guideHref(guide), label: `Back to ${guide.title}` }}
     />
   );

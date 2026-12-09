@@ -39,6 +39,13 @@ export function isPublicSurfacePath(pathname: string): boolean {
   // on the exposure list, so widening the allowlist here does not publish the
   // library — it only lets the gate be reached.
   if (/^\/compounds\/[a-z0-9-]+$/.test(path)) return true;
+  /*
+   * Combination records. Like the compound profiles above, the route carries
+   * its own gate: a slug the register does not hold, or one whose compounds are
+   * not on the exposure list, answers 404 whatever this allowlist says. The
+   * entry only lets the gate be reached.
+   */
+  if (/^\/combinations\/[a-z0-9-]+$/.test(path)) return true;
   // The source register, and a record in it. No exposure list stands in front
   // of these: `public_v_sources` already decides what is public, and it carries
   // no filename, path, hash or extracted text. A citation that cannot be
