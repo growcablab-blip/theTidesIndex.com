@@ -5,6 +5,7 @@ import { getLearningTopic, listLearningTopics } from '@/server/public/queries';
 import { getReadingMode } from '@/server/public/reading-mode';
 import {
   ClaimBlock,
+  FOUNDATION_LANE_LABEL,
   Readout,
   ReadingDepth,
   Sources,
@@ -84,7 +85,11 @@ export default async function LearnTopicRoute({
             <Readout
               value={String(topic.syntheses.length)}
               label="Syntheses"
-              detail={topic.syntheses.length === 0 ? 'None on this topic' : 'This index’s own reading'}
+              detail={
+                topic.syntheses.length === 0
+                  ? 'None published on this topic'
+                  : 'This index’s own reading'
+              }
             />
             <Readout value={String(topic.gaps.length)} label="Open questions" />
           </dl>
@@ -107,7 +112,7 @@ export default async function LearnTopicRoute({
             <ul className="mt-12 space-y-12">
               {topic.claims.map((claim) => (
                 <li key={claim.id}>
-                  <ClaimBlock claim={claim} simple={simple} />
+                  <ClaimBlock claim={claim} simple={simple} laneLabels={FOUNDATION_LANE_LABEL} />
                   <Sources citations={claim.evidence.map((e) => e.citation)} />
                 </li>
               ))}

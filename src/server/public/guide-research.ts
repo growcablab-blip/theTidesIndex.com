@@ -130,3 +130,63 @@ export const readGuideCompounds = cache(
     });
   },
 );
+
+/**
+ * Every published compound, for the index a reader browses.
+ *
+ * The same counts and the same shape as the guide reader, because a compound
+ * should not describe itself one way on a guide and another in the index. The
+ * only difference is that this asks for all of them, and that it is ordered by
+ * name, which carries no judgement: there is no ranking of compounds here and
+ * there will not be one.
+ *
+ * `exposed` says whether this surface serves a profile. An unexposed compound
+ * is still listed, with its counts, because the counts are true and the
+ * alternative is an index that grows silently — a reader who came looking for
+ * a compound this index holds would be told nothing is held.
+ */
+export const readPublishedCompounds = cache(
+  async (): Promise<readonly GuideCompound[]> =>
+    withPublicSession(getPublicDb(), async (tx) => {
+      const result = await tx.execute(sql`
+        select
+          p.slug,
+          p.canonical_name,
+          cc.label as category_label,
+          p.short_description,
+          (
+            select count(distinct c.id) from public_v_claims c
+            join public_v_claim_evidence ce on ce.claim_id = c.id
+            join public_v_evidence_types et on et.key = ce.evidence_type_key
+            where c.peptide_id = p.id and et.is_human_evidence
+          )::int as human_claims,
+          (
+            select count(distinct s.id) from public_v_claims c
+            join public_v_claim_evidence ce on ce.claim_id = c.id
+            join public_v_source_locations sl on sl.id = ce.source_location_id
+            join public_v_sources s on s.id = sl.source_id
+            where c.peptide_id = p.id
+          )::int as sources,
+          (
+            select count(*) from public_v_protocol_practitioner pr
+            where pr.peptide_id = p.id
+          )::int as protocols
+        from public_v_peptides p
+        left join public_v_compound_categories cc on cc.key = p.primary_category_key
+        order by p.canonical_name
+      `);
+      return rows<Record<string, unknown>>(result).map((row) => {
+        const slug = String(row['slug']);
+        return {
+          slug,
+          name: String(row['canonical_name']),
+          categoryLabel: str(row['category_label']),
+          shortDescription: str(row['short_description']),
+          humanClaims: Number(row['human_claims'] ?? 0),
+          sources: Number(row['sources'] ?? 0),
+          protocols: Number(row['protocols'] ?? 0),
+          exposed: isExposedCompound(slug),
+        };
+      });
+    }),
+);

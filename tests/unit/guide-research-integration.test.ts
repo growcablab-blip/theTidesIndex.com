@@ -100,6 +100,13 @@ describe('the public surface allowlist', () => {
     '/',
     '/guides/recovery-protocol',
     '/compounds/bpc-157',
+    /*
+     * The compound index, served since phase 16. It was refused while no such
+     * page existed: a reader could reach a record only from a guide, a search
+     * result or a link somebody sent them, which left no way to see what the
+     * index holds.
+     */
+    '/compounds',
     '/robots.txt',
   ])('serves %s', (path) => {
     expect(isPublicSurfacePath(path)).toBe(true);
@@ -114,7 +121,6 @@ describe('the public surface allowlist', () => {
     '/admin/review',
     '/sources/SRC-001',
     '/reference',
-    '/compounds',
     '/compounds/bpc-157/edit',
   ])('refuses %s', (path) => {
     expect(isPublicSurfacePath(path)).toBe(false);

@@ -101,8 +101,8 @@ as open questions in the audit, section 13.
 | 13 | Search and discovery | **done** |
 | 14 | Protocol explorer | **done** |
 | 15 | Learning / simple entry point | **done** |
-| 16 | Navigation | not started |
-| 17 | Home page, building to built | not started |
+| 16 | Navigation | **done** |
+| 17 | Home page, building to built | **done** |
 | 18 | Research pulse | not started |
 | 19 | Mobile, performance, accessibility | not started |
 | 20 | QA and scientific integrity | not started |
@@ -639,6 +639,53 @@ recommends anything.
 
 ---
 
+### Phases 16 and 17 — the index a reader can find, and a home page that says so (9 December 2026)
+
+**There was no compound index.** A reader could reach a record only from a
+guide, a search result, or a link somebody sent them, which left no way to see
+what this index holds — the first thing anybody wants to know and the first
+thing the home page promises. `/compounds` now lists all 28 published records
+in alphabetical order, with what is held for each.
+
+Three rules on that page. Ordered by name, because there is no best compound
+here and any other order would read as a ranking. Every published record
+listed, with its real counts, whether or not this surface serves a profile for
+it yet: the counts are true either way, and a list that quietly omitted the
+other 27 would tell a reader who came looking for a compound this index holds
+that nothing is held. And the counts say what they count — "statements resting
+on evidence from people" is not "statements", which is the whole subject.
+
+**The navigation was six anchors to the home page.** It is now the product:
+Compounds, Protocols, Foundations, Sources, Search. Phases 12 to 15 had each
+added a page that only a reader who knew its address could reach.
+
+**And the home page was a holding page.** It said a research platform was
+taking shape, in front of a research application nobody could get to. Both are
+one site now, so it says what a reader can open and links to it: the first
+action in the hero is into the compound index rather than a scroll, the
+research section is "the research platform is open" over four links, and "what
+Tides is building" is "how the index is put together".
+
+What is still to come was four items, three of which had just been delivered;
+saying they were arriving would have been false. It is now three real ones:
+more compound records as each is reviewed, the quality area on this site, and
+mechanism maps.
+
+Two defects surfaced from looking at the running site rather than at the tests.
+
+The foundations pages labelled a definition from a peer-reviewed review or a
+government glossary "Practitioner", because `reference_opinion` means "a
+reference work or an expert's opinion, not a study" and the compound pages
+shorten that to the honest short name for *their* references, which are
+handbooks. In the foundations area those references are textbooks, and the
+label misdescribed the most solid material in the index in the one place a
+reader has least ability to tell. The lane name is now a property of where it
+is read: "Reference work" there, "Practitioner" on a compound record.
+
+And all six editorial syntheses are `unpublished`. See the blockers.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -650,6 +697,7 @@ recommends anything.
 | lint, typecheck, unit, surface + source integration | 9 Dec 2026 | clean; 709 unit tests across 50 files; migration 0034 applies, no private column reaches a public relation |
 | lint, typecheck, unit, protocol library integration, production build | 9 Dec 2026 | clean; 718 unit tests across 51 files; the gated library reads nothing outside its list and no amount at simple depth; both new routes build |
 | lint, typecheck, unit, production build | 9 Dec 2026 | clean; 726 unit tests across 52 files; no amount in any of the 166 foundation statements; both foundations routes build |
+| lint, typecheck, unit, build, read on the running site | 9 Dec 2026 | clean; 726 unit tests; `/compounds` lists 28 records with 1 profile published, the explorer shows 9 protocols under the gate, search returns 18 records of which 16 open, foundations reads 166 statements |
 
 Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
 29 September 2026): 455 unit tests across 33 files, 435 integration tests across
@@ -691,6 +739,8 @@ Acquisition queue in `docs/V1_SOURCE_ACQUISITION.md`. The pre-existing queue in
 | B-6 | `patient_visibility` is false on every protocol, so simple mode shows no regimen at all | Confirm or reverse, as `docs/OWNER_DECISIONS.md` §4 asks | Simple mode states the count and the boundary instead of showing an empty section |
 | B-2 | No human scientific review has been recorded on any compound | Decide whether owner-authorised publication remains the only route | Records are published and labelled "Human review: not yet", as the 24 September amendment permits |
 | B-3 | Research-service URL and liveness unknown | Supply the Railway preview URL | Work proceeds against the local PGlite database |
+| B-7 | All 6 editorial syntheses are `unpublished`, so the foundations pages show none | Review and publish them, or say they stay internal. These are the only statements anywhere on the site written in this index's own voice rather than a source's, which is why publishing them is not a build decision | The sections are hidden when empty and the readouts say "none published", rather than claiming the area is complete |
+| B-8 | 1 of 28 published compound records is served on the public surface | Decide how far the editorial exposure list opens, given B-2: no record carries a human scientific review | `/compounds` lists all 28 with true counts and says of each unexposed one that it is held and published once reviewed |
 | B-4 | 95 sources at abstract level | Purchase decision, already answered in principle (D-05): sources are obtained when named specifically | Claims are limited to what the abstract supports, and say so |
 
 None of these blocks the build.
@@ -717,4 +767,6 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phase 13: search on the public surface, over what it can serve | A result it cannot open stays and says why; quality topics deliberately out of scope until phase 22 |
 | 2026-12-09 | Phase 14: the protocol explorer, gated in the query | Records, facets and totals all describe what the page can show |
 | 2026-12-09 | Phase 15: foundations on the public surface, 10 topics | Source statement, synthesis and open question kept visibly apart |
+| 2026-12-09 | Phase 16: a compound index, and a navigation that is the product | 28 records listed with true counts; 5 real pages in the chrome |
+| 2026-12-09 | Phase 17: the home page says what is open, and links it | "Taking shape" gone; what is next is only what is genuinely next |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

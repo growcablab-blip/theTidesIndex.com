@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 /**
- * Chrome for the public holding experience.
+ * Chrome for the public site.
  *
  * Four destinations, all within the experience itself. The research
  * application's routes are intact and reachable directly, but they are not the
@@ -20,13 +20,11 @@ import Link from 'next/link';
  * 12 and 13 is otherwise unreachable.
  */
 export const SHOWCASE_NAV = [
-  { href: '/#protocols', label: 'Protocols' },
-  { href: '/#research', label: 'Research' },
-  { href: '/#quality', label: 'Quality' },
+  { href: '/compounds', label: 'Compounds' },
+  { href: '/research/protocols', label: 'Protocols' },
   { href: '/research/learn', label: 'Foundations' },
-  { href: '/research/search', label: 'Search' },
   { href: '/research/sources', label: 'Sources' },
-  { href: '/#about', label: 'About' },
+  { href: '/research/search', label: 'Search' },
 ] as const;
 
 /**

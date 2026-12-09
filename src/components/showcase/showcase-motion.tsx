@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 /**
- * One small script drives every non-canvas motion on the holding experience,
+ * One small script drives every non-canvas motion on the home page,
  * so the page has a single client boundary for behaviour instead of dozens:
  *
  *   [data-reveal]   fades and rises in once it enters the viewport

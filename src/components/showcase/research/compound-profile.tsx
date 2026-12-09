@@ -42,6 +42,22 @@ const LANE_LABEL: Readonly<Record<string, string>> = {
   reference_opinion: 'Practitioner',
 };
 
+/**
+ * The same lane, named for where it is read.
+ *
+ * `reference_opinion` is "a reference work or an expert's opinion, not a
+ * study". On a compound record those references are practitioner handbooks,
+ * and "Practitioner" is the honest short name. In the foundations area they
+ * are textbooks, peer-reviewed reviews and government glossaries, and calling
+ * a definition from one of those "practitioner" misdescribes the most solid
+ * material in the index in the one place a reader has least ability to tell.
+ */
+export const FOUNDATION_LANE_LABEL: Readonly<Record<string, string>> = {
+  human: 'Human',
+  preclinical: 'Preclinical',
+  reference_opinion: 'Reference work',
+};
+
 // ---------------------------------------------------------------------------
 // Pieces
 // ---------------------------------------------------------------------------
@@ -173,7 +189,15 @@ function ReferenceEntry({ reference }: { reference: PageReference }) {
   );
 }
 
-export function ClaimBlock({ claim, simple }: { claim: PublicClaim; simple: boolean }) {
+export function ClaimBlock({
+  claim,
+  simple,
+  laneLabels = LANE_LABEL,
+}: {
+  claim: PublicClaim;
+  simple: boolean;
+  laneLabels?: Readonly<Record<string, string>>;
+}) {
   const body =
     simple && claim.plainLanguageText !== null ? claim.plainLanguageText : claim.claimText;
   const { lead, rest } = rankProse(body);
@@ -182,7 +206,7 @@ export function ClaimBlock({ claim, simple }: { claim: PublicClaim; simple: bool
     <div className="max-w-[68ch]">
       <p className="sx-mono flex flex-wrap items-center gap-x-3 text-[0.6875rem] tracking-[0.14em] text-[var(--sx-faint)] uppercase">
         {lanes.map((l) => (
-          <span key={l}>{LANE_LABEL[l] ?? l}</span>
+          <span key={l}>{laneLabels[l] ?? l}</span>
         ))}
         {claim.evidence.length > 0 ? (
           <span className="tracking-normal normal-case">

@@ -55,7 +55,11 @@ export default async function LearnIndexRoute() {
               <Readout
                 value={String(syntheses)}
                 label="Syntheses"
-                detail="Each naming the statements it rests on"
+                detail={
+                  syntheses === 0
+                    ? 'None published yet'
+                    : 'Each naming the statements it rests on'
+                }
               />
               <Readout value={String(gaps)} label="Open questions recorded" />
             </dl>

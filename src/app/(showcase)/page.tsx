@@ -7,7 +7,12 @@ import { ProtocolGallery } from '@/components/showcase/protocol-gallery';
 import { Building, Expansion, PlatformPreview, QualityPreview } from '@/components/showcase/platform';
 
 /**
- * Home — the public holding experience.
+ * Home.
+ *
+ * It was a holding page in front of a research application nobody could
+ * reach. Both are now one site, so the sections below describe what a reader
+ * can open rather than what is being built, and the first action on the page
+ * goes into the index.
  *
  *   dark      hero                  a person, a peptide, a signal — then one promise
  *   teal      telemetry             live counts, handing over into the light

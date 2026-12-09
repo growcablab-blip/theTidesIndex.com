@@ -68,6 +68,12 @@ export function isPublicSurfacePath(pathname: string): boolean {
    * exposure list applies: a topic is public exactly when it is published.
    */
   if (path === '/research/learn') return true;
+  /*
+   * The compound index. It lists every published record, exposed or not, with
+   * counts that are true either way, and links only the exposed ones; the
+   * profile route's own gate decides which slug resolves.
+   */
+  if (path === '/compounds') return true;
   if (/^\/research\/learn\/[a-z0-9-]+$/.test(path)) return true;
   // At least one alphanumeric, so a key made only of dots cannot be formed.
   if (/^\/research\/sources\/[A-Za-z0-9._-]*[A-Za-z0-9][A-Za-z0-9._-]*$/.test(path)) return true;

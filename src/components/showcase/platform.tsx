@@ -1,7 +1,8 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 /**
- * The second half of the holding experience: how everything connects, the
+ * The second half of the home page: how everything connects, the
  * research platform taking shape, quality science, and the library as it grows.
  *
  * These sections describe the product, never a peptide. The imagery is rendered
@@ -47,14 +48,14 @@ export function Building() {
       <div className="sx-wrap">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-end" data-reveal>
           <div>
-            <p className="sx-kicker">What Tides is building</p>
+            <p className="sx-kicker">How the index is put together</p>
             <h2 id="building-title" className="sx-h2 mt-6">
               Everything <span className="sx-glow-text">connects.</span>
             </h2>
           </div>
           <p className="sx-lede max-w-[42ch] lg:pb-3">
-            A peptide meets a receptor. A signal moves through a person. Tides follows that whole path — and the
-            evidence, protocols and quality science around every step of it.
+            A peptide meets a receptor. A signal moves through a person. The index follows that whole path, and
+            holds the evidence, the reported protocols and the quality science around every step of it.
           </p>
         </div>
       </div>
@@ -121,8 +122,30 @@ export function PlatformPreview() {
         <div className="max-w-[56rem]" data-reveal>
           <p className="sx-kicker">Research platform</p>
           <h2 id="research-title" className="sx-h2 mt-6">
-            A deeper research platform is <span className="sx-glow-text">taking shape.</span>
+            The research platform is <span className="sx-glow-text">open.</span>
           </h2>
+          <p className="sx-lede mt-6 max-w-[48ch]">
+            Not a preview of one. Compound records with every statement cited to a page, the
+            protocols sources report, the science underneath them, and the register of what this
+            index has read.
+          </p>
+          <nav aria-label="The research platform" className="mt-9 flex flex-wrap gap-3">
+            <Link href="/compounds" className="sx-btn sx-btn-primary">
+              Browse the compounds{' '}
+              <span className="sx-arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+            <Link href="/research/protocols" className="sx-btn sx-btn-ghost">
+              Reported protocols
+            </Link>
+            <Link href="/research/learn" className="sx-btn sx-btn-ghost">
+              Foundations
+            </Link>
+            <Link href="/research/sources" className="sx-btn sx-btn-ghost">
+              Source register
+            </Link>
+          </nav>
         </div>
 
         {/* One large moment: compound intelligence. */}
@@ -230,8 +253,9 @@ export function QualityPreview() {
             </h2>
           </div>
           <p className="sx-lede max-w-[42ch] lg:pb-3">
-            A peptide is only as meaningful as the material in the vial. Tides is building clear, progressive guides to
-            how peptides are identified, tested, stored and handled.
+            A peptide is only as meaningful as the material in the vial. How these compounds are identified,
+            tested, stored and handled is recorded the same way as everything else here, at a page in a source,
+            and it is the next part of the index to open.
           </p>
         </div>
 
@@ -315,7 +339,17 @@ function SampleVial() {
 // The library is expanding
 // ---------------------------------------------------------------------------
 
-const ARRIVING = ['More protocol guides', 'More compounds', 'Mechanism maps', 'Quality guides'] as const;
+/*
+ * Only what is genuinely still to come. Three of the four items here were
+ * delivered by phases 10 to 16 and saying they are arriving would now be
+ * false; a reader can reach the compounds, the protocols and the foundations
+ * from the navigation.
+ */
+const ARRIVING = [
+  'More compound records, published as each is reviewed',
+  'The quality area, on this site',
+  'Mechanism maps',
+] as const;
 
 export function Expansion() {
   return (
@@ -325,10 +359,11 @@ export function Expansion() {
         <div data-reveal>
           <p className="sx-kicker">What&rsquo;s next</p>
           <h2 id="expanding-title" className="sx-h2 mt-6">
-            The library is <span className="sx-glow-text">expanding.</span>
+            The index keeps <span className="sx-glow-text">growing.</span>
           </h2>
-          <p className="sx-lede mt-6 max-w-[40ch]">
-            New research experiences are being added. Return and you will find more of it here.
+          <p className="sx-lede mt-6 max-w-[42ch]">
+            What is here is finished and cited. What is held and not yet published says so, on the
+            page, rather than being left out.
           </p>
           <ul className="mt-9 space-y-3.5">
             {ARRIVING.map((a) => (
@@ -338,9 +373,9 @@ export function Expansion() {
               </li>
             ))}
           </ul>
-          <a href="#protocols" className="sx-btn sx-btn-primary mt-10">
-            Start with the protocol guides <span className="sx-arrow" aria-hidden="true">→</span>
-          </a>
+          <Link href="/research/search" className="sx-btn sx-btn-primary mt-10">
+            Search the index <span className="sx-arrow" aria-hidden="true">&rarr;</span>
+          </Link>
         </div>
         <div data-reveal="scale">
           <Scene

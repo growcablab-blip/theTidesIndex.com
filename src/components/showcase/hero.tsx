@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { HeroStage } from './hero/hero-stage';
 import { HERO_STILL_LQIP } from './hero/still-lqip';
 
@@ -104,11 +105,15 @@ export function Hero() {
             </p>
 
             <div className="sx-enter mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:gap-4" style={{ '--delay': '0.85s' } as React.CSSProperties}>
-              <a href="#protocols" className="sx-btn sx-btn-primary">
-                Explore protocols <span className="sx-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="#building" className="sx-btn sx-btn-ghost">
-                Discover Tides
+              {/*
+                * The first action is to enter the index, not to scroll. It was
+                * an anchor while there was nothing to enter.
+                */}
+              <Link href="/compounds" className="sx-btn sx-btn-primary">
+                Explore the compounds <span className="sx-arrow" aria-hidden="true">&rarr;</span>
+              </Link>
+              <a href="#protocols" className="sx-btn sx-btn-ghost">
+                Protocol guides
               </a>
             </div>
           </div>
