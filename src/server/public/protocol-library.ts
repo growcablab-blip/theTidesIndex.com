@@ -140,9 +140,32 @@ export async function readProtocolLibrary(
   tx: Database,
   mode: ReadingMode,
   filters: ProtocolLibraryFilters = {},
-  options: { preview?: boolean } = {},
+  options: {
+    preview?: boolean;
+    /**
+     * Compounds this reading may use, where the surface restricts them.
+     *
+     * Applied in the query rather than to its result, so a compound the
+     * editorial gate has not released is never read: not read and then
+     * filtered, not counted in a facet, not counted in a total. The reference
+     * application passes nothing and reads the whole register, as it always
+     * has. The public surface passes its exposure list, and every figure the
+     * page prints is then a figure about what the page can show.
+     */
+    only?: ReadonlySet<string> | undefined;
+  } = {},
 ): Promise<ProtocolLibrary> {
   const preview = options.preview === true;
+  const only = options.only;
+  const restricted =
+    only === undefined
+      ? sql``
+      : only.size === 0
+        ? sql`and false`
+        : sql`and pe.slug in (${sql.join(
+            [...only].map((slug) => sql`${slug}`),
+            sql`, `,
+          )})`;
   const rel = (name: keyof typeof RELATIONS): SQL =>
     sql.raw(preview ? RELATIONS[name] : name);
 
@@ -168,7 +191,7 @@ export async function readProtocolLibrary(
         left join ${rel('public_v_routes')} r on r.key = p.route_key
         join ${rel('public_v_protocol_sources')} ps on ps.protocol_id = p.id
         join ${rel('public_v_sources')} s on s.id = ps.source_id
-       where true ${notFixture}
+       where true ${notFixture} ${restricted}
        order by pe.canonical_name, s.source_key
     `),
   );
@@ -280,7 +303,7 @@ export async function readProtocolLibrary(
         left join ${rel('public_v_source_locations')} l on l.id = ps.source_location_id
         join ${rel('public_v_protocol_practitioner')} p on p.id = ps.protocol_id
         join ${rel('public_v_peptides')} pe on pe.id = p.peptide_id
-       where ${where} ${notFixture}
+       where ${where} ${notFixture} ${restricted}
        order by s.source_key
     `),
   );
@@ -300,7 +323,7 @@ export async function readProtocolLibrary(
         join ${rel('public_v_peptides')} pe on pe.id = p.peptide_id
         join ${rel('public_v_evidence_types')} et on et.key = p.evidence_type_key
         left join ${rel('public_v_routes')} r on r.key = p.route_key
-       where ${where} ${notFixture}
+       where ${where} ${notFixture} ${restricted}
        order by pe.canonical_name, p.protocol_key
     `),
   );

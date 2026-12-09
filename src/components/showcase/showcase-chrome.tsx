@@ -12,10 +12,19 @@ import Link from 'next/link';
  * needs no script, and has no hover dependency.
  */
 
+/*
+ * Every item was an anchor on the home page until phase 13. Search and the
+ * source register are pages, and a page a reader cannot reach from the chrome
+ * is a page that exists for whoever already knows its address. Phase 16 takes
+ * the whole navigation properly; these two are here because the work of phases
+ * 12 and 13 is otherwise unreachable.
+ */
 export const SHOWCASE_NAV = [
   { href: '/#protocols', label: 'Protocols' },
   { href: '/#research', label: 'Research' },
   { href: '/#quality', label: 'Quality' },
+  { href: '/research/search', label: 'Search' },
+  { href: '/research/sources', label: 'Sources' },
   { href: '/#about', label: 'About' },
 ] as const;
 

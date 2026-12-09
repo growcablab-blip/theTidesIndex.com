@@ -137,4 +137,80 @@ describe('protocol library', () => {
     const names = library.protocols.map((p) => p.peptideName);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
   });
+
+  /*
+   * The public surface reads the same library through its editorial exposure
+   * list. The restriction is applied in the query, not to its result, and the
+   * difference matters for the figures: a page that said "48 reported
+   * protocols" over a list of three would be stating what the index holds
+   * while appearing to describe what it shows.
+   */
+  describe('restricted to the compounds a surface may show', () => {
+    it('reads nothing outside the list, in the records or in any count', async () => {
+      const whole = await readProtocolLibrary(db, 'practitioner', {}, { preview: true });
+      const only = new Set(['tb-500']);
+      const narrowed = await readProtocolLibrary(db, 'practitioner', {}, { preview: true, only });
+
+      expect(narrowed.protocols.length).toBeGreaterThan(0);
+      expect(narrowed.protocols.length).toBeLessThan(whole.protocols.length);
+
+      // Records.
+      expect(new Set(narrowed.protocols.map((p) => p.peptideSlug))).toEqual(only);
+      // Per-compound summaries, which are the whole of what simple mode gets.
+      expect(narrowed.compounds.map((c) => c.slug)).toEqual(['tb-500']);
+      // Facets, including the compound facet a reader would narrow by.
+      expect(narrowed.facets.peptides.map((f) => f.value)).toEqual(['tb-500']);
+      // And the totals printed above the list.
+      expect(narrowed.totalCount).toBeLessThan(whole.totalCount);
+      expect(narrowed.totalCount).toBe(narrowed.protocols.length);
+      expect(narrowed.reviewedCount).toBeLessThanOrEqual(narrowed.totalCount);
+    });
+
+    it('reaches no amount at simple depth, restricted or not', async () => {
+      const narrowed = await readProtocolLibrary(
+        db,
+        'simple',
+        {},
+        { preview: true, only: new Set(['tb-500']) },
+      );
+      expect(narrowed.protocols).toEqual([]);
+      expect(narrowed.compounds.length).toBe(1);
+      const payload = JSON.stringify(narrowed);
+      for (const field of DOSING_FIELDS) {
+        expect(payload, field).not.toContain(field);
+      }
+    });
+
+    /*
+     * An empty list is the state this surface starts in for a compound nobody
+     * has released. It has to read as nothing rather than as everything: the
+     * `in ()` an empty set would produce is not valid SQL, and a reader that
+     * silently dropped the condition would publish the whole register.
+     */
+    it('reads nothing at all when the list is empty', async () => {
+      const none = await readProtocolLibrary(
+        db,
+        'practitioner',
+        {},
+        { preview: true, only: new Set<string>() },
+      );
+      expect(none.protocols).toEqual([]);
+      expect(none.compounds).toEqual([]);
+      expect(none.totalCount).toBe(0);
+      expect(none.filteredCount).toBe(0);
+      expect(none.facets.peptides).toEqual([]);
+      expect(none.facets.sources).toEqual([]);
+    });
+
+    it('cannot be widened by a filter the reader asks for', async () => {
+      const smuggled = await readProtocolLibrary(
+        db,
+        'practitioner',
+        { peptide: 'thymosin-beta-4' },
+        { preview: true, only: new Set(['tb-500']) },
+      );
+      expect(smuggled.protocols).toEqual([]);
+      expect(smuggled.filteredCount).toBe(0);
+    });
+  });
 });

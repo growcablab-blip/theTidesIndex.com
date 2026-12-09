@@ -51,6 +51,18 @@ export function isPublicSurfacePath(pathname: string): boolean {
   // no filename, path, hash or extracted text. A citation that cannot be
   // followed is most of the way to no citation at all.
   if (path === '/research/sources') return true;
+  /*
+   * Search. It reads only `public_v_*` and asks for only the kinds of record
+   * this surface serves, so there is no exposure list to put in front of it:
+   * a result it cannot open says so on the page rather than being hidden.
+   */
+  if (path === '/research/search') return true;
+  /*
+   * The protocol explorer. Its reader is given this surface's exposure list,
+   * so an unreleased compound is absent from the records and from every count
+   * the page prints.
+   */
+  if (path === '/research/protocols') return true;
   // At least one alphanumeric, so a key made only of dots cannot be formed.
   if (/^\/research\/sources\/[A-Za-z0-9._-]*[A-Za-z0-9][A-Za-z0-9._-]*$/.test(path)) return true;
   // A guide's own artwork files (images pass the matcher already; a PDF would not).

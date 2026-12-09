@@ -98,8 +98,8 @@ as open questions in the audit, section 13.
 | 10 | Combinations and stacks | **done** |
 | 11 | Quality | **done** |
 | 12 | Sources | **done** |
-| 13 | Search and discovery | not started |
-| 14 | Protocol explorer | not started |
+| 13 | Search and discovery | **done** |
+| 14 | Protocol explorer | **done** |
 | 15 | Learning / simple entry point | not started |
 | 16 | Navigation | not started |
 | 17 | Home page, building to built | not started |
@@ -564,6 +564,49 @@ absence.
 
 ---
 
+### Phases 13 and 14 — search, and the protocol explorer (9 December 2026)
+
+Both already existed on the reference surface and neither was reachable from
+the public one. Rebuilding them would have meant two implementations of the
+same reading, so both are the existing readers, called with this surface's
+gate, rendered in its register.
+
+**Search** reuses `src/server/search/search-service.ts` whole: full-text and
+trigram matching, so a near miss is found and an abbreviation or a research
+code reaches the record a reader means. The decision worth recording is what
+happens to a result the surface cannot open. Dropping it tells a reader
+searching for a compound this index holds that it holds nothing, which is both
+unhelpful and false. Linking it produces a refusal from the path allowlist. So
+the result stays, unlinked, and says the record is held in the index and not
+published yet — a statement about this index rather than about the compound,
+which `tests/unit/search-destinations.test.ts` holds it to.
+
+The same rule decides what is searched at all: compounds, the statements and
+reported protocols read on a compound's record, and the source register.
+Quality topics are indexed, finished, and not on this surface. A search result
+that could not open one would be the clearest possible signal that there are
+two Tides experiences, so the search does not ask for them. That is a scoping
+decision, not an oversight, and it is the item phase 22 inherits.
+
+**The protocol explorer** is `readProtocolLibrary` with one new option. The
+reader already enforced the three rules that matter — simple mode selects no
+dosing column rather than selecting one and declining to render it, nothing is
+ranked, nothing is merged — and it read the whole register. It now takes the
+compounds a surface may show and applies them in the query. In the query, not
+to its result: a page that printed "48 reported protocols" above a list of
+three would be stating what the index holds while appearing to describe what it
+shows. Records, per-compound summaries, every facet and every total now come
+from the same restricted read, and a filter a reader types cannot widen it.
+
+Both are reachable from the chrome, with the source register, which had also
+been a page only a reader who knew its address could find.
+
+Paths: `/research/search` and `/research/protocols`, beside `/research/sources`.
+The reference application still serves `/search` and `/protocols` in its own
+chrome; these are the paths that stay when it is retired.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -573,6 +616,7 @@ absence.
 | lint, typecheck, unit, combination + seed integration | 9 Dec 2026 | clean; 695 unit tests across 48 files; every combination renders both depths |
 | lint, typecheck, unit, migration + quality integration | 9 Dec 2026 | clean; 703 unit tests across 49 files; migration 0033 applies, schema parity holds, quality area seeds and renders |
 | lint, typecheck, unit, surface + source integration | 9 Dec 2026 | clean; 709 unit tests across 50 files; migration 0034 applies, no private column reaches a public relation |
+| lint, typecheck, unit, protocol library integration, production build | 9 Dec 2026 | clean; 718 unit tests across 51 files; the gated library reads nothing outside its list and no amount at simple depth; both new routes build |
 
 Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
 29 September 2026): 455 unit tests across 33 files, 435 integration tests across
@@ -637,4 +681,6 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phase 11: migration 0033, a quality topic records its own absence | The other 5 name what is missing and what would close it; none is unexplained |
 | 2026-12-09 | Phase 12: migration 0034 publishes what the index holds of each source | 97 held, 95 abstracts, 20 unfetched, 8 unobtainable, stated on every row |
 | 2026-12-09 | Phase 12: the register narrows by text, kind and hold state | One vocabulary in `src/domain/sources/access.ts`; counts derived from the rows |
+| 2026-12-09 | Phase 13: search on the public surface, over what it can serve | A result it cannot open stays and says why; quality topics deliberately out of scope until phase 22 |
+| 2026-12-09 | Phase 14: the protocol explorer, gated in the query | Records, facets and totals all describe what the page can show |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |
