@@ -254,7 +254,7 @@ function markdown(rows: readonly CoverageRow[]): string {
     }
   }
   out.push('');
-  out.push('## Compounds named on a guide with no register record');
+  out.push('## Compounds named on a guide that do not link');
   out.push('');
   const normalise = (value: string): string => value.toLowerCase().replace(/[^a-z0-9]/g, '');
   const registerNames = new Set<string>();
@@ -263,18 +263,40 @@ function markdown(rows: readonly CoverageRow[]): string {
     registerNames.add(normalise(peptide.canonicalName));
     for (const alias of peptide.aliases ?? []) registerNames.add(normalise(alias.alias));
   }
-  const orphans: string[] = [];
+  const missingRecord: string[] = [];
+  const withheld: string[] = [];
   for (const guide of PROTOCOL_GUIDES.filter(isGuideReady)) {
     for (const name of guide.compounds) {
-      if (!registerNames.has(normalise(name))) orphans.push(`${name} (${guide.title})`);
+      const reason = guide.notLinked?.[name];
+      if (reason !== undefined) {
+        withheld.push(`- **${name}** (${guide.title}) — ${reason}`);
+        continue;
+      }
+      if (!registerNames.has(normalise(name))) missingRecord.push(`${name} (${guide.title})`);
     }
   }
-  if (orphans.length === 0) {
+  out.push('A name here does not become a link on the guide page. Nothing is invented to make one.');
+  out.push('');
+  out.push('### No register record held');
+  out.push('');
+  if (missingRecord.length === 0) {
+    out.push('None. Every other name the ready guides print resolves to a record.');
+  } else {
+    out.push('Work not yet done. Each of these is a compound the index does not hold.');
+    out.push('');
+    for (const o of [...new Set(missingRecord)].sort()) out.push(`- ${o}`);
+  }
+  out.push('');
+  out.push('### Deliberately not linked');
+  out.push('');
+  if (withheld.length === 0) {
     out.push('None.');
   } else {
-    out.push('A name here does not become a link on the guide page. Nothing is invented to make one.');
+    out.push(
+      'A record exists that the printed name does not resolve to: a similar name for a different compound, or a route the record does not cover. Linking would hand a reader evidence that is not about what the card names, so the name stays plain text.',
+    );
     out.push('');
-    for (const o of [...new Set(orphans)].sort()) out.push(`- ${o}`);
+    for (const w of [...new Set(withheld)].sort()) out.push(w);
   }
   out.push('');
   return out.join('\n');

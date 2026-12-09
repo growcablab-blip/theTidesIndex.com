@@ -29,6 +29,7 @@ const ALLOWED_FIELDS = new Set([
   'focus',
   'compounds',
   'compoundSlugs',
+  'notLinked',
   'description',
   'state',
   'artwork',
@@ -89,6 +90,62 @@ describe('protocol guide register', () => {
     const guide = guideBySlug('sexual-reproductive-protocol');
     expect(guide?.compounds).toContain('Kisspeptin-10');
     expect(guide?.compoundSlugs).not.toContain('kisspeptin');
+  });
+
+  /*
+   * `notLinked` is what makes the case above legible instead of looking like an
+   * oversight. Every entry has to name a compound the card actually prints,
+   * otherwise the reason is attached to nothing and the coverage report will go
+   * on calling the real name an orphan.
+   */
+  it('only records a reason for a name the card prints', () => {
+    for (const guide of PROTOCOL_GUIDES) {
+      for (const name of Object.keys(guide.notLinked ?? {})) {
+        expect(guide.compounds, `${guide.slug}.notLinked`).toContain(name);
+        expect((guide.notLinked ?? {})[name]?.length ?? 0, `${guide.slug}.${name}`).toBeGreaterThan(40);
+      }
+    }
+  });
+
+  /*
+   * A card cannot both link a name and record why it does not. Either state is
+   * defensible; holding both means the register disagrees with itself about
+   * what a reader gets when they click.
+   */
+  it('never links more panels than the card has names', () => {
+    for (const guide of PROTOCOL_GUIDES) {
+      const withheld = Object.keys(guide.notLinked ?? {}).length;
+      expect(guide.compoundSlugs.length + withheld, guide.slug).toBeLessThanOrEqual(guide.compounds.length);
+    }
+  });
+
+  /*
+   * The intranasal NAD+ panel. The register holds `nad-plus` and no held source
+   * describes that route, so linking it would answer a reader's question about
+   * nasal use with subcutaneous and intravenous material. Unlike Kisspeptin-10
+   * this is the same compound, which is exactly why the reason has to be
+   * written down rather than inferred from a missing slug.
+   */
+  it('does not link the nasal NAD+ panel to the NAD+ record', () => {
+    const guide = guideBySlug('brain-stress-energy-protocol');
+    expect(guide?.compounds).toContain('NAD+ (nasal)');
+    expect(guide?.compoundSlugs).not.toContain('nad-plus');
+    expect(guide?.notLinked?.['NAD+ (nasal)']).toMatch(/intranasal/i);
+  });
+
+  /*
+   * The four compounds the cards named while the register held nothing. A
+   * reader following the Cellular Energy or Appetite card met plain text where
+   * every other panel was a link.
+   */
+  it('links every compound the appetite and cellular energy cards print', () => {
+    expect(guideBySlug('appetite-weight-protocol')?.compoundSlugs).toEqual(['tirzepatide', 'retatrutide']);
+    expect(guideBySlug('cellular-energy-protocol')?.compoundSlugs).toEqual([
+      'ss-31',
+      'mots-c',
+      'nad-plus',
+      '5-amino-1mq',
+    ]);
   });
 
   it('never marks a guide ready without its artwork file', () => {

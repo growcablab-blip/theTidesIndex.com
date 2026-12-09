@@ -1,0 +1,379 @@
+{
+  "packetKey": "nad-plus",
+  "peptideKey": "nad-plus",
+  "note": "Extracted 7 December 2026 from two held practitioner sources: the Hack Smith compilation (SRC-005, file pp. 91-93 and 176 of the held copy) and the Campbell cheat sheet (SRC-004, file p. 4). Added because two ready protocol cards name it, one of them for an intranasal route no held source describes. Class C: practitioner-reference throughout. Recorded as a small molecule, not a peptide. The two held sources give subcutaneous amounts that differ by a factor of four to eight at the same point in a course, and one source gives oral doses for two precursors in the same paragraph as injected doses of the coenzyme itself; the precursors are recorded as distinct compounds, not as synonyms.",
+  "compound": {
+    "shortDescription": "A coenzyme present in every living cell, not a peptide. Two practitioner sources give injected and intravenous amounts for it; the amounts disagree by several times over and no study is held.",
+    "simpleSummary": "NAD+ is **not a peptide**. It is a coenzyme that every cell already contains and uses to make energy. It is in this index because it is printed on peptide protocol cards and sold through the same channels.\n\n**The amounts here do not agree.** One source starts low and builds up over about seven weeks to several times the starting amount. The other starts straight at the level the first takes more than a month to reach, with no build-up at all. The figures are shown with the regimens at practitioner depth.\n\n**Watch for the precursors.** The same source gives oral doses for nicotinamide riboside and nicotinamide mononucleotide in the same breath as injected NAD+. Those are different compounds, and their amounts are not NAD+ amounts. This index records them as separate things.\n\n**No study of NAD+ is held here**, for energy, ageing, memory or anything else. One source says long-term safety is still being studied, which is honest and also means nobody here can tell you it is safe.\n\n**One protocol card names a nasal route.** No source held here describes NAD+ given nasally.",
+    "practitionerSummary": "NAD+ is described by Hack Smith as a coenzyme found in all living cells, essential to energy metabolism, DNA repair and cellular health, whose levels decline with age. The reported mechanism set is cofactor function in cellular respiration and ATP production through the Krebs cycle and electron transport chain, support of PARP enzymes in DNA repair, sirtuin activation, and reduction of oxidative stress. The reported application areas are cellular energy and metabolic efficiency, cognition and neuroprotection, anti-ageing and longevity, and chronic fatigue and metabolic conditions.\n\n**Three routes are described and the amounts are not comparable across them.** Intravenous, 500 to 1,000 mg per session under medical supervision. Subcutaneous, an escalation of 25 mg twice weekly for weeks 1 to 2, 50 mg twice weekly for weeks 3 to 4, 100 mg twice weekly for weeks 5 to 6, then 200 mg up to three times weekly from week 7. Oral, which the source gives not for NAD+ but for the precursors nicotinamide riboside and nicotinamide mononucleotide at 250 to 500 mg daily.\n\n**The precursor doses are not NAD+ doses.** They are recorded on this record as a distinct claim, and the register entry carries nicotinamide riboside, nicotinamide mononucleotide and NMN as related but distinct rather than as synonyms, so that search cannot merge them.\n\n**The cheat sheet disagrees with the escalation.** It gives 100 mg per dose from a 500 mg vial reconstituted with 3 ml, 100 units on a 1 ml insulin syringe, in the morning, two to three days a week, with no escalation. That is the week 5 to 6 amount of the other source's schedule offered as a starting point.\n\n**Safety is one source's list and it is explicit about its own limits.** Niacin-like flushing especially at higher doses, nausea or digestive discomfort particularly with oral supplementation, and transient fatigue or headache. The same source states that long-term safety is still being studied.\n\n**No study of any kind is held, and no held source describes an intranasal route**, which one ready protocol card names.",
+    "unknownsSummary": "**No NAD+ study is held by this index**, for energy, cognition, ageing or any chronic condition. Both held sources are practitioner references and neither cites anything.\n\n**The two held subcutaneous schedules disagree at every point.** One escalates eightfold over about seven weeks; the other starts at the level that escalation reaches in its fifth week, and does not escalate at all. No held source explains the difference.\n\n**The route amounts cannot be compared.** A per-session intravenous figure sits beside a subcutaneous escalation and an oral figure that belongs to a precursor rather than to this compound, with no bioavailability figure held for any route. Nothing here allows one to be converted into another.\n\n**Long-term safety is unestablished and the source says so.** That statement is recorded as a claim rather than paraphrased away.\n\n**No intranasal route is described by any held source**, although a ready protocol card names one. The card's name is deliberately left unlinked for that reason.\n\n**The precursor confusion is a live hazard.** One source gives oral precursor doses inside the NAD+ dosage block. Nicotinamide riboside and nicotinamide mononucleotide are different compounds and their amounts are not interchangeable with these.\n\n**No literature screen has been run for NAD+.**",
+    "aliases": [
+      {
+        "alias": "Nicotinamide adenine dinucleotide",
+        "note": "What the abbreviation stands for, as the held source spells it out in its heading."
+      },
+      {
+        "alias": "NAD",
+        "note": "The abbreviation without the oxidation state. Practitioner sources use the two interchangeably."
+      },
+      {
+        "alias": "Nicotinamide riboside",
+        "note": "A precursor, not this coenzyme. One held source gives oral doses for it inside the NAD+ dosage block, which is why it is recorded as distinct and never as a synonym."
+      },
+      {
+        "alias": "Nicotinamide mononucleotide",
+        "note": "A precursor, not this coenzyme. Recorded as distinct for the same reason."
+      }
+    ],
+    "sequence": null,
+    "molecularDescription": "Not a peptide and has no sequence. A dinucleotide coenzyme present in all living cells. No formula or molecular weight is printed by either held source.",
+    "naturalOrSynthetic": "A molecule the body makes and uses; the material described by the held sources is supplied rather than endogenous, and neither source says how it is produced.",
+    "nomenclatureNote": "Two separate naming problems meet on this record. The first is the oxidation state: NAD and NAD+ are used interchangeably by the held sources. The second matters more: nicotinamide riboside and nicotinamide mononucleotide are precursors, not this coenzyme, and one held source gives oral doses for them inside the NAD+ dosage block. The register records both precursors, and the abbreviation NMN, as related but distinct, so that no search treats a precursor dose as an NAD+ dose."
+  },
+  "locations": [
+    {
+      "key": "hacksmith-nad",
+      "sourceKey": "SRC-005",
+      "locatorText": "file pp. 91-93 of the held copy",
+      "notes": "The whole NAD+ entry: origin and the age-related decline statement, the four mechanism headings, the four impact headings, the dosage block covering intravenous, oral precursor and subcutaneous escalation, and the safety profile with its statement about long-term safety."
+    },
+    {
+      "key": "hacksmith-nad-stack",
+      "sourceKey": "SRC-005",
+      "locatorText": "file p. 176 of the held copy",
+      "notes": "The cognitive and mental health stack, where NAD+ is named alongside semax, selank or DSIP, and cerebrolysin, with no amounts for the combination."
+    },
+    {
+      "key": "cheatsheet-nad-4",
+      "sourceKey": "SRC-004",
+      "locatorText": "file p. 4 of the held copy, table row \"NAD+\"",
+      "notes": "Purpose, vial strength, reconstitution volume, per-dose amount, insulin-syringe units, timing, frequency and duration."
+    }
+  ],
+  "claims": [
+    {
+      "claimKey": "NAD-001",
+      "claimText": "Hack Smith describes NAD+ as a coenzyme found in all living cells, essential to energy metabolism, DNA repair and cellular health, and reports that its levels decline naturally with age, leading to reduced energy production, impaired DNA repair and increased oxidative stress. The reported mechanisms are cofactor function in cellular respiration enabling ATP production through the Krebs cycle and electron transport chain, support of PARP enzymes responsible for DNA repair and genomic stability, enhancement of sirtuin function, and reduction of free-radical damage.",
+      "plainLanguageText": "One handbook says NAD+ is a coenzyme every cell uses to make energy and repair DNA, that levels fall with age, and that this is why people take it.",
+      "claimCategory": "mechanism",
+      "importance": "high",
+      "interpretationNotes": "The mechanism account is ordinary biochemistry and is not in dispute; the inferential step the source makes without support is from declining levels to benefit from supplying more. That step is the one a reader needs to see, and it is the one nothing held here supports. Recorded with the mechanism so the two are not confused.",
+      "uncertaintyText": "No study is held. That NAD+ is a respiratory cofactor is textbook chemistry; that administering it raises intracellular levels, or that doing so produces any outcome, is not established by anything in this library. The source cites nothing for the age-decline statement or for any of the four mechanisms.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-nad",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Origin heading, including the age-related decline statement, and all four Mechanism headings.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "NAD-002",
+      "claimText": "Hack Smith reports that NAD+ improves ATP production, metabolic health and overall vitality; helps protect against neurodegenerative disease, supports memory and enhances mental clarity; plays a role in delaying age-related decline, promoting DNA repair and reducing oxidative stress; and may benefit individuals dealing with fatigue, metabolic disorders and neurodegenerative conditions. The same source states that long-term safety is still being studied and describes NAD+ as a promising therapeutic intervention in anti-ageing and metabolic health research.",
+      "plainLanguageText": "The handbook says NAD+ raises energy, protects the brain, slows ageing and may help people with fatigue or metabolic problems. It also says long-term safety is still being studied, which means nobody here can call it established.",
+      "claimCategory": "evidence-base",
+      "importance": "critical",
+      "interpretationNotes": "The outcome list and the source's own hedge are recorded in one claim deliberately: the same two pages assert benefit across metabolism, cognition and ageing and then say that long-term safety is still under study and that the compound is promising in research. A reader should see both at once. No study is identified for any outcome.",
+      "uncertaintyText": "No study of NAD+ is held for any of these outcomes. Each area named would require its own evidence and none is held. The source's own framing, promising in research and long-term safety still being studied, is the most accurate statement on this record and it is the source's, not this index's.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-nad",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The four Impact headings, read together with the closing sentence of the Safety Profile block in which the source states that long-term safety is still being studied.",
+          "populationModel": "Not specified. No species, population or study design appears anywhere in the entry.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "NAD-003",
+      "claimText": "Inside its NAD+ dosage block, Hack Smith gives oral doses not for NAD+ but for two precursors, stating that oral supplements are commonly taken as nicotinamide riboside (NR) or nicotinamide mononucleotide (NMN) at a daily range it prints there. These are different compounds from NAD+, and their amounts are not interchangeable with the injected or intravenous NAD+ amounts given in the same block. The precursor range is recorded with the oral route rather than here, so that it cannot be read as an NAD+ amount.",
+      "plainLanguageText": "The handbook's dosing section for NAD+ slips in oral doses for two different compounds, NR and NMN, which are precursors rather than NAD+ itself. Their amounts are not NAD+ amounts.",
+      "claimCategory": "identity",
+      "importance": "critical",
+      "interpretationNotes": "Recorded at critical importance and as an identity claim, because this is precisely how one compound's amounts become another's. The source does not flag the substitution: a reader scanning the block for an oral option finds a figure that belongs to a different molecule sitting between the intravenous and subcutaneous NAD+ figures. The register entry records both precursors, and the abbreviation NMN, as related but distinct so that search cannot merge them.",
+      "uncertaintyText": "No held source establishes what oral precursor intake does to NAD+ levels, by what conversion, or whether any outcome follows. This index holds no record for either precursor and makes no statement about them beyond the fact that they are not this compound.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-nad",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Oral Supplements item inside the Dosage and Administration block, which names the two precursors and gives 250 to 500 mg daily for them in place of any oral NAD+ figure.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "NAD-004",
+      "claimText": "Hack Smith states that NAD+ is generally well tolerated and names flushing similar to niacin, especially at higher doses; nausea or digestive discomfort, particularly with oral supplementation; and fatigue or headache in some individuals, often transient as the body adjusts. The same block states that long-term safety is still being studied.",
+      "plainLanguageText": "One handbook says NAD+ is usually tolerated well, and names flushing like niacin at higher doses, stomach upset especially with capsules, and short-lived tiredness or headache. It adds that long-term safety is still being studied.",
+      "claimCategory": "safety",
+      "importance": "high",
+      "interpretationNotes": "The only safety material held for this compound, from one uncited source. It is recorded with the source's own statement that long-term safety is still being studied, because that qualification is the most important part of it and is the kind of sentence a summary drops. The dose relationship the source attaches to flushing is recorded as stated: especially at higher doses.",
+      "uncertaintyText": "No safety study is held. There is no denominator, no duration, no reporting method and no citation behind any of the three effects. The source itself declines to call long-term safety established, and nothing in this library would support doing so either.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-nad",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Safety Profile block in full, including its closing statement about long-term safety.",
+          "populationModel": "Not specified; the source refers to some individuals.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "NAD-005",
+      "claimText": "The Campbell cheat sheet tabulates NAD+ under the purpose longevity as a single vial strength reconstituted with bacteriostatic water, with a per-dose amount, a figure in units on a U-100 insulin syringe, morning timing and a two-to-three-days-a-week frequency. The row does not add up. The units figure it prints is about one and two-thirds of the volume its own stated strength and per-dose amount require, so a reader drawing the printed units would take roughly one and two-thirds of the stated dose. The figures and the full working are recorded with the protocol and the citation, not here.",
+      "plainLanguageText": "A one-page reference table gives a vial strength, how much water to mix into it, a dose, and how many units that is on an insulin syringe. Those numbers do not agree with each other: the units it prints are about one and two-thirds of what its own dose works out to. The table is internally wrong. The figures are shown with the regimen at practitioner depth.",
+      "claimCategory": "protocol",
+      "importance": "critical",
+      "interpretationNotes": "This is the one place in the held quick-reference table where the units figure does not follow from the stated strength and volume, and it is recorded at critical importance for that reason. The arithmetic is set out with the protocol and on the citation, where amounts belong, so a reader at practitioner depth can check it line by line. A reader drawing the printed units would take roughly one and two-thirds of the stated dose. The index does not correct the table and does not guess which figure the author meant: it records the inconsistency and shows the working.",
+      "uncertaintyText": "Which of the three figures is wrong cannot be determined from the source. The vial strength, the reconstitution volume, the dose and the units are printed without any derivation, so the error could be in any of them. The table cites nothing and states no basis for any value in it.",
+      "evidence": [
+        {
+          "locationKey": "cheatsheet-nad-4",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The tabulated row, read across all eight columns, with the units figure checked against the stated strength and reconstitution volume and found not to follow from them: 500 mg in 3 ml is 166.7 mg/ml, so the 100 mg dose is 0.6 ml, which is 60 units on a U-100 syringe, not the 100 units the row prints. Drawing 100 units would give 1.0 ml, about 167 mg.",
+          "populationModel": "Not specified. The table has no population column; its purpose column gives longevity.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "The source gives no citations and no derivation for any value in the table."
+        }
+      ]
+    }
+  ],
+  "notYetSupported": [
+    {
+      "gapType": "human_evidence_not_established",
+      "statement": "Any clinical effect of administered NAD+, by any route.",
+      "why": "No study is held. Both held sources are practitioner references, neither cites anything, and one states that long-term safety is still being studied.",
+      "whatWouldResolveIt": "Published human studies of intravenous or subcutaneous NAD+, with measured outcomes rather than mechanism.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What has been measured in people given NAD+ parenterally, at what doses, and does administration change intracellular NAD+ levels?",
+      "opportunityType": "human_evidence"
+    },
+    {
+      "gapType": "conflicting_sources",
+      "statement": "What a subcutaneous NAD+ course looks like.",
+      "why": "One held source escalates eightfold in weekly amount over about seven weeks. The other starts at the level that escalation reaches in its fifth week, with no escalation at all.",
+      "whatWouldResolveIt": "A dose-ranging study, or a stated derivation from either source. Neither offers one.",
+      "verificationIssueKey": null,
+      "researchQuestion": "Is there any basis for escalating subcutaneous NAD+, and what tolerability difference does starting amount make?",
+      "opportunityType": "dose_response"
+    },
+    {
+      "gapType": "formulation_unspecified",
+      "statement": "Why the held quick-reference row for NAD+ does not add up.",
+      "why": "The row's units figure does not follow from its own stated vial strength, reconstitution volume and per-dose amount: the printed units are about one and two-thirds of what the dose works out to. One of the four figures is wrong and the source gives no derivation that would say which.",
+      "whatWouldResolveIt": "A corrected or sourced version of the table, or any statement of how its figures were derived.",
+      "verificationIssueKey": null,
+      "researchQuestion": null,
+      "opportunityType": null
+    },
+    {
+      "gapType": "route_not_established",
+      "statement": "Whether NAD+ is given intranasally, and at what amount.",
+      "why": "A ready protocol card names an intranasal NAD+ panel. No source held by this index describes an intranasal route for this compound at all, so the card's name is deliberately left unlinked rather than pointed at a record that would not support it.",
+      "whatWouldResolveIt": "Any source describing intranasal NAD+ with an amount and a basis, which would also let the card's panel link.",
+      "verificationIssueKey": null,
+      "researchQuestion": "Has intranasal NAD+ been studied, and is there any absorption measurement for that route?",
+      "opportunityType": "route_comparison"
+    },
+    {
+      "gapType": "route_not_established",
+      "statement": "How the intravenous, subcutaneous and oral amounts relate to one another.",
+      "why": "A per-session intravenous figure, a subcutaneous escalation and an oral precursor figure are printed in one block with no bioavailability figure for any of them.",
+      "whatWouldResolveIt": "Pharmacokinetic measurement for each route, which would make the amounts comparable instead of merely adjacent.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What is the bioavailability of NAD+ by subcutaneous and intravenous routes, and of its oral precursors?",
+      "opportunityType": "human_pharmacokinetics"
+    },
+    {
+      "gapType": "safety_not_established",
+      "statement": "The long-term safety of administered NAD+.",
+      "why": "The held source states in its own words that long-term safety is still being studied, and no study is held here to consult.",
+      "whatWouldResolveIt": "Long-term safety data from published studies, and any pharmacovigilance record for parenteral NAD+ products.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What adverse events have been recorded with parenteral NAD+, at what rates, and over what durations of use?",
+      "opportunityType": "human_safety"
+    },
+    {
+      "gapType": "no_current_reviewed_evidence",
+      "statement": "What a systematic search of the NAD+ literature would show.",
+      "why": "No literature screen has been run for this compound, and a screen would have to separate administered NAD+ from the much larger literature on NAD+ as an endogenous coenzyme and on its precursors.",
+      "whatWouldResolveIt": "A dedicated screen using the same method as the twelve screened compounds, with inclusion criteria that exclude endogenous-biochemistry papers and precursor trials.",
+      "verificationIssueKey": null,
+      "researchQuestion": "How large is the literature on administered NAD+ as distinct from endogenous NAD+ biochemistry and precursor supplementation?",
+      "opportunityType": "human_evidence"
+    }
+  ],
+  "routes": [
+    {
+      "routeKey": "intravenous",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "hacksmith-nad",
+      "populationModel": "Not specified beyond the source's statement that it is typically administered under medical supervision for acute conditions or high-dose protocols.",
+      "formulation": "Not described. The source gives a per-session amount and nothing about the preparation.",
+      "pkNotes": null,
+      "limitationsNotes": "The largest amounts held for this compound are on this route, and no pharmacokinetic value is held that would relate them to the subcutaneous amounts in the same block. The source attaches medical supervision to this route and to no other."
+    },
+    {
+      "routeKey": "subcutaneous",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "hacksmith-nad",
+      "populationModel": "Not specified by either source. The escalation is given by week rather than by population.",
+      "formulation": "Described by the cheat sheet as a 500 mg vial reconstituted with 3 ml of bacteriostatic water. The other source gives no formulation.",
+      "pkNotes": null,
+      "limitationsNotes": "The two held sources disagree on this route at every point: one escalates eightfold over about seven weeks, the other starts where that escalation reaches its fifth week. No held source gives a reason for escalating or for not doing so."
+    },
+    {
+      "routeKey": "oral",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "hacksmith-nad",
+      "populationModel": "Not specified.",
+      "formulation": "Supplements of the precursors nicotinamide riboside or nicotinamide mononucleotide at 250 to 500 mg daily, not of NAD+ itself.",
+      "pkNotes": "The source states that some oral NAD+ formulations exist but that bioavailability is limited, making injectable administration more effective. No figure accompanies either statement.",
+      "limitationsNotes": "Recorded with a warning rather than an amount: the only oral figures the source gives are for two precursor compounds, which are not this one. Their doses are recorded as a separate claim and must not be read as oral NAD+ doses."
+    }
+  ],
+  "protocols": [
+    {
+      "protocolKey": "NAD-PR-HACKSMITH-IV",
+      "objectiveContext": "Acute conditions or high-dose protocols, in the source's words.",
+      "populationModel": "Not specified; the source says it is typically administered under medical supervision.",
+      "routeKey": "intravenous",
+      "formulation": null,
+      "regulatoryContext": "A self-published secondary compilation's figure, with no citation and no stated derivation. Not approved labelling, and no regulatory status for administered NAD+ is held by this index at all.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "500 to 1,000 mg per session",
+      "amountUnit": "mg",
+      "frequencyText": "Per session; no interval is given",
+      "timingText": null,
+      "durationText": "Not stated",
+      "cycleText": null,
+      "titrationText": null,
+      "combinationsText": null,
+      "monitoringText": "The source attaches medical supervision to this route, and gives no monitoring parameter.",
+      "contraindicationsText": null,
+      "safetyNotes": "The same source names flushing especially at higher doses, and these are the highest amounts it gives. It also states that long-term safety is still being studied. The full safety statement is recorded as a claim on this record.",
+      "locationKey": "hacksmith-nad"
+    },
+    {
+      "protocolKey": "NAD-PR-HACKSMITH-SQ",
+      "objectiveContext": "The cellular energy, cognitive and longevity areas the source frames the compound for.",
+      "populationModel": "Not specified; the source says the later amounts depend on individual response and needs.",
+      "routeKey": "subcutaneous",
+      "formulation": null,
+      "regulatoryContext": "A self-published secondary compilation's escalation schedule, with no citation and no stated derivation. Not approved labelling.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "25 mg in weeks 1-2, 50 mg in weeks 3-4, 100 mg in weeks 5-6, then 200 mg from week 7",
+      "amountUnit": "mg",
+      "frequencyText": "Twice a week through week 6, then up to 3 times weekly from week 7",
+      "timingText": null,
+      "durationText": "The schedule is open-ended from week 7 onwards",
+      "cycleText": null,
+      "titrationText": "A fourfold escalation in four steps over six weeks, then a further doubling with an increase in frequency. The source gives no criterion for moving between steps beyond individual response and needs.",
+      "combinationsText": "The same source names NAD+ in a cognitive and mental health stack alongside semax, selank or DSIP, and cerebrolysin. That is a list, not a combined regimen, and no amounts are given for the combination.",
+      "monitoringText": null,
+      "contraindicationsText": null,
+      "safetyNotes": "Recorded here so a reader can see the shape of it: an eightfold increase in weekly amount between week 1 and week 7, printed with no monitoring parameter and no stopping criterion, by a source that says long-term safety is still being studied.",
+      "locationKey": "hacksmith-nad"
+    },
+    {
+      "protocolKey": "NAD-PR-CHEATSHEET",
+      "objectiveContext": "Longevity, which is the only purpose the table's own column gives.",
+      "populationModel": "Not specified. The table has no population column.",
+      "routeKey": "subcutaneous",
+      "formulation": "A 500 mg vial reconstituted with 3 ml of bacteriostatic water, giving about 167 mg/ml",
+      "regulatoryContext": "A one-page quick-reference table with no citations and no stated derivation for any figure. Not approved labelling. This is the one row in the held table whose insulin-syringe figure does not follow from its own stated strength and volume.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "100 mg, which the table gives as 100 units on a 1 ml insulin syringe; 100 mg of the stated mixture is about 60 units, so the row is internally inconsistent",
+      "amountUnit": "mg",
+      "frequencyText": "2 to 3 days per week",
+      "timingText": "AM",
+      "durationText": "As needed",
+      "cycleText": null,
+      "titrationText": "None. This amount is the other held source's week 5 to 6 figure, offered without any build-up to it.",
+      "combinationsText": null,
+      "monitoringText": null,
+      "contraindicationsText": null,
+      "safetyNotes": "The table carries no safety column. Recorded explicitly on this regimen: its units figure does not match its own stated strength and volume, and a reader drawing the printed units would take roughly 1.7 times the stated amount. The inconsistency is recorded as a claim on this record with the arithmetic shown.",
+      "locationKey": "cheatsheet-nad-4"
+    }
+  ],
+  "disagreements": [
+    {
+      "disagreementKey": "NAD-DIS-SQ-START",
+      "topic": "Where a subcutaneous NAD+ course starts",
+      "plainLanguageText": "One source starts low and takes about six weeks to reach the level the other starts at. A reader following the second begins where the first arrives after more than a month. Each figure is set out with its source in the positions below.",
+      "candidateExplanation": "dose",
+      "explanationNotes": "Both sources describe the same route and neither names a different population, so population does not explain the gap. The escalating source gives no reason for escalating and the flat source gives no reason for not doing so. If the escalation exists for tolerability, as the flushing note in the escalating source would suggest, then starting at the week 5 to 6 amount is a decision with consequences and no held source acknowledges making it.",
+      "resolution": "unresolved",
+      "resolutionBasis": null,
+      "resolvedAt": null,
+      "resolutionRequirement": "A dose-ranging or tolerability study for parenteral NAD+, which would establish whether escalation serves any purpose.",
+      "positions": [
+        {
+          "locationKey": "hacksmith-nad",
+          "evidenceTypeKey": "practitioner_reference",
+          "positionText": "25 mg twice a week in weeks 1-2, rising through 50 mg and 100 mg twice weekly to 200 mg up to three times weekly from week 7."
+        },
+        {
+          "locationKey": "cheatsheet-nad-4",
+          "evidenceTypeKey": "practitioner_reference",
+          "positionText": "100 mg in the morning, two to three days per week, as needed, with no escalation and no starting period."
+        }
+      ]
+    }
+  ],
+  "regulatory": [
+    {
+      "jurisdiction": "Not established",
+      "indicationContext": "Any administered use",
+      "status": "unknown",
+      "authority": "Neither held source states a regulatory position; no regulator's record has been consulted by this index",
+      "locationKey": "hacksmith-nad",
+      "checkedAt": "2026-12-07",
+      "notes": "Recorded as unknown because it is unknown here. The compound is an endogenous coenzyme, which makes its status as an administered product a question about products rather than about the molecule, and this index holds nothing on either."
+    }
+  ],
+  "products": [],
+  "forms": [],
+  "pharmacokinetics": [],
+  "identities": [
+    {
+      "identityKey": "NAD-ID-001",
+      "nameUsed": "NAD+ (Nicotinamide Adenine Dinucleotide)",
+      "chemicalForm": "A dinucleotide coenzyme present in all living cells",
+      "sequence": null,
+      "residueCount": null,
+      "molecularWeight": null,
+      "weightBasis": null,
+      "form": "unspecified",
+      "verification": "stated_by_secondary_source",
+      "usageContext": "The entry heading, which spells the abbreviation out in full, and the opening description of the coenzyme's role.",
+      "notes": "The identity point that matters is the boundary with the precursors. The same source's dosage block gives oral amounts for nicotinamide riboside and nicotinamide mononucleotide, which are different compounds. This record is the coenzyme; the precursors are recorded on the register as related but distinct and have no record of their own.",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "hacksmith-nad"
+    }
+  ],
+  "replication": [
+    {
+      "assessmentKey": "NAD-REP-001",
+      "finding": "Any clinical effect of administered NAD+.",
+      "state": "not_assessed",
+      "studyCount": null,
+      "groupCount": null,
+      "countryCount": null,
+      "models": null,
+      "humanConfirmed": false,
+      "basis": "No study is held, so there is nothing to assess. The held source's own statement that long-term safety is still being studied is an accurate description of the position and is not a replication input.",
+      "limitations": "The absence recorded here is an absence in this library. A large literature exists on NAD+ biochemistry and on precursor supplementation; neither is a literature on administered NAD+, and none of it is held.",
+      "supportingRecords": null
+    }
+  ],
+  "funding": []
+}

@@ -48,6 +48,14 @@
       "locatorText": "p. 148",
       "pageStart": 148,
       "notes": "The practitioner subcutaneous regimen and, separately, the Zadaxin regimen with its weight-based adjustment."
+    },
+    {
+      "key": "lavalle-ta1-148-149",
+      "sourceKey": "SRC-002",
+      "locatorText": "pp. 148-149",
+      "pageStart": 148,
+      "pageEnd": 149,
+      "notes": "The Warnings and Cautions block: the tolerability report and its superscript citations, the named adverse reactions, the ALT guidance, and the cautions and the one stated contraindication."
     }
   ],
   "claims": [
@@ -104,6 +112,44 @@
           "primaryTraceNote": "A practitioner handbook; no labelling document has been obtained by this index."
         }
       ]
+    },
+    {
+      "claimKey": "TA1-004",
+      "claimText": "LaValle et al. report thymosin alpha-1 as safe at the dosages they recommend and as well tolerated since 1979, stating a favourable toxicity profile in more than 3,000 individuals treated to that point, including patients with hepatocellular carcinoma, non-small-cell lung cancer, melanoma and hepatitis B and C, and tolerability in decompensated liver disease, in renal disease requiring haemodialysis and in primary immunodeficient individuals. They name injection-site redness and pain as common, and erythema, transient muscle atrophy, polyarthralgia with hand oedema and rash as rare. They also report that a transient rise in ALT to more than twice baseline can occur and advise that treatment generally continues through it unless signs or symptoms of liver failure appear.",
+      "plainLanguageText": "The handbook says this peptide has been well tolerated since 1979, in more than 3,000 people treated, including people who were seriously ill. It names sore, red injection sites as common and a short list of rare reactions. It also says a liver blood test can temporarily double, and that treatment is usually continued unless there are signs of liver failure.",
+      "claimCategory": "safety",
+      "importance": "critical",
+      "interpretationNotes": "This is a practitioner handbook's safety summary, not a safety database and not a held study. The figure of more than 3,000 treated individuals rests on four superscript citations in the held copy, none of which this index has obtained, so the denominator, the follow-up, the reporting method and who collected the numbers are all unknown here. The ALT statement is recorded in full because it is the one place where the source tells a reader to carry on through an abnormal result, and a reader who meets that advice should be able to see exactly whose advice it is.",
+      "uncertaintyText": "No safety study of thymosin alpha-1 is held by this index. An absence of reported problems in a handbook's account is not an established safety profile: the cited literature has not been obtained, no adverse-event reporting rate can be derived from what is held, and the guidance to continue through an ALT rise of more than twice baseline is a single secondary source's advice with no held evidence behind it.",
+      "evidence": [
+        {
+          "locationKey": "lavalle-ta1-148-149",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Warnings and Cautions block: the tolerability report with its four superscript citations, the common and rare adverse reactions, and the ALT paragraph.",
+          "populationModel": "Not specified beyond the disease groups named in the tolerability report.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "The tolerability figure is supported in the held copy by superscript citations only. None has been obtained by this index, so everything recorded here is the handbook's characterisation."
+        }
+      ]
+    },
+    {
+      "claimKey": "TA1-005",
+      "claimText": "LaValle et al. state that thymosin alpha-1 should not be used in individuals who are being deliberately immunosuppressed, advise caution in pregnant or nursing women, and state that safety in paediatrics has not been established.",
+      "plainLanguageText": "The handbook says not to use it in someone whose immune system is being suppressed on purpose, to be careful in pregnancy and breastfeeding, and that it has not been shown to be safe in children.",
+      "claimCategory": "safety",
+      "importance": "critical",
+      "interpretationNotes": "Recorded as its own claim rather than folded into the tolerability summary, because a contraindication and a tolerability report are different kinds of statement and a reader should not have to separate them. The deliberate-immunosuppression statement is the only unqualified prohibition the monograph prints, and it follows from the compound's described mechanism: a peptide used to raise immune responses runs against the purpose of treatment intended to lower them.",
+      "uncertaintyText": "All three statements are the handbook's, with no citation attached to any of them in the held copy and no study held here. The handbook does not say what deliberate immunosuppression covers in practice, nor what the paediatric position rests on.",
+      "evidence": [
+        {
+          "locationKey": "lavalle-ta1-148-149",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The closing cautions of the Warnings and Cautions block.",
+          "populationModel": "Named groups: people under deliberate immunosuppression, pregnant or nursing women, and children.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "No citation is attached to these statements in the held copy."
+        }
+      ]
     }
   ],
   "notYetSupported": [
@@ -133,6 +179,15 @@
       "verificationIssueKey": null,
       "researchQuestion": "What human literature exists for thymalfasin, given a marketed product has existed for some time?",
       "opportunityType": "human_evidence"
+    },
+    {
+      "gapType": "safety_not_established",
+      "statement": "What the reported tolerability in more than 3,000 treated individuals actually rests on.",
+      "why": "The figure carries four superscript citations in the held copy and none has been obtained. Without them this index cannot say over what period, in what settings, or by what reporting method those individuals were followed.",
+      "whatWouldResolveIt": "The four cited papers behind the tolerability statement, and any pharmacovigilance record for thymalfasin where the marketed product is sold.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What adverse events have been recorded for thymalfasin, at what rates, and over what duration of use?",
+      "opportunityType": "human_evidence"
     }
   ],
   "routes": [
@@ -159,9 +214,9 @@
       "amountUnit": "mg",
       "frequencyText": "Every third day",
       "durationText": "From 2 weeks for viral infection, to 3 months or longer for HIV, cancer, hepatitis B or C, or complicated immune suppression or over-activation; the source also refers to multiple overlapping courses",
-      "monitoringText": null,
-      "contraindicationsText": null,
-      "safetyNotes": null,
+      "monitoringText": "The monograph advises that a transient rise in ALT to more than twice baseline can occur and that treatment generally continues unless signs or symptoms of liver failure appear. The advice is the handbook's; no study supports it here.",
+      "contraindicationsText": "The monograph states this should not be used in individuals being deliberately immunosuppressed, advises caution in pregnant or nursing women, and states that safety in paediatrics has not been established.",
+      "safetyNotes": "The monograph reports the peptide as well tolerated at its recommended dosages, naming injection-site redness and pain as common and erythema, transient muscle atrophy, polyarthralgia with hand oedema and rash as rare. This is a practitioner handbook's summary, not held safety evidence; see the safety claims on this record.",
       "locationKey": "lavalle-ta1-148"
     },
     {
@@ -176,9 +231,9 @@
       "amountUnit": "mg",
       "frequencyText": "Twice weekly",
       "durationText": "6 to 12 months",
-      "monitoringText": "The source notes that individual dosage requirements may vary.",
-      "contraindicationsText": null,
-      "safetyNotes": null,
+      "monitoringText": "The source notes that individual dosage requirements may vary. Its ALT guidance is printed for the compound rather than for this regimen specifically.",
+      "contraindicationsText": "The monograph's cautions are printed for the compound rather than for this regimen: not for use in individuals being deliberately immunosuppressed, caution in pregnant or nursing women, paediatric safety not established.",
+      "safetyNotes": "The monograph's Warnings and Cautions block covers the compound, not this regimen alone, and this index holds no labelling document for the marketed product. Nothing specific to the Zadaxin schedule is recorded here.",
       "locationKey": "lavalle-ta1-148"
     }
   ],

@@ -1,0 +1,349 @@
+{
+  "packetKey": "ss-31",
+  "peptideKey": "ss-31",
+  "note": "Extracted 7 December 2026 from two held practitioner sources: the Hack Smith compilation (SRC-005, file pp. 107-108 of the held copy) and the Campbell cheat sheet (SRC-004, file p. 4). Added because a ready protocol card names it. Class C: practitioner-reference throughout. The two sources give regimens that differ by several times over and the disagreement is recorded rather than resolved. Neither source prints a sequence, so this index cannot confirm that what they call SS-31 is the compound whose clinical literature is published as elamipretide.",
+  "compound": {
+    "shortDescription": "A mitochondria-targeting peptide that two practitioner sources describe for mitochondrial protection and longevity. No study is held, and the two sources' regimens differ by several times over.",
+    "simpleSummary": "SS-31 is described as a short peptide that goes to the mitochondria, the parts of a cell that make its energy, and protects them from oxidative damage.\n\n**The two sources here do not agree on the amount.** Put on the same footing as weekly totals, the figures held differ by between four and eight times over, and two of them sit in the same paragraph of the same book. Nobody here explains it. The figures themselves are shown with the regimens at practitioner depth.\n\n**No study of SS-31 is held by this index**, for any of the uses described. One source says it has been studied extensively; this index does not hold any of that work.\n\n**It has another name you will meet elsewhere.** The clinical literature publishes this compound as elamipretide. Neither source here prints that name, and neither prints a sequence, so this index cannot confirm the two are the same thing.",
+    "practitionerSummary": "SS-31 is described by Hack Smith as a mitochondria-targeting peptide developed to mitigate oxidative stress, improve energy production and support cellular longevity. The reported mechanism is selective binding to cardiolipin, a mitochondrial phospholipid, stabilising mitochondrial membranes and reducing oxidative damage, with improved ATP production and support for high-energy-demand tissue. The reported application areas are anti-ageing and longevity, cardiovascular protection including ischaemia-reperfusion injury and heart failure, and neuroprotection.\n\n**Two regimens are recorded separately and they disagree by several times over.** Hack Smith gives 10 to 20 mg weekly subcutaneously, and separately names a schedule of 4 mg daily for 10 to 20 days, in 12-week cycles. The cheat sheet gives 500 mcg per dose from a 10 mg vial reconstituted with 2 ml, five days on and two days off, which is 2.5 mg a week. The disagreement is recorded on this record.\n\n**Hack Smith's own two figures do not reconcile either.** 10 to 20 mg weekly is 1.4 to 2.9 mg a day across a week; 4 mg daily for 10 to 20 days is 28 mg a week. The same paragraph gives both without saying which applies when.\n\n**No study is held.** The source states the compound has been extensively studied for anti-ageing, cardiovascular health and neuroprotection, and identifies no study. This index holds none.\n\n**The name is a problem a reader will meet.** The clinical literature publishes this compound as elamipretide, with development names Bendavia and MTP-131. No held source uses any of those names, and no held source prints a sequence, so the identification rests on nothing in this library.",
+    "unknownsSummary": "**No SS-31 study is held by this index**, for any indication, in any species. One source says the compound has been studied extensively and names no study.\n\n**The held regimens differ by four to eight times over and nobody resolves it.** One source gives a weekly figure and, in the same paragraph, a daily course of 10 to 20 days whose weekly total is several times higher. A second source's weekly total is a fraction of either. No held source explains any of the differences.\n\n**No sequence, formula or molecular weight is held.** Neither source prints one. This index therefore cannot confirm that the compound the practitioner sources call SS-31 is the compound whose clinical literature is published as elamipretide, and the aliases on the register record say so.\n\n**The cardiolipin mechanism is stated and not sourced.** It is a specific, checkable molecular claim, printed by one uncited secondary source.\n\n**No regulatory position is held.** Neither source says whether the compound is approved, investigational or neither, anywhere.\n\n**No literature screen has been run for SS-31.**",
+    "aliases": [
+      {
+        "alias": "Elamipretide",
+        "note": "The international non-proprietary name under which this compound's clinical literature is published. No held source uses it, and no held source prints a sequence, so the identification is recorded as unconfirmed."
+      },
+      {
+        "alias": "Bendavia",
+        "note": "A development name for the same compound. Not printed by any held source."
+      },
+      {
+        "alias": "MTP-131",
+        "note": "A development code for the same compound. Not printed by any held source."
+      }
+    ],
+    "sequence": null,
+    "molecularDescription": "No sequence, formula or molecular weight is printed by either held source. The compound is described only functionally, as a peptide that targets mitochondria and binds cardiolipin.",
+    "naturalOrSynthetic": "synthetic",
+    "nomenclatureNote": "The practitioner sources call it SS-31 and nothing else. The clinical literature publishes the compound as elamipretide, and Bendavia and MTP-131 appear as development names. Because no held source prints a sequence, this index records the other names as names a reader will meet, not as a verified identity."
+  },
+  "locations": [
+    {
+      "key": "hacksmith-ss31",
+      "sourceKey": "SRC-005",
+      "locatorText": "file pp. 107-108 of the held copy",
+      "notes": "The whole SS-31 entry: origin, the cardiolipin and energy-optimisation mechanism headings, the impact list across ageing, cardiovascular and neurological areas, the dosage block with both figures and the cycle length, and the safety profile."
+    },
+    {
+      "key": "cheatsheet-ss31-4",
+      "sourceKey": "SRC-004",
+      "locatorText": "file p. 4 of the held copy, table row \"SS-31\"",
+      "notes": "Purpose, vial strength, reconstitution volume, per-dose amount, insulin-syringe units, timing, frequency and cycle."
+    }
+  ],
+  "claims": [
+    {
+      "claimKey": "SS31-001",
+      "claimText": "Hack Smith describes SS-31 as a mitochondria-targeting peptide designed to protect and enhance mitochondrial function, reporting that it binds selectively to cardiolipin, a mitochondrial phospholipid, stabilising mitochondrial membranes and reducing oxidative damage, and that it improves ATP production, mitigates mitochondrial dysfunction and supports tissue health particularly in high-energy-demand organs including the heart, brain and muscles.",
+      "plainLanguageText": "One handbook says SS-31 attaches to a specific fat found in mitochondria, steadies their membranes, cuts oxidative damage and raises energy output, especially in the heart, brain and muscle.",
+      "claimCategory": "mechanism",
+      "importance": "high",
+      "interpretationNotes": "Recorded because it is specific enough to be checked: cardiolipin binding is a molecular claim with a literature behind it, and a reader should be able to see both that the claim is this precise and that nothing in this library supports it. No study is cited in the held copy for any part of it.",
+      "uncertaintyText": "No mechanistic study is held. One uncited secondary source is the whole basis. Whether the binding has been demonstrated, in what system, at what concentration, and whether membrane stabilisation follows from it are all unestablished here.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-ss31",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Origin heading and both Mechanism headings: mitochondrial protection and antioxidant effects, and cellular longevity and energy optimisation.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "SS31-002",
+      "claimText": "Hack Smith states that SS-31 has been extensively studied for its potential in anti-ageing, cardiovascular health and neuroprotection, and reports promise in protecting cardiac tissue, reducing ischaemia-reperfusion injury and improving heart function in conditions such as heart failure and myocardial infarction, a possible role in reducing neurodegeneration and protecting against Alzheimer's and Parkinson's disease, and enhanced mitochondrial resilience slowing age-related cellular decline. No study is identified anywhere in the held copy.",
+      "plainLanguageText": "The handbook says the compound has been studied a lot, and lists heart attack, heart failure, Alzheimer's, Parkinson's and ageing as areas where it shows promise. It names no study, and this index holds none.",
+      "claimCategory": "evidence-base",
+      "importance": "critical",
+      "interpretationNotes": "The claim most likely to be read as evidence, and recorded at critical importance for that reason. A secondary source asserting extensive study is not extensive study: the indication list spans cardiology, neurology and ageing, each of which would need its own evidence, and this index holds none of it. The phrase extensively studied is the author's.",
+      "uncertaintyText": "No study of SS-31 is held by this index for any of these areas. Which studies, in what species, at what exposures, with what endpoints, and whether any involved people are all unknown here. An assertion of extensive study with no study named is weaker than a single cited paper would be.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-ss31",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The closing sentence of the Origin heading and the three Impact headings, read together as the source's account of the evidence base.",
+          "populationModel": "Not specified. No species, population or study design is given anywhere in the entry.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source, so there is nothing to trace."
+        }
+      ]
+    },
+    {
+      "claimKey": "SS31-003",
+      "claimText": "Hack Smith states that SS-31 is considered safe and well tolerated with minimal reported side effects, naming localised injection site irritation such as redness or swelling, and transient fatigue in some users as the body adjusts to mitochondrial optimisation.",
+      "plainLanguageText": "The handbook says it is considered safe, with little more than a sore injection site and some short-lived tiredness.",
+      "claimCategory": "safety",
+      "importance": "high",
+      "interpretationNotes": "The only safety material held for this compound, from one uncited source, and recorded so that a reader can see how thin it is. The explanation offered for the fatigue, that the body is adjusting to mitochondrial optimisation, is the source's own framing of a symptom rather than a finding, and is recorded as such.",
+      "uncertaintyText": "No safety study is held. Minimal reported side effects is a statement about reports nobody here can inspect: there is no denominator, no duration, no reporting method and no citation. The absence of recorded problems in one secondary source is not a safety profile.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-ss31",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Safety Profile block in full.",
+          "populationModel": "Not specified; the source refers only to some users.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "SS31-004",
+      "claimText": "The Campbell cheat sheet tabulates SS-31 under the purpose longevity as a single vial strength reconstituted with bacteriostatic water, with a per-dose amount, a corresponding figure in units on a U-100 insulin syringe, morning timing, five days on and two days off, and an eight-weeks-on, eight-weeks-off cycle. The row is internally consistent: the units figure follows exactly from the vial strength and the reconstitution volume the same row states. The amounts and the working are recorded with the protocol and the citation, not here.",
+      "plainLanguageText": "A one-page reference table gives a vial strength, how much water to mix into it, a dose, and how many units that works out to on an insulin syringe, taken in the morning five days a week. The numbers check out against each other. The amounts themselves are shown with the regimen at practitioner depth.",
+      "claimCategory": "protocol",
+      "importance": "medium",
+      "interpretationNotes": "Recorded with the arithmetic checked, because a units figure that does not follow from the strength and volume is the most dangerous error a quick-reference table can carry. It does follow here. That is internal consistency and nothing else: the table cites nothing, and its weekly total is a fraction of the other held source's.",
+      "uncertaintyText": "The cheat sheet states no derivation for any figure in it. Its weekly total is between a quarter and an eighth of the weekly figure the other held source gives, and that disagreement is recorded separately on this record.",
+      "evidence": [
+        {
+          "locationKey": "cheatsheet-ss31-4",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The tabulated row, read across all eight columns, with the units figure checked against the stated strength and reconstitution volume: 10 mg in 2 ml is 5 mg/ml, so the 500 mcg dose is 0.1 ml, which is the 10 units the row prints on a U-100 syringe.",
+          "populationModel": "Not specified. The table has no population column; its purpose column gives longevity.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "The source gives no citations and no derivation for any value in the table."
+        }
+      ]
+    },
+    {
+      "claimKey": "SS31-005",
+      "claimText": "The two held sources give three different amounts for the same compound by the same route, and one of them gives two of the three. Hack Smith's dosage block states a typical weekly dose and, immediately after it, a daily course of 10 to 20 days whose weekly total is several times higher. The cheat sheet's row works out to a fraction of either. Converted to weekly totals the three span roughly an order of magnitude, and each figure is set out with its source in the disagreement on this record.",
+      "plainLanguageText": "Put on the same footing as weekly totals, the three amounts held for this compound span roughly an order of magnitude from smallest to largest. Two of the three are in the same paragraph of the same book.",
+      "claimCategory": "protocol",
+      "importance": "critical",
+      "interpretationNotes": "Recorded as a claim as well as a disagreement, because the arithmetic is the point and a reader should be able to see it once rather than reconstruct it from three protocol records. The conversions are set out on the disagreement's positions, where the figures belong, so each can be checked against its own source. Nothing here says which figure is right, and this index does not choose.",
+      "uncertaintyText": "No held source reconciles any of the three figures, and no held source gives a pharmacokinetic basis that would explain a difference of an order of magnitude. The daily schedule is time-limited at 10 to 20 days while the weekly figure carries no duration, which may be why they differ, but no source says so.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-ss31",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Dosage and Administration block, which prints the weekly figure and the daily schedule one after the other without saying when either applies.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        },
+        {
+          "locationKey": "cheatsheet-ss31-4",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The per-dose amount and the five-days-on frequency, from which the weekly total follows.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "The source gives no derivation for its figures."
+        }
+      ]
+    }
+  ],
+  "notYetSupported": [
+    {
+      "gapType": "human_evidence_not_established",
+      "statement": "Any clinical effect of SS-31, for any of the described uses.",
+      "why": "No study is held. One source asserts extensive study across cardiology, neurology and ageing and identifies nothing; the other is a table.",
+      "whatWouldResolveIt": "The published clinical studies of this compound, which are indexed under elamipretide rather than SS-31.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What outcomes have been measured for elamipretide in people, in which conditions, and at what doses?",
+      "opportunityType": "human_evidence"
+    },
+    {
+      "gapType": "conflicting_sources",
+      "statement": "How much SS-31 the held sources actually describe, and on what schedule.",
+      "why": "Three weekly totals are held for the same compound by the same route, spanning roughly an order of magnitude. Two of them are printed in the same paragraph of the same source.",
+      "whatWouldResolveIt": "A primary study or a labelling document giving a studied dose, or a stated derivation from either source. Neither offers one.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What doses of elamipretide have been studied in people, by what route, and over what durations?",
+      "opportunityType": "dose_response"
+    },
+    {
+      "gapType": "terminology_unresolved",
+      "statement": "Whether the compound the practitioner sources call SS-31 is the compound published as elamipretide.",
+      "why": "Neither held source prints a sequence, a formula or a molecular weight, and neither uses the name elamipretide. The identification is a reasonable inference from the mitochondrial and cardiolipin description and nothing in this library establishes it.",
+      "whatWouldResolveIt": "An analytical or primary source giving the sequence, which would let this index either confirm the identity or record two compounds.",
+      "verificationIssueKey": null,
+      "researchQuestion": null,
+      "opportunityType": "identity_clarification"
+    },
+    {
+      "gapType": "regulatory_status_unverified",
+      "statement": "Whether SS-31 is approved, investigational or neither, in any jurisdiction.",
+      "why": "Neither held source says anything about regulatory status. No regulator's record has been consulted here.",
+      "whatWouldResolveIt": "A regulator's own record, or a trial registry entry, for elamipretide.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What is the development and regulatory status of elamipretide, and in which indications?",
+      "opportunityType": "regulatory_position"
+    },
+    {
+      "gapType": "safety_not_established",
+      "statement": "What the reported tolerability of SS-31 rests on.",
+      "why": "One uncited secondary source calls it safe and well tolerated with minimal reported side effects. There is no denominator, no duration and no reporting method behind that.",
+      "whatWouldResolveIt": "Safety data from the published clinical studies, and any pharmacovigilance record.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What adverse events have been recorded for elamipretide in trials, at what rates and over what durations?",
+      "opportunityType": "human_safety"
+    },
+    {
+      "gapType": "no_current_reviewed_evidence",
+      "statement": "What a systematic search of the SS-31 literature would show.",
+      "why": "No literature screen has been run for this compound, and a screen would need to search both names to find anything.",
+      "whatWouldResolveIt": "A dedicated screen using the same method as the twelve screened compounds, searching SS-31 and elamipretide together.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What is the size and composition of the elamipretide literature, and how much of it is human and primary?",
+      "opportunityType": "human_evidence"
+    }
+  ],
+  "routes": [
+    {
+      "routeKey": "subcutaneous",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "hacksmith-ss31",
+      "populationModel": "Not specified by either source. One refers to individuals with age-related disease, cardiovascular conditions and metabolic disorders as the people for whom it holds potential, without tying that to a regimen.",
+      "formulation": "Described by the cheat sheet as a 10 mg vial reconstituted with 2 ml of bacteriostatic water. The other source gives no formulation.",
+      "pkNotes": null,
+      "limitationsNotes": "The only route either source describes. No pharmacokinetic value of any kind is held for this compound, which is why the four to eight-fold disagreement in weekly amount cannot be assessed here at all."
+    }
+  ],
+  "protocols": [
+    {
+      "protocolKey": "SS31-PR-HACKSMITH-WEEKLY",
+      "objectiveContext": "Mitochondrial protection, longevity and the cardiovascular and neurological areas the source frames the compound for.",
+      "populationModel": "Not specified; the source says the dose depends on individual needs and clinical applications.",
+      "routeKey": "subcutaneous",
+      "formulation": null,
+      "regulatoryContext": "A self-published secondary compilation's dosage figure, with no citation and no stated derivation. Not approved labelling, and no regulatory status for this compound is held by this index at all.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "10 to 20 mg",
+      "amountUnit": "mg",
+      "frequencyText": "Weekly",
+      "timingText": null,
+      "durationText": "Not stated for this figure",
+      "cycleText": "The source gives 12-week cycles with breaks in between, which it attaches to the compound rather than to either figure specifically",
+      "titrationText": null,
+      "combinationsText": null,
+      "monitoringText": null,
+      "contraindicationsText": null,
+      "safetyNotes": "The same source calls the compound safe and well tolerated, naming injection site irritation and transient fatigue. That is the whole of the held safety material, and it is recorded as a claim on this record.",
+      "locationKey": "hacksmith-ss31"
+    },
+    {
+      "protocolKey": "SS31-PR-HACKSMITH-DAILY",
+      "objectiveContext": "The same areas; the source presents this as one common schedule rather than for a distinct purpose.",
+      "populationModel": "Not specified; the source says it depends on individual needs and clinical applications.",
+      "routeKey": "subcutaneous",
+      "formulation": null,
+      "regulatoryContext": "A second figure from the same uncited source, printed immediately after the first and not reconciled with it. Not approved labelling.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "4 mg",
+      "amountUnit": "mg",
+      "frequencyText": "Daily",
+      "timingText": null,
+      "durationText": "10 to 20 days",
+      "cycleText": "The source gives 12-week cycles with breaks in between, without saying how a 10 to 20 day course sits inside one",
+      "titrationText": null,
+      "combinationsText": null,
+      "monitoringText": null,
+      "contraindicationsText": null,
+      "safetyNotes": "Recorded here so a reader can see it: this schedule is about 28 mg a week, above the upper end of the same source's own weekly figure, printed in the same paragraph with no explanation and no monitoring instruction.",
+      "locationKey": "hacksmith-ss31"
+    },
+    {
+      "protocolKey": "SS31-PR-CHEATSHEET",
+      "objectiveContext": "Longevity, which is the only purpose the table's own column gives.",
+      "populationModel": "Not specified. The table has no population column.",
+      "routeKey": "subcutaneous",
+      "formulation": "A 10 mg vial reconstituted with 2 ml of bacteriostatic water, giving 5 mg/ml",
+      "regulatoryContext": "A one-page quick-reference table with no citations and no stated derivation for any figure. Not approved labelling. Its weekly total is a fraction of the other held source's.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "500 mcg, which the table gives as 10 units on a 1 ml insulin syringe",
+      "amountUnit": "mcg",
+      "frequencyText": "5 days on, 2 days off",
+      "timingText": "AM",
+      "durationText": "8 weeks on, 8 weeks off",
+      "cycleText": "8 weeks on, 8 weeks off",
+      "titrationText": null,
+      "combinationsText": null,
+      "monitoringText": null,
+      "contraindicationsText": null,
+      "safetyNotes": "The table carries no safety column and this source gives no safety information for any compound in it.",
+      "locationKey": "cheatsheet-ss31-4"
+    }
+  ],
+  "disagreements": [
+    {
+      "disagreementKey": "SS31-DIS-AMOUNT",
+      "topic": "How much SS-31 is given in a week",
+      "plainLanguageText": "Converted to weekly totals, the held sources give three different amounts for the same compound by the same route, the largest several times the smallest. Two of those three figures sit in the same paragraph of the same book. Each is set out with its source in the positions below.",
+      "candidateExplanation": "dose",
+      "explanationNotes": "This is not a difference in wording or in units. Converted to weekly totals in the positions below, the three figures span roughly an order of magnitude. The daily course is capped at 10 to 20 days while the weekly figure carries no duration, which could in principle explain a higher daily rate over a short course, but no held source says that and no held source gives any pharmacokinetic value that would support it. A reader following the smallest figure and a reader following the largest are an order of magnitude apart.",
+      "resolution": "unresolved",
+      "resolutionBasis": null,
+      "resolvedAt": null,
+      "resolutionRequirement": "A primary study or labelling document giving a studied dose and interval for this compound, which would make the practitioner figures assessable instead of merely different.",
+      "positions": [
+        {
+          "locationKey": "cheatsheet-ss31-4",
+          "evidenceTypeKey": "practitioner_reference",
+          "positionText": "500 mcg subcutaneously in the morning, five days on and two days off, which is 2.5 mg a week."
+        },
+        {
+          "locationKey": "hacksmith-ss31",
+          "evidenceTypeKey": "practitioner_reference",
+          "positionText": "A typical dose of 10 to 20 mg weekly subcutaneously, and in the next sentence one common schedule of 4 mg daily for 10 to 20 days, which is about 28 mg a week."
+        }
+      ]
+    }
+  ],
+  "regulatory": [
+    {
+      "jurisdiction": "Not established",
+      "indicationContext": "Any medicinal use",
+      "status": "unknown",
+      "authority": "Neither held source states a regulatory position; no regulator's record and no trial registry entry has been consulted by this index",
+      "locationKey": "hacksmith-ss31",
+      "checkedAt": "2026-12-07",
+      "notes": "Recorded as unknown because it is unknown here. Neither held source says whether the compound is approved, investigational or neither, in any jurisdiction, and this index has checked nothing. The compound's clinical literature is published under a different name, which is where any status would be found."
+    }
+  ],
+  "products": [],
+  "forms": [],
+  "pharmacokinetics": [],
+  "identities": [
+    {
+      "identityKey": "SS31-ID-001",
+      "nameUsed": "SS-31",
+      "chemicalForm": "Described only as a mitochondria-targeting peptide that binds cardiolipin",
+      "sequence": null,
+      "residueCount": null,
+      "molecularWeight": null,
+      "weightBasis": null,
+      "form": "unspecified",
+      "verification": "asserted_without_detail",
+      "usageContext": "The opening of the SS-31 entry, where the compound is introduced by target and purpose rather than by composition.",
+      "notes": "Recorded at this verification level deliberately. No held source prints a sequence, a formula or a weight, and no held source uses the name elamipretide under which this compound's clinical literature is published. The identification between the two names is an inference from a functional description, and this index does not treat it as established.",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "hacksmith-ss31"
+    }
+  ],
+  "replication": [
+    {
+      "assessmentKey": "SS31-REP-001",
+      "finding": "Any effect of SS-31, in any species.",
+      "state": "not_assessed",
+      "studyCount": null,
+      "groupCount": null,
+      "countryCount": null,
+      "models": null,
+      "humanConfirmed": false,
+      "basis": "No study is held, so there is nothing to assess. One source states the compound has been extensively studied and names no study, which is not an input to a replication assessment.",
+      "limitations": "The absence recorded here is an absence in this library. A published literature exists for this compound under a different name and none of it is held.",
+      "supportingRecords": null
+    }
+  ],
+  "funding": []
+}

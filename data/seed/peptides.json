@@ -112,6 +112,11 @@
         "alias": "CJC-1295 without DAC",
         "aliasType": "common_misnomer",
         "notes": "The usual market and handbook name, and misleading: CJC-1295 in the scientific literature is the albumin-binding molecule, which has its own record. Recorded as a misnomer so search surfaces the confusion."
+      },
+      {
+        "alias": "CJC-1295 (no DAC)",
+        "aliasType": "common_misnomer",
+        "notes": "The same misnomer in the parenthetical form printed on the GH-Axis protocol card. Recorded so the card's own wording resolves to this record and not to CJC-1295."
       }
     ],
     "notes": "Kept as a record of its own because the originator's CJC-1295 is a different molecule, and a product sold as CJC-1295 was analysed and found to be this 29-residue peptide. Evidence must not cross between the two."
@@ -555,5 +560,125 @@
       }
     ],
     "notes": "Larazotide acetate is the name the source uses for the studied material and is recorded as a synonym. The abbreviation 'LA' used inside the monograph is deliberately not an alias: two letters colliding with ordinary text are worse than useless in a search index. No research code or brand name was added, because the source gives none."
+  },
+  {
+    "peptideKey": "tirzepatide",
+    "canonicalName": "Tirzepatide",
+    "slug": "tirzepatide",
+    "compoundTypeKey": "peptide_analog",
+    "primaryCategoryKey": "metabolic",
+    "aliases": [
+      {
+        "alias": "Mounjaro",
+        "aliasType": "brand_name",
+        "notes": "The brand name both held practitioner sources give. No regulator's record has been consulted by this index."
+      },
+      {
+        "alias": "LY3298176",
+        "aliasType": "research_code",
+        "notes": "The development code. Not printed by either held practitioner source; recorded because it is how the compound appears in the trial literature a reader will meet next."
+      },
+      {
+        "alias": "GIP/GLP-1 dual agonist",
+        "aliasType": "chemical_name",
+        "notes": "The mechanism description both held sources lead with. Recorded so a reader searching the class reaches the record."
+      },
+      {
+        "alias": "Retatrutide",
+        "aliasType": "related_but_distinct",
+        "notes": "A different compound with its own record. The held practitioner sources discuss the two together as successive generations of the same idea, which is exactly how evidence crosses between records; it must not cross here. Retatrutide has held trial evidence and tirzepatide has none."
+      },
+      {
+        "alias": "Semaglutide",
+        "aliasType": "related_but_distinct",
+        "notes": "A different compound with its own record. Used as the comparator throughout the held sources, including in a head-to-head claim this index cannot check. Its evidence is not tirzepatide's."
+      }
+    ],
+    "notes": "Added because two ready protocol cards name it. What is held is practitioner reference only: both sources describe Phase 3 trials without identifying them, and this index holds none of those trials. Distinguish from retatrutide, which has its own record and its own held trial evidence: tirzepatide's own trial literature is not held here, so the two records are not comparable on weight of evidence."
+  },
+  {
+    "peptideKey": "ss-31",
+    "canonicalName": "SS-31",
+    "slug": "ss-31",
+    "compoundTypeKey": "peptide",
+    "primaryCategoryKey": "mitochondrial-metabolic",
+    "aliases": [
+      {
+        "alias": "Elamipretide",
+        "aliasType": "synonym",
+        "notes": "The international non-proprietary name. Neither held source prints it; recorded because it is the name under which the compound's clinical literature is published, and a reader who looks beyond this index will meet that name and not SS-31."
+      },
+      {
+        "alias": "Bendavia",
+        "aliasType": "brand_name",
+        "notes": "A development name for the same compound. Not printed by either held source."
+      },
+      {
+        "alias": "MTP-131",
+        "aliasType": "research_code",
+        "notes": "A development code for the same compound. Not printed by either held source."
+      }
+    ],
+    "notes": "Added because a ready protocol card names it. Two held sources give regimens that differ by several times over, and that disagreement is recorded on the record rather than resolved. Neither held source prints a sequence, so this index cannot confirm that what the practitioner sources call SS-31 is the compound whose literature is published as elamipretide."
+  },
+  {
+    "peptideKey": "5-amino-1mq",
+    "canonicalName": "5-Amino-1MQ",
+    "slug": "5-amino-1mq",
+    "compoundTypeKey": "small_molecule",
+    "primaryCategoryKey": "metabolic",
+    "aliases": [
+      {
+        "alias": "5-Amino 1MQ",
+        "aliasType": "synonym",
+        "notes": "The spacing one held source uses."
+      },
+      {
+        "alias": "5-amino-1-methylquinolinium",
+        "aliasType": "chemical_name",
+        "notes": "The name the compound's abbreviation stands for."
+      },
+      {
+        "alias": "NNMT inhibitor",
+        "aliasType": "chemical_name",
+        "notes": "The mechanism class both held sources lead with. Recorded so a reader searching the class reaches the record."
+      }
+    ],
+    "notes": "Not a peptide, and recorded as a small molecule for that reason. One held source says so in its own words while including it among peptides, which is exactly the conflation this field exists to stop. Added because a ready protocol card names it."
+  },
+  {
+    "peptideKey": "nad-plus",
+    "canonicalName": "NAD+",
+    "slug": "nad-plus",
+    "compoundTypeKey": "small_molecule",
+    "primaryCategoryKey": "mitochondrial-metabolic",
+    "aliases": [
+      {
+        "alias": "Nicotinamide adenine dinucleotide",
+        "aliasType": "chemical_name",
+        "notes": "What the abbreviation stands for, as one held source spells it out."
+      },
+      {
+        "alias": "NAD",
+        "aliasType": "abbreviation",
+        "notes": "The abbreviation without the oxidation state, which practitioner sources use interchangeably."
+      },
+      {
+        "alias": "Nicotinamide riboside",
+        "aliasType": "related_but_distinct",
+        "notes": "A precursor, not this coenzyme. One held source gives oral doses for it in the same paragraph as injected NAD+, and the two must not be read as the same thing."
+      },
+      {
+        "alias": "Nicotinamide mononucleotide",
+        "aliasType": "related_but_distinct",
+        "notes": "A precursor, not this coenzyme. Recorded for the same reason as nicotinamide riboside."
+      },
+      {
+        "alias": "NMN",
+        "aliasType": "related_but_distinct",
+        "notes": "The abbreviation for nicotinamide mononucleotide, a precursor and not this coenzyme."
+      }
+    ],
+    "notes": "A coenzyme present in every living cell, not a peptide, and recorded as a small molecule for that reason. Added because two ready protocol cards name it. The precursors are recorded as distinct, not as synonyms: a held source gives oral precursor doses alongside injected NAD+ doses, and a search index that merged them would hand a reader one compound's amounts for another."
   }
 ]

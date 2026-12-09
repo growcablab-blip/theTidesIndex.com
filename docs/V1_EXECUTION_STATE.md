@@ -93,7 +93,7 @@ as open questions in the audit, section 13.
 | 5 | Simple versus practitioner depth | **done** |
 | 6 | Full protocol comparison | **done** |
 | 7 | Practitioner quick reference | **done** |
-| 8 | Content completeness across the index | in progress |
+| 8 | Content completeness across the index | **done** |
 | 9 | LaValle / Campbell / Tremblay coverage | **done** |
 | 10 | Combinations and stacks | not started |
 | 11 | Quality | not started |
@@ -289,6 +289,99 @@ the comparison immediately below.
 Verified against BPC-157: 9 regimens from 7 sources, 5 routes, 10 fields
 differing between sources.
 
+### Phase 8 — content completeness across the index (8 December 2026)
+
+The index now holds a structurally complete record for every compound any ready
+guide card names, and every printed name on those cards either links or is
+recorded as deliberately unlinked with the reason.
+
+**Thymosin alpha-1 was the one incomplete record.** It was missing safety
+context. The held LaValle copy carries a Warnings and Cautions block for the
+compound on printed pp. 148-149, which was not registered as a location. It now
+is, and two claims rest on it: the tolerability report with its four uncited
+superscript references, and the cautions, including the one unqualified
+prohibition the monograph prints. Both protocols on the record carry the
+monograph's monitoring and contraindication text. Nothing was invented: the
+block was read from the held source before anything was written.
+
+**Four compounds printed on ready cards had no record at all.** They now have
+one each, built only from held sources:
+
+- **Tirzepatide** (`tirzepatide`) — Campbell pp. 75, 77-80, 228-229, Hack Smith
+  file pp. 117-119 and 176-178, cheat sheet file p. 2. Four regimens, a
+  recorded frequency disagreement, a Mounjaro product record, and a critical
+  claim that holds the sources' Phase 3 assertions and the fact that no trial is
+  held in the same statement, so the figures cannot travel without their
+  provenance.
+- **SS-31** (`ss-31`) — Hack Smith file pp. 107-108, cheat sheet file p. 4.
+  Three regimens whose weekly totals are 2.5 mg, 10-20 mg and 28 mg; two of the
+  three are printed in the same paragraph of the same source. Recorded as a
+  disagreement, not averaged. Elamipretide, Bendavia and MTP-131 are registered
+  as names a reader will meet, and the identity is recorded as unconfirmed
+  because no held source prints a sequence.
+- **5-Amino-1MQ** (`5-amino-1mq`) — Campbell pp. 84-87 and 163, Hack Smith file
+  p. 178. Classed as a **small molecule**, which Campbell states himself while
+  carrying it in a peptide handbook. One oral regimen, printed immediately after
+  the author's own statement that no established dose exists; that statement is
+  its own critical claim so it cannot be separated from the figure. Four
+  mutually inconsistent cycle statements recorded as a claim rather than
+  flattened into one field.
+- **NAD+** (`nad-plus`) — Hack Smith file pp. 91-93 and 176, cheat sheet file
+  p. 4. Classed as a **small molecule**. Three routes, a recorded disagreement
+  on where a subcutaneous course starts, and the precursors nicotinamide
+  riboside, nicotinamide mononucleotide and NMN registered as
+  `related_but_distinct` so search can never treat a precursor dose as an NAD+
+  dose. The held source gives precursor oral doses inside its NAD+ dosage
+  block; that is recorded as a critical identity claim.
+
+**A real arithmetic error was found in a held source and recorded, not fixed.**
+The cheat sheet's NAD+ row gives a 500 mg vial in 3 ml, a 100 mg dose and 100
+units on a U-100 syringe. 500 mg in 3 ml is 166.7 mg/ml, so 100 mg is 0.6 ml,
+which is 60 units. A reader drawing the printed 100 units would take about 167
+mg, roughly 1.7 times the stated dose. Which of the four figures is wrong cannot
+be determined from the source, so the index records the inconsistency with the
+arithmetic shown and corrects nothing. This is the only row in that table whose
+units figure does not follow from its own stated strength and volume; every
+other row checked here does.
+
+**Two card names are now recorded as deliberately unlinked**, which the coverage
+report prints separately from names with no record, because the two are
+different facts:
+
+- *Kisspeptin-10* — the register holds `kisspeptin`, the parent peptide, and
+  Hack Smith's monograph is headed Kisspeptin, not Kisspeptin-10. Linking would
+  hand a reader the parent's material for a fragment.
+- *NAD+ (nasal)* — the register holds `nad-plus` and no held source describes an
+  intranasal route. The gap is recorded on the NAD+ record.
+
+**"CJC-1295 (no DAC)" now resolves.** The card's exact parenthetical wording is
+registered as a second `common_misnomer` alias of `mod-grf-1-29`, alongside the
+existing "CJC-1295 without DAC", so the orphan detector no longer reports a name
+the register already covers in a different spelling.
+
+The register is 32 compounds. Every one reaches COMPLETE structurally. Four of
+the five new or amended records are COMPLETE — LIMITED EVIDENCE, which is the
+honest label: structure is finished, weight of evidence is not, and the two are
+reported separately on purpose.
+
+**Two of phase 9's findings closed as a side effect.** That phase reported two
+practitioner sources contributing regimens and no statements at all, which on a
+page reads as a source that gives a dose and explains nothing. The Complete
+Guide to Peptides now carries 13 statements and the Peptide Cheat Sheet 4, both
+from this work. Registered-but-unused locations fell as well: Campbell went from
+10 of 24 to 17 of 35, Hack Smith from 14 of 18 to 18 of 24.
+
+**The patient boundary caught this work twice, as designed.** The amounts were
+first written into claim text, where `compound-library-integrity` refused them:
+a claim renders at both reading depths, so an amount in one goes round the dose
+suppression that protects simple mode. Every figure now sits on a protocol
+record, on a citation's interpretation, on a disagreement's positions or in the
+practitioner summary, which are the fields simple mode does not serve. The
+prose above those fields describes the amounts qualitatively and says where the
+figures are. No exception was added to the rule to let this through.
+
+---
+
 ### Phase 9 — practitioner source coverage (7 December 2026)
 
 `scripts/qa/practitioner-coverage.ts` (`npm run qa:practitioner-coverage`)
@@ -323,6 +416,7 @@ What it found:
 | Run | Date | Result |
 |---|---|---|
 | lint, typecheck, unit | 7 Dec 2026 | see section 10, recorded on completion |
+| lint, typecheck, unit | 9 Dec 2026 | clean; 658 unit tests across 47 files |
 
 Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
 29 September 2026): 455 unit tests across 33 files, 435 integration tests across
@@ -335,12 +429,16 @@ Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`
 Tracked in detail in `docs/V1_CONTENT_COVERAGE.md`. Headline figures at the start
 of the build:
 
-- 28 compound records; 10 carry six or fewer claims.
+- 28 compound records at the start of the build; **32 after phase 8**, and every
+  one structurally complete. 10 of the original 28 carried six or fewer claims.
 - 220 registered sources; 97 held in full, 95 abstract only, 20 not retrieved,
   4 subscription required, 4 unavailable.
 - 19 quality topics recognised, 4 written.
 - 1 combination definition for 7 published guides.
 - `EXPOSED_COMPOUNDS` contains one slug: `bpc-157`.
+- Every compound named on a ready guide card now either links to a record or is
+  recorded as deliberately unlinked with the reason, in
+  `docs/V1_CONTENT_COVERAGE.md`.
 
 ---
 
@@ -356,7 +454,7 @@ Acquisition queue in `docs/V1_SOURCE_ACQUISITION.md`. The pre-existing queue in
 | # | Blocker | Owner action needed | Workaround in use |
 |---|---|---|---|
 | B-1 | KPV card panel conflicts with the only held KPV source on route and frequency | Decide whether the card is wrong, the extract is wrong, or a second source exists | Recorded in `docs/V1_GUIDE_PROTOCOL_RECONCILIATION.md`; neither side changed |
-| B-5 | Four published card compounds have no record: tirzepatide, SS-31, NAD+, 5-Amino-1MQ | Approve source acquisition, and decide how the two non-peptides are classed | Those panels link nowhere; the cards still serve |
+| ~~B-5~~ | **Closed 8 December 2026.** All four now hold a record built from held sources, and the two non-peptides are classed `small_molecule` on their own records, which say so in plain words | None | — |
 | B-6 | `patient_visibility` is false on every protocol, so simple mode shows no regimen at all | Confirm or reverse, as `docs/OWNER_DECISIONS.md` §4 asks | Simple mode states the count and the boundary instead of showing an empty section |
 | B-2 | No human scientific review has been recorded on any compound | Decide whether owner-authorised publication remains the only route | Records are published and labelled "Human review: not yet", as the 24 September amendment permits |
 | B-3 | Research-service URL and liveness unknown | Supply the Railway preview URL | Work proceeds against the local PGlite database |
@@ -373,4 +471,7 @@ Append one line per meaningful action. Newest at the bottom.
 | Date | Action | Result |
 |---|---|---|
 | 2026-12-07 | Audit delivered (`docs/TIDES_UNIFICATION_AUDIT.md`) | One application, two surfaces, migration mechanism already live |
+| 2026-12-08 | Phase 8: thymosin alpha-1 safety extracted from the held LaValle copy, pp. 148-149 | Record reaches COMPLETE; nothing invented |
+| 2026-12-08 | Phase 8: four new compound records built from held sources | Tirzepatide, SS-31, 5-Amino-1MQ, NAD+; blocker B-5 closed |
+| 2026-12-09 | Phase 8: amounts moved out of claim text after the patient-boundary test refused them | 658 unit tests pass; `qa:v1-coverage` shows every record COMPLETE and no unexplained orphan |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

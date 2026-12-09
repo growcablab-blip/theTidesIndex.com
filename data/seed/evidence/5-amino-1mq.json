@@ -1,0 +1,353 @@
+{
+  "packetKey": "5-amino-1mq",
+  "peptideKey": "5-amino-1mq",
+  "note": "Extracted 7 December 2026 from two held practitioner sources: Campbell's handbook (SRC-003, printed pp. 84-87 and 163) and the Hack Smith compilation (SRC-005, file p. 178 of the held copy). Added because a ready protocol card names it. Class C: practitioner-reference throughout. Recorded as a small molecule, not a peptide: Campbell says so himself while including it among peptides, which is the conflation this record exists to stop. The only regimen held is one author's own, stated as such, and the author states plainly that no established dose exists.",
+  "compound": {
+    "shortDescription": "A small molecule, not a peptide, described by two practitioner sources as an NNMT inhibitor used for fat loss and muscle retention. One author gives his own oral dose and says no established dose exists.",
+    "simpleSummary": "5-Amino-1MQ is **not a peptide**. It is a small molecule, and one of the two sources here says so plainly while still listing it among peptides. This index records it as what it is.\n\n**It is taken by mouth, not injected.** The source says that matters: researchers found that when it was injected, most of it left the body in the urine unchanged. It is sold as capsules and is oil-soluble, so the source says to take it with food.\n\n**There is no established dose.** The author says so in those words, then gives the dose he used on himself. That is the only regimen held here.\n\n**The muscle and fat-loss claims are one man's account of himself.** He reports gaining ten pounds of lean muscle in six weeks. There is no study behind it, no comparison, and no measurement anyone else can check.",
+    "practitionerSummary": "5-Amino-1MQ is described by Campbell as a synthetic analogue of methylquinolinium, designed in the search for an inhibitor of nicotinamide N-methyltransferase (NNMT), and by Hack Smith in a single line as an NNMT inhibitor that may increase energy expenditure and promote fat loss. Campbell states explicitly that it is technically considered a small molecule, and this record classes it that way.\n\n**The reported mechanism is NNMT inhibition.** The source's account is that NNMT slows the metabolism of fat cells, making it a target for anti-obesity agents, and that the same inhibition improves neuromuscular function and maximal muscle-fibre contraction. It also reports reduced delayed-onset muscle soreness and lowered cellular senescence.\n\n**The route is oral and the source gives a reason.** Campbell reports that researchers at Texas Southern University determined most of the compound was eliminated in urine without structural change when given by injection, and that maximum benefit is attained orally. It is described as oil-soluble, to be taken with food for absorption, and as commonly sold in 50 mg capsules.\n\n**One regimen is held and it is the author's own.** 50 to 150 mg once a day with food, as capsules, for 20 to 30 days before a break of one to two weeks. The author states in the same passage that there is no established dose for either muscle growth or fat loss, and separately recommends 3 to 6 week cycles and cycling twice a year, which does not reconcile cleanly with the 20 to 30 day figure.\n\n**The body-composition claims are first-person and uncontrolled.** Ten pounds of lean muscle in six weeks, reported by the author about himself, with no change to diet or training and no other peptide in use. Recorded as experiential, and it is not evidence of effect.\n\n**No study of any kind is held.**",
+    "unknownsSummary": "**No study of 5-Amino-1MQ is held by this index**, in any species, for fat loss, muscle, soreness or senescence. Every statement on this record comes from a practitioner source.\n\n**There is no established dose, and the source says so.** The only regimen held is one author's self-experiment. The index records it as that and nothing more.\n\n**The author's own cycle lengths do not agree with each other.** 20 to 30 days with a 1 to 2 week break, 3 to 6 week cycles, a loss of effect beyond 8 to 12 weeks, and cycling twice a year all appear within two pages, and no held source reconciles them.\n\n**The injection finding is reported without a citation.** A specific attribution to a named university about urinary elimination of unchanged compound is exactly the kind of statement that should rest on a paper, and no paper is identified in the held copy.\n\n**The muscle-gain figure is unverifiable.** Ten pounds of lean muscle in six weeks, self-reported, with no measurement method stated.\n\n**No safety information of any kind is held.** Neither source gives adverse effects, contraindications, monitoring or interactions. That absence is not reassurance.\n\n**No regulatory position is held**, and nothing here establishes whether the compound is sold as a supplement, a research chemical or neither.\n\n**No literature screen has been run.**",
+    "aliases": [
+      {
+        "alias": "5-Amino 1MQ",
+        "note": "The spacing Campbell uses throughout."
+      },
+      {
+        "alias": "5-amino-1-methylquinolinium",
+        "note": "What the abbreviation stands for. Campbell gives the parent as methylquinolinium (MQ) without writing the full name."
+      },
+      {
+        "alias": "NNMT inhibitor",
+        "note": "The mechanism class both held sources lead with. Recorded as a name a reader may search by, not as a synonym for this compound alone."
+      }
+    ],
+    "sequence": null,
+    "molecularDescription": "Not a peptide and has no sequence. Described by Campbell as a synthetic analogue of methylquinolinium. No formula and no molecular weight is printed by either held source.",
+    "naturalOrSynthetic": "synthetic",
+    "nomenclatureNote": "A small molecule carried inside peptide handbooks and sold through the same channels, which is how it comes to be printed on a peptide protocol card. It is recorded here as a small molecule, and nothing about peptide pharmacology, storage or reconstitution applies to it. The spacing varies between sources; both forms resolve to this record."
+  },
+  "locations": [
+    {
+      "key": "campbell-amino-84",
+      "sourceKey": "SRC-003",
+      "locatorText": "pp. 84-85",
+      "pageStart": 84,
+      "pageEnd": 85,
+      "notes": "Opening of the entry: the small-molecule statement, the methylquinolinium analogue description, the NNMT target and the account of fat-cell metabolism, neuromuscular function, soreness and senescence."
+    },
+    {
+      "key": "campbell-amino-86",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 86",
+      "pageStart": 86,
+      "notes": "The body-recomposition framing and the Recommended Dosage box, which is preceded by the author's statement that no established dose exists."
+    },
+    {
+      "key": "campbell-amino-87",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 87",
+      "pageStart": 87,
+      "notes": "The cycling notes, the oil-solubility and food statement, the account of urinary elimination after injection attributed to researchers at Texas Southern University, and the capsule format vendors sell it in."
+    },
+    {
+      "key": "campbell-amino-85-self",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 85",
+      "pageStart": 85,
+      "notes": "The author's first-person account of gaining ten pounds of lean muscle in six weeks without changing diet or training and without other peptides."
+    },
+    {
+      "key": "campbell-amino-163",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 163",
+      "pageStart": 163,
+      "notes": "The stack summary, where the compound is named as an optional addition to a muscle-gain pairing, qualified by cost."
+    },
+    {
+      "key": "hacksmith-amino-178",
+      "sourceKey": "SRC-005",
+      "locatorText": "file p. 178 of the held copy",
+      "notes": "One line in the metabolic-disorder compound list: an NNMT inhibitor that may increase energy expenditure and promote fat loss. The source has no entry for the compound."
+    }
+  ],
+  "claims": [
+    {
+      "claimKey": "AMQ-001",
+      "claimText": "Campbell states that 5-Amino-1MQ is technically considered a small molecule and describes it as a synthetic analogue of methylquinolinium designed when scientists were looking for an inhibitor of nicotinamide N-methyltransferase (NNMT). Hack Smith names it in one line as an NNMT inhibitor.",
+      "plainLanguageText": "One handbook says plainly that this is a small molecule, not a peptide, and that it was made while looking for something to block an enzyme called NNMT. The other calls it an NNMT inhibitor in a single line.",
+      "claimCategory": "identity",
+      "importance": "critical",
+      "interpretationNotes": "Recorded at critical importance because the compound appears on a peptide protocol card and inside two peptide handbooks, and one of those handbooks says in its own words that it is not a peptide. That distinction governs everything downstream: nothing about peptide storage, reconstitution, injection or degradation applies here, and no peptide evidence transfers to it.",
+      "uncertaintyText": "No analytical source is held. The classification rests on one author's parenthetical statement and on a mechanism description, not on a structure: neither source prints a formula or a molecular weight, so this index cannot independently place the compound.",
+      "evidence": [
+        {
+          "locationKey": "campbell-amino-84",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The opening sentence, which calls the compound technically a small molecule, and the following description of it as a synthetic analogue of methylquinolinium developed in an NNMT inhibitor search.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "Supported in the held copy by a shortened external link rather than a citation. It has not been followed."
+        },
+        {
+          "locationKey": "hacksmith-amino-178",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The single line naming it an NNMT inhibitor inside a list of metabolic compounds.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "AMQ-002",
+      "claimText": "Campbell reports that NNMT enzymes slow the metabolism of fat cells, making NNMT a viable target for anti-obesity medication, and that inhibiting it restores fat burning and fat breakdown, improves neuromuscular function and increases the ability to maximally contract muscle fibres, reduces delayed-onset muscle soreness after intense high-volume training, and lowers cellular senescence. Hack Smith adds that it may increase energy expenditure and promote fat loss.",
+      "plainLanguageText": "The handbook says blocking NNMT frees fat cells to burn fat, improves how hard muscle can contract, reduces soreness after hard training, and reduces cell ageing. The other source says it may raise energy use and help fat loss.",
+      "claimCategory": "mechanism",
+      "importance": "high",
+      "interpretationNotes": "Recorded because it is the whole of the mechanistic account held for this compound, and because its breadth is itself worth a reader's attention: fat metabolism, contractile function, soreness and senescence are four separate outcomes, each of which would need its own evidence. None is held. The author also says he cannot confirm parts of his own account elsewhere in the entry, which is why nothing here is stated as established.",
+      "uncertaintyText": "No study is held for any of the four outcomes. Neither source cites one. NNMT inhibition being a plausible anti-obesity target is a statement about a research direction, not a finding about this compound, and the source does not distinguish the two.",
+      "evidence": [
+        {
+          "locationKey": "campbell-amino-84",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The NNMT and fat-cell metabolism passage, the neuromuscular function and maximal contraction statement, and the soreness and senescence statements.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "Supported by shortened external links in the held copy. None has been followed, and no study is named."
+        },
+        {
+          "locationKey": "hacksmith-amino-178",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The one-line characterisation: may increase energy expenditure and promote fat loss, with the hedge the source itself prints.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "AMQ-003",
+      "claimText": "Campbell states that there is no established 5-Amino-1MQ dosage for either enhanced muscle growth or fat loss, and that the regimen he gives is one he found most effective for his own body-recomposition goals.",
+      "plainLanguageText": "The author says there is no established dose for this compound, and that the amount he gives is simply what worked for him.",
+      "claimCategory": "protocol",
+      "importance": "critical",
+      "interpretationNotes": "The most important thing on this record, and recorded as its own claim so that it cannot be separated from the regimen it qualifies. The source volunteers the absence of an established dose in the sentence immediately before printing a dose. Anything downstream that shows the amount without this statement is misrepresenting the source.",
+      "uncertaintyText": "Nothing in this library establishes a dose for this compound. The figure held is one person's self-selected amount for his own goals, and the source makes no claim beyond that.",
+      "evidence": [
+        {
+          "locationKey": "campbell-amino-86",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The two sentences immediately before the Recommended Dosage box, which state the absence of an established dose and the personal basis of the figure that follows.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The author is describing his own practice; there is nothing further to trace."
+        }
+      ]
+    },
+    {
+      "claimKey": "AMQ-004",
+      "claimText": "Campbell reports that the compound is taken orally rather than injected, that users like it for that reason, and that this was understood when researchers at Texas Southern University determined the majority of 5-Amino was eliminated in the urine without any structural changes when given by injection. He adds that it is oil-soluble and should be taken with food for maximum absorption, and that vendors usually sell it in capsules of a single stated strength, which makes his range one to three capsules a day. The strength is recorded with the protocol rather than here.",
+      "plainLanguageText": "The handbook says it is swallowed, not injected, because a university group found that injected doses mostly came out in urine unchanged. It says to take it with food because it dissolves in oil, and that it comes as capsules.",
+      "claimCategory": "pharmacokinetics",
+      "importance": "high",
+      "interpretationNotes": "Recorded because it is the only route justification held for any compound on this record, and because the attribution is specific enough to be checkable and is not cited. A named institution and a stated finding about unchanged urinary elimination belong to a paper, and no paper is identified in the held copy. The capsule format is recorded because it is what makes the stated range practical: the author's range is one to three of the capsules vendors sell.",
+      "uncertaintyText": "No pharmacokinetic study is held. The attribution to Texas Southern University carries no paper, no year and no species, so this index cannot say what was measured, in whom or at what dose. Oil solubility and the food instruction are stated without a formulation study behind them.",
+      "evidence": [
+        {
+          "locationKey": "campbell-amino-87",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The oral-preference paragraph, the attributed urinary-elimination finding, the oil-solubility and food statement, and the capsule format, given as 50 mg capsules.",
+          "populationModel": "Not specified. The source does not say whether the injection finding was in people or in animals.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A named institution is given and no paper is. Nothing has been obtained by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "AMQ-005",
+      "claimText": "Campbell reports, in the first person, that having used 5-Amino-1MQ himself he put on ten pounds of lean muscle in six weeks without changing his diet, his training regimen, or using other therapeutic peptides.",
+      "plainLanguageText": "The author says that he personally gained ten pounds of lean muscle in six weeks on this compound, without changing how he ate or trained.",
+      "claimCategory": "practitioner_use",
+      "importance": "medium",
+      "interpretationNotes": "Recorded as what it is: one person's account of himself, classed as experiential so it cannot be counted as a finding. It is held on the record because this figure is the single most quotable thing any held source says about the compound, and a reader who meets it elsewhere should be able to see that it is uncontrolled self-report with no stated measurement method.",
+      "uncertaintyText": "No measurement method, no body-composition technique, no baseline, no control and no independent observer. Ten pounds of lean mass in six weeks is a large figure, and nothing here allows it to be checked or attributed to the compound.",
+      "evidence": [
+        {
+          "locationKey": "campbell-amino-85-self",
+          "evidenceTypeKey": "experiential_anecdotal",
+          "interpretation": "The author's first-person account, including his statement that diet, training and other peptides were unchanged.",
+          "populationModel": "The author.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The author is the source of his own experience; there is nothing further to trace."
+        }
+      ]
+    },
+    {
+      "claimKey": "AMQ-006",
+      "claimText": "Campbell gives four cycle statements for this compound within two pages: a regimen of 20 to 30 days followed by a break of one to two weeks; a loss of effectiveness in many users beyond 8 to 12 weeks of use; a recommendation to cycle twice per year with an equal amount of time off; and a statement that in his experience it works best in short 3 to 6 week dosing cycles. No held source reconciles them.",
+      "plainLanguageText": "The same author gives four different ways of cycling this compound in the space of two pages: 20 to 30 days then a break, effectiveness falling off after 8 to 12 weeks, twice a year with equal time off, and 3 to 6 week cycles. They do not add up to one schedule.",
+      "claimCategory": "protocol",
+      "importance": "medium",
+      "interpretationNotes": "Recorded as a claim rather than smoothed into the protocol record, because flattening four inconsistent statements into one cycle field would invent a schedule the source does not give. The protocol record carries the dosage box's own figure; this claim carries the rest and says they do not agree.",
+      "uncertaintyText": "The four statements are not framed as alternatives and nothing in the source says which applies when. There is no study behind any of them, and no stated mechanism for the reported loss of effect over 8 to 12 weeks.",
+      "evidence": [
+        {
+          "locationKey": "campbell-amino-86",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Recommended Dosage box, which carries the 20 to 30 day course and the one to two week break.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The author describing his own practice."
+        },
+        {
+          "locationKey": "campbell-amino-87",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The three further cycle statements: the 8 to 12 week loss of effect, the twice-yearly recommendation, and the 3 to 6 week preference.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The author describing his own practice and his impression of other users."
+        }
+      ]
+    }
+  ],
+  "notYetSupported": [
+    {
+      "gapType": "human_evidence_not_established",
+      "statement": "Any effect of 5-Amino-1MQ on body composition, muscle function, soreness or cellular senescence.",
+      "why": "No study is held, in any species. The held material is one author's account of his own use and one line in a list.",
+      "whatWouldResolveIt": "Published studies of NNMT inhibition with this compound, starting with whatever preclinical work the mechanism account rests on.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What has been measured for 5-Amino-1MQ, in what species, at what oral doses, and with what body-composition or functional endpoints?",
+      "opportunityType": "human_evidence"
+    },
+    {
+      "gapType": "numerical_threshold_not_established",
+      "statement": "What dose of 5-Amino-1MQ, if any, has a basis.",
+      "why": "The source states in its own words that no established dosage exists for either stated purpose, and then gives a personal figure. There is no other amount held.",
+      "whatWouldResolveIt": "A dose-ranging study, or any source that states a derivation rather than a preference.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What oral dose range of an NNMT inhibitor produces a measurable metabolic effect, and over what period?",
+      "opportunityType": "dose_response"
+    },
+    {
+      "gapType": "safety_not_established",
+      "statement": "Anything at all about the safety of 5-Amino-1MQ.",
+      "why": "Neither held source gives a single adverse effect, contraindication, interaction or monitoring instruction. This is a complete absence, not a favourable profile.",
+      "whatWouldResolveIt": "Any toxicology or human safety data for this compound, and any pharmacovigilance record for products containing it.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What toxicology exists for 5-Amino-1MQ, over what durations, and what is known about NNMT inhibition as a chronic intervention?",
+      "opportunityType": "human_safety"
+    },
+    {
+      "gapType": "primary_source_missing",
+      "statement": "The study behind the statement that injected 5-Amino-1MQ is eliminated in urine unchanged.",
+      "why": "The finding is attributed to researchers at a named university and carries no paper, year, species or dose. It is the sole justification held for the oral route.",
+      "whatWouldResolveIt": "The paper itself, which would also establish whether the finding was in animals or in people.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What is the bioavailability of 5-Amino-1MQ by oral and by parenteral routes, and in what species has it been measured?",
+      "opportunityType": "human_pharmacokinetics"
+    },
+    {
+      "gapType": "conflicting_sources",
+      "statement": "How long a course of 5-Amino-1MQ runs.",
+      "why": "One author gives four cycle statements in two pages: 20 to 30 days, 3 to 6 weeks, a loss of effect after 8 to 12 weeks, and twice yearly with equal time off. None is reconciled with the others.",
+      "whatWouldResolveIt": "A study of duration of effect, or any source that states which schedule it means and why.",
+      "verificationIssueKey": null,
+      "researchQuestion": "Does the reported loss of effect over repeated use correspond to any measurable change, and over what period?",
+      "opportunityType": "protocol_validation"
+    },
+    {
+      "gapType": "regulatory_status_unverified",
+      "statement": "What 5-Amino-1MQ is sold as, and under what rules.",
+      "why": "Neither held source states a regulatory position. One describes vendors selling it in capsules, which says nothing about how it is classified anywhere.",
+      "whatWouldResolveIt": "A regulator's own position on the compound, or a classification in any jurisdiction.",
+      "verificationIssueKey": null,
+      "researchQuestion": null,
+      "opportunityType": "regulatory_position"
+    },
+    {
+      "gapType": "no_current_reviewed_evidence",
+      "statement": "What a systematic search of the 5-Amino-1MQ literature would show.",
+      "why": "No literature screen has been run for this compound.",
+      "whatWouldResolveIt": "A dedicated screen using the same method as the twelve screened compounds, searching the abbreviation and the chemical name together.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What is the size and composition of the 5-Amino-1MQ literature, and is any of it human?",
+      "opportunityType": "human_evidence"
+    }
+  ],
+  "routes": [
+    {
+      "routeKey": "oral",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "campbell-amino-87",
+      "populationModel": "Adults pursuing body recomposition, in the author's framing. No clinical population is described by either source.",
+      "formulation": "Capsules, described as commonly sold at 50 mg, and described as oil-soluble so that the source instructs taking them with food.",
+      "pkNotes": "The only pharmacokinetic statement held is the source's report that researchers at a named university found most of the compound eliminated in urine without structural change when it was injected. No paper is identified, and no absolute or relative bioavailability figure is given for either route.",
+      "limitationsNotes": "The oral route is preferred by the source on the strength of a single uncited finding about the injected route. No oral pharmacokinetic measurement is held at all, so the food instruction and the capsule dose rest on nothing this index can check."
+    }
+  ],
+  "protocols": [
+    {
+      "protocolKey": "AMQ-PR-CAMPBELL-ORAL",
+      "objectiveContext": "Body recomposition: maximal fat loss with muscle preservation, in the author's framing, for someone eating at maintenance or in a surplus.",
+      "populationModel": "The author himself. He states the figure is what he found most effective for his own goals.",
+      "routeKey": "oral",
+      "formulation": "Capsules, taken with food; the source notes vendors usually sell 50 mg capsules, so the range is one to three capsules.",
+      "regulatoryContext": "One author's personal regimen, printed immediately after his own statement that no established dosage exists for either stated purpose. Not a recommendation from any clinical or regulatory source, and no regulatory position for this compound is held by this index at all.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "50 mg to 150 mg",
+      "amountUnit": "mg",
+      "frequencyText": "Once a day",
+      "timingText": "With food, which the source says is necessary for absorption because the compound is oil-soluble",
+      "durationText": "20 to 30 days before a break of 1 to 2 weeks",
+      "cycleText": "The source gives four cycle statements within two pages and they do not reconcile; the figure here is the one printed in its dosage box. The others are recorded as a claim on this record.",
+      "titrationText": null,
+      "combinationsText": "The same source names it as an optional addition to a muscle-gain pairing of ipamorelin and tesamorelin, qualified by cost. That is a list, not a combined regimen, and no amounts are given for the combination.",
+      "monitoringText": null,
+      "contraindicationsText": null,
+      "safetyNotes": "No safety information of any kind accompanies this regimen, and neither held source gives any for this compound. Recorded explicitly, because an empty safety field on a regimen a reader might follow should read as an absence rather than as nothing to say.",
+      "locationKey": "campbell-amino-86"
+    }
+  ],
+  "disagreements": [],
+  "regulatory": [
+    {
+      "jurisdiction": "Not established",
+      "indicationContext": "Any use",
+      "status": "unknown",
+      "authority": "Neither held source states a regulatory position; no regulator's record has been consulted by this index",
+      "locationKey": "campbell-amino-87",
+      "checkedAt": "2026-12-07",
+      "notes": "Recorded as unknown because it is unknown here. One source describes vendors selling the compound in capsules, which establishes that it is sold and nothing about how it is classified. As a small molecule rather than a peptide, its classification would follow a different route from the rest of this index."
+    }
+  ],
+  "products": [],
+  "forms": [],
+  "pharmacokinetics": [],
+  "identities": [
+    {
+      "identityKey": "AMQ-ID-001",
+      "nameUsed": "5-Amino 1MQ",
+      "chemicalForm": "A synthetic analogue of methylquinolinium, described by the source as technically a small molecule",
+      "sequence": null,
+      "residueCount": null,
+      "molecularWeight": null,
+      "weightBasis": null,
+      "form": "unspecified",
+      "verification": "stated_by_secondary_source",
+      "usageContext": "The opening of the entry, where the author introduces the compound and states in parentheses that it is technically considered a small molecule.",
+      "notes": "The identity point that matters is the negative one: this is not a peptide, and the source that carries it inside a peptide handbook says so itself. No formula and no molecular weight is held, so the record cannot go further than the source's own description.",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "campbell-amino-84"
+    }
+  ],
+  "replication": [
+    {
+      "assessmentKey": "AMQ-REP-001",
+      "finding": "Any effect of 5-Amino-1MQ on body composition or muscle function.",
+      "state": "not_assessed",
+      "studyCount": null,
+      "groupCount": null,
+      "countryCount": null,
+      "models": null,
+      "humanConfirmed": false,
+      "basis": "No study is held, so there is nothing to assess. The strongest statement held is one author's uncontrolled account of himself, which is a single observation by a single interested observer and not a study that could be replicated.",
+      "limitations": "The absence recorded here is an absence in this library. NNMT inhibition is an active research area and none of its literature is held.",
+      "supportingRecords": null
+    }
+  ],
+  "funding": []
+}

@@ -1,0 +1,496 @@
+{
+  "packetKey": "tirzepatide",
+  "peptideKey": "tirzepatide",
+  "note": "Extracted 7 December 2026 from three held practitioner sources: Campbell's handbook (SRC-003, printed pp. 75, 77-80 and 229), the Hack Smith compilation (SRC-005, file pp. 117-119 and 178 of the held copy) and the Campbell cheat sheet (SRC-004, file p. 2). Added because two ready protocol cards name it. Class C: practitioner-reference throughout. Every narrative source refers to Phase 3 trial results and none identifies a trial; this index holds no tirzepatide trial, so nothing here is trial evidence. Tirzepatide appears inside this project's retatrutide material as a comparator, and under the Section 4 rule those mentions are not dedicated tirzepatide evidence and have not been used to promote this record.",
+  "compound": {
+    "shortDescription": "A dual GIP and GLP-1 receptor agonist that two practitioner handbooks describe as a prescription medicine for type 2 diabetes and weight management. No trial and no regulator's record is held here.",
+    "simpleSummary": "Tirzepatide is a modified version of a gut hormone. It works on two receptors at once: GLP-1, which semaglutide works on, and GIP.\n\n**It is a prescription medicine.** Both held sources say so, and both name the brand Mounjaro and the company Eli Lilly. One adds that it is hard to buy online because of that, and quotes a monthly cost.\n\n**Every source here talks about large trials, and this index holds none of them.** The sources say trials showed more weight loss than placebo and more than semaglutide head to head. That is a handbook telling you about trials, not a trial.\n\n**The sources do not agree on how often to take it.** Two say once a week. A third says three times a week at a smaller amount. The difference is recorded on this record rather than settled.\n\n**One source lists real cautions**, including a reported risk of pancreas inflammation, gallbladder problems, and thyroid tumours seen in animals.",
+    "practitionerSummary": "Tirzepatide is described by both held handbooks as a synthetic modification of glucose-dependent insulinotropic polypeptide (GIP) that also agonises the GLP-1 receptor, giving dual receptor activity where semaglutide acts at GLP-1 alone. The reported mechanism set is insulin secretion, improved insulin sensitivity, suppressed glucagon, delayed gastric emptying, improved lipid metabolism and triglyceride clearance, and reduced body weight.\n\n**Four regimens are recorded separately and they do not agree.** Campbell gives 2.5 mg subcutaneously once weekly for four weeks then 5 mg once weekly for a second month in a healthy, non-obese person, and separately a glycaemic-control escalation of 2.5 mg increments every four weeks to a stated ceiling of 15 mg once weekly. Hack Smith gives 2.5 mg once weekly escalating to a maximum of 15 mg weekly, independent of meal timing. The cheat sheet gives 0.5 mg three times weekly from a 10 mg vial reconstituted with 2 ml. The frequency disagreement is recorded as a disagreement on this record.\n\n**No trial is held.** Both narrative sources assert Phase 3 superiority over placebo and over semaglutide in head-to-head comparison, with HbA1c reductions and comparable or lower adverse-event severity. Neither identifies a trial, gives a sample size or names an endpoint, and this index holds none of the studies. Nothing on this record is trial evidence.\n\n**Safety is a single source's list.** Hack Smith names gastrointestinal effects during escalation, pancreatitis risk, thyroid tumours in animal studies, gallbladder disease, glucose fluctuation requiring glucose and kidney monitoring, and caution in a history of thyroid cancer, pancreatitis or severe gastrointestinal conditions. No citation is attached to any of it in the held copy.\n\n**Distinguish from retatrutide.** Retatrutide has its own record and its own held trial evidence. Tirzepatide's trial literature is not held here, so the two records are not comparable on weight of evidence even though the practitioner sources discuss them together.",
+    "unknownsSummary": "**No tirzepatide trial is held by this index.** The compound has a substantial published trial programme; none of it is in this library. Everything recorded here about efficacy is a handbook's account of trials it does not identify.\n\n**No regulator's record has been consulted.** Both sources treat it as a marketed prescription medicine and both name the brand and the manufacturer, but this index cannot say where it is approved, for what indication, or on what evidence.\n\n**The sources disagree on frequency and nobody has resolved it.** Two sources give one injection a week, starting low and escalating to a stated ceiling. A third gives three injections a week at a fraction of that per-dose amount, for a smaller weekly total. That is not a rounding difference. No held source explains the gap, and this index does not pick a side.\n\n**No sequence or molecular composition is held.** Neither narrative source prints one, so this index cannot confirm that what the practitioner sources call tirzepatide is the molecule published as LY3298176.\n\n**The safety list rests on one uncited source.** The animal thyroid-tumour signal in particular is the kind of statement that needs the study behind it, and the study is not held.\n\n**No literature screen has been run for tirzepatide.**",
+    "aliases": [
+      {
+        "alias": "Mounjaro",
+        "note": "The brand name both narrative sources give, attributed to Eli Lilly."
+      },
+      {
+        "alias": "LY3298176",
+        "note": "The development code. Not printed by any held source; recorded because it is how the compound appears in the trial literature this index does not hold."
+      },
+      {
+        "alias": "Retatrutide",
+        "note": "A different compound with its own record. The held sources discuss the two together as successive generations; no evidence crosses between the records."
+      },
+      {
+        "alias": "Semaglutide",
+        "note": "A different compound with its own record. Used as the comparator throughout the held sources; its evidence is not tirzepatide's."
+      }
+    ],
+    "sequence": null,
+    "molecularDescription": "No sequence, formula or molecular weight is printed by any held source. Both narrative sources describe it only as a synthetic modification of GIP with activity at both the GIP and GLP-1 receptors.",
+    "naturalOrSynthetic": "synthetic",
+    "nomenclatureNote": "Described by the held sources as a dual GIP/GLP-1 receptor agonist and marketed, they say, as Mounjaro. The trial literature publishes it as LY3298176, a name no held source uses. Retatrutide and semaglutide are separate compounds with separate records; the handbooks' habit of discussing all three in one passage is why this note exists."
+  },
+  "locations": [
+    {
+      "key": "campbell-tirz-75",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 75",
+      "pageStart": 75,
+      "notes": "Inside the semaglutide entry: the author's comparative preference for tirzepatide over semaglutide, written as personal experience."
+    },
+    {
+      "key": "campbell-tirz-77",
+      "sourceKey": "SRC-003",
+      "locatorText": "pp. 77-78",
+      "pageStart": 77,
+      "pageEnd": 78,
+      "notes": "Opening of the tirzepatide entry: developer, brand name, the GIP mechanism list, the GLP-1 mechanism list, and the Phase 3 superiority statement."
+    },
+    {
+      "key": "campbell-tirz-79",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 79",
+      "pageStart": 79,
+      "notes": "The HbA1c statement, the comparative adverse-event statement, and the prescription-access and cost paragraphs."
+    },
+    {
+      "key": "campbell-tirz-80",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 80",
+      "pageStart": 80,
+      "notes": "The Recommended Dosage box: the healthy-person schedule, the glycaemic-control escalation and its ceiling, and the cycling note."
+    },
+    {
+      "key": "campbell-tirz-229",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 229",
+      "pageStart": 229,
+      "notes": "The same dosage box restated in the stack chapter, with an added statement that already lean individuals can continue at the starting amount without increase. The facing pages carry the 40-week tirzepatide weight-loss range quoted as context for a retatrutide comparison."
+    },
+    {
+      "key": "campbell-tirz-228",
+      "sourceKey": "SRC-003",
+      "locatorText": "p. 228",
+      "pageStart": 228,
+      "notes": "The sentence giving a tirzepatide Phase 3 body-weight-loss range over 40 weeks, printed as context for a retatrutide figure rather than as a tirzepatide result in its own right."
+    },
+    {
+      "key": "hacksmith-tirz",
+      "sourceKey": "SRC-005",
+      "locatorText": "file pp. 117-119 of the held copy",
+      "notes": "The whole tirzepatide entry: origin, the three mechanism headings, the impact list, the dosage block and the safety profile."
+    },
+    {
+      "key": "hacksmith-tirz-metabolic",
+      "sourceKey": "SRC-005",
+      "locatorText": "file pp. 176 and 178 of the held copy",
+      "notes": "The fat loss and metabolism stack, and the metabolic-disorder compound list where tirzepatide appears in one line alongside retatrutide, semaglutide, cagrilintide, MOTS-c, tesamorelin, 5-Amino-1MQ, AOD-9604 and liraglutide."
+    },
+    {
+      "key": "cheatsheet-tirz-2",
+      "sourceKey": "SRC-004",
+      "locatorText": "file p. 2 of the held copy, table row \"Tirzepatide\"",
+      "notes": "Vial strength, reconstitution volume, per-dose amount, insulin-syringe units, timing, frequency and cycle."
+    }
+  ],
+  "claims": [
+    {
+      "claimKey": "TIRZ-001",
+      "claimText": "Both held practitioner sources describe tirzepatide as a synthetic modification of glucose-dependent insulinotropic polypeptide (GIP) that also acts at the GLP-1 receptor, giving activity at two receptors where semaglutide acts at one. The reported mechanism set is insulin secretion, improved insulin sensitivity, suppressed glucagon secretion, delayed gastric emptying, blunted appetite, improved lipid metabolism and triglyceride clearance, and lowered body weight.",
+      "plainLanguageText": "Both handbooks say tirzepatide works on two gut-hormone receptors rather than one, and list the effects they attribute to that: more insulin when needed, less glucagon, slower stomach emptying, less appetite, better fat handling and weight loss.",
+      "claimCategory": "mechanism",
+      "importance": "high",
+      "interpretationNotes": "Recorded because both sources agree on it and because it is the one thing on this record that does not depend on an unidentified trial. It is still a secondary description: neither source cites a receptor-binding study, and a mechanism list is the kind of material that is copied between handbooks.",
+      "uncertaintyText": "No mechanistic study is held. A dual-agonist description is consistent across two secondary sources that may share an upstream source, and agreement between handbooks is not independent confirmation.",
+      "evidence": [
+        {
+          "locationKey": "campbell-tirz-77",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The GIP function list and the GLP-1 function list, with the explicit statement that tirzepatide targets both where semaglutide targets only GLP-1.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "Supported in the held copy by shortened external links rather than citations. None has been followed by this index."
+        },
+        {
+          "locationKey": "hacksmith-tirz",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Origin and Mechanism headings: dual receptor agonism, appetite suppression and satiety enhancement, and metabolic regulation.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "TIRZ-002",
+      "claimText": "Both held sources treat tirzepatide as a prescription medicine developed by Eli Lilly and marketed as Mounjaro, used for type 2 diabetes management and obesity. Campbell adds that it is difficult to purchase online for that reason, that a doctor must write a prescription, and that the cost at the recommended weekly dose runs between 500 and 1,000 US dollars a month, possibly offset through an insurance provider.",
+      "plainLanguageText": "Both handbooks say this is a prescription drug from Eli Lilly, sold as Mounjaro, for type 2 diabetes and obesity. One says you need a doctor and quotes 500 to 1,000 dollars a month.",
+      "claimCategory": "regulatory",
+      "importance": "high",
+      "interpretationNotes": "Recorded as what the handbooks report, not as a regulatory position. No regulator's record has been consulted by this index, so the jurisdiction, the approved indication and the date are all unestablished here. The price is recorded because it is a specific, checkable, time-sensitive figure from a 2023 source, and a reader should see it as that rather than as a current price.",
+      "uncertaintyText": "Neither source names a jurisdiction, an authority or an approval date. The price is a single author's 2023 figure for one market he does not name, and nothing about it has been verified.",
+      "evidence": [
+        {
+          "locationKey": "campbell-tirz-77",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "Names Eli Lilly as the developer and Mounjaro as the brand under which the compound is marketed.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No labelling document or regulator record has been obtained by this index."
+        },
+        {
+          "locationKey": "campbell-tirz-79",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The prescription-access paragraph and the monthly cost range.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "A single author's statement about availability and price, with nothing behind it in the held copy."
+        },
+        {
+          "locationKey": "hacksmith-tirz",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Origin heading, which names Eli Lilly and gives the primary uses as type 2 diabetes management and obesity treatment.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "TIRZ-003",
+      "claimText": "Campbell states that across numerous Phase 3 trials tirzepatide was superior to placebo and to any equivalent drug including semaglutide in head-to-head comparison, in both diabetic and non-diabetic obese patients, with large reductions in glycosylated haemoglobin and an equivalent or lower severity and frequency of side effects than semaglutide and other GLP-1 receptor agonists. He separately states that when tirzepatide was evaluated in a Phase 3 trial the body weight loss ranged from 7.0 kg to 9.5 kg over 40 weeks. No trial is identified by name, registration number or publication, and this index holds none of them.",
+      "plainLanguageText": "The handbook says large trials showed tirzepatide beat both placebo and semaglutide, and gives a weight-loss range of 7 to 9.5 kilograms over 40 weeks. It does not say which trials, and this index does not hold any of them.",
+      "claimCategory": "evidence-base",
+      "importance": "critical",
+      "interpretationNotes": "The most consequential claim on this record and the one most at risk of being read as evidence. A handbook reporting Phase 3 results is not a Phase 3 result: no trial is named, no registration number is given, no sample size, no endpoint definition and no publication. The numeric range is recorded inside the same claim as the statement that nothing behind it is held, so the figure cannot travel without its provenance. It is classed as reference material precisely so it cannot be counted as held human evidence.",
+      "uncertaintyText": "No tirzepatide trial is held by this index. Which trials, in whom, at what doses, over what durations, against which comparator arms, with what analysis population and funded by whom are all unknown here. The 7.0 to 9.5 kg range is one author's figure for one unnamed study, printed to make a comparison with a different compound, and it has not been checked against any publication.",
+      "evidence": [
+        {
+          "locationKey": "campbell-tirz-77",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The statement of Phase 3 superiority to placebo and to equivalent drugs including semaglutide, in diabetic and non-diabetic obese patients.",
+          "populationModel": "Diabetic and non-diabetic obese patients, as characterised by the author about trials he does not identify.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "Supported in the held copy by a shortened external link to a trials page. It has not been followed and no trial has been obtained."
+        },
+        {
+          "locationKey": "campbell-tirz-79",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The HbA1c reduction statement and the comparative adverse-event statement.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "No study is identified in the held copy for either statement."
+        },
+        {
+          "locationKey": "campbell-tirz-228",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The 7.0 to 9.5 kg over 40 weeks figure, given as context for a retatrutide comparison rather than as a tirzepatide result in its own right.",
+          "populationModel": "Not specified.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "Supported by a shortened external link in the held copy. Not obtained."
+        }
+      ]
+    },
+    {
+      "claimKey": "TIRZ-004",
+      "claimText": "Hack Smith states that tirzepatide is generally well tolerated and lists common gastrointestinal discomfort including nausea, vomiting, diarrhoea and bloating, particularly during dose escalation; a potential risk of pancreatitis, thyroid tumours as seen in animal studies, and gallbladder disease; blood glucose fluctuations requiring monitoring of glucose levels and kidney function during treatment; and advises that patients with a history of thyroid cancer, pancreatitis or severe gastrointestinal conditions use it with caution and under medical supervision.",
+      "plainLanguageText": "One handbook says it is usually tolerated well, that stomach upset is common while the dose is being raised, and that there are reported risks to the pancreas and gallbladder, plus thyroid tumours seen in animals. It says to monitor blood sugar and kidney function, and to be careful in anyone with a history of thyroid cancer, pancreatitis or serious gut conditions.",
+      "claimCategory": "safety",
+      "importance": "critical",
+      "interpretationNotes": "The only safety material any held source gives for this compound, and it carries no citation of any kind in the held copy. It is recorded in full because the specific signals it names, pancreatitis, gallbladder disease and an animal thyroid-tumour finding, are exactly the items a reader needs to be able to take to a clinician, and because a reader should be able to see that they rest on one uncited secondary source.",
+      "uncertaintyText": "No safety study of tirzepatide is held. No citation is attached to any of these statements in the held copy, so the animal thyroid-tumour finding cannot be traced to a study, the pancreatitis and gallbladder statements cannot be rated for frequency, and the monitoring advice cannot be attributed to anyone but this author. The other held sources say nothing about tirzepatide safety beyond a comparative remark.",
+      "evidence": [
+        {
+          "locationKey": "hacksmith-tirz",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The Safety Profile block in full, including the monitoring statement and the caution for named histories.",
+          "populationModel": "Not specified beyond the named histories.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "No citations appear anywhere in this source."
+        }
+      ]
+    },
+    {
+      "claimKey": "TIRZ-005",
+      "claimText": "Campbell states, as his own experience and preference, that tirzepatide offers noticeably stronger appetite suppression and metabolic uncoupling than semaglutide and thereby a faster rate of fat loss, and that he likes it more than semaglutide for those two reasons.",
+      "plainLanguageText": "The author says, about himself, that he prefers tirzepatide to semaglutide because it blunts appetite more and burns more energy.",
+      "claimCategory": "practitioner_use",
+      "importance": "low",
+      "interpretationNotes": "Recorded as what it is: one author's stated preference, in the first person, inside a passage about his own use. It is held on the record so that a reader who meets the comparison elsewhere can see where it comes from, and it is classed as experiential so that it cannot be counted as a comparative finding.",
+      "uncertaintyText": "A personal preference. No measurement, no comparison group, no method. It is not evidence that tirzepatide outperforms semaglutide, and the term metabolic uncoupling is the author's own and is not defined by any held source.",
+      "evidence": [
+        {
+          "locationKey": "campbell-tirz-75",
+          "evidenceTypeKey": "experiential_anecdotal",
+          "interpretation": "The author's comparative note at the end of his semaglutide entry, written in the first person.",
+          "populationModel": "The author.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The author is the source of his own experience; there is nothing further to trace."
+        }
+      ]
+    },
+    {
+      "claimKey": "TIRZ-006",
+      "claimText": "The Campbell cheat sheet tabulates tirzepatide for fat loss as a single vial strength reconstituted with bacteriostatic water, with a per-dose amount, a corresponding figure in units on a U-100 insulin syringe, morning timing, a three-times-weekly frequency, and an eight-weeks-on, eight-weeks-off cycle or until a goal weight is reached. The row is internally consistent: the units figure follows exactly from the vial strength and the reconstitution volume the same row states. The amounts and the working are recorded with the protocol and the citation, not here.",
+      "plainLanguageText": "A one-page reference table gives a vial strength, how much water to mix into it, a dose, and how many units that works out to on an insulin syringe, taken in the morning three times a week. The numbers check out against each other. The amounts themselves are shown with the regimen at practitioner depth.",
+      "claimCategory": "protocol",
+      "importance": "medium",
+      "interpretationNotes": "Recorded with the arithmetic checked, because a units figure that does not follow from the strength and volume is the single most dangerous error a quick-reference table can carry. It does follow here. That is a check on internal consistency and nothing else: it does not make the regimen correct, and this source has no provenance of its own.",
+      "uncertaintyText": "The cheat sheet cites nothing and states no derivation for any figure in it. Its frequency and per-dose amount disagree with every other held source for this compound, and that disagreement is recorded separately on this record.",
+      "evidence": [
+        {
+          "locationKey": "cheatsheet-tirz-2",
+          "evidenceTypeKey": "practitioner_reference",
+          "interpretation": "The tabulated row, read across all eight columns, with the units figure checked against the stated strength and reconstitution volume: 10 mg in 2 ml is 5 mg/ml, so the 0.5 mg dose is 0.1 ml, which is the 10 units the row prints on a U-100 syringe.",
+          "populationModel": "Not specified. The table's only relevant column is Purpose, given as fat loss.",
+          "primaryTrace": "not_attempted",
+          "primaryTraceNote": "The source gives no citations and no derivation for any value in the table."
+        }
+      ]
+    }
+  ],
+  "notYetSupported": [
+    {
+      "gapType": "human_evidence_not_established",
+      "statement": "Any clinical effect of tirzepatide, at any dose, for any indication.",
+      "why": "No tirzepatide trial is held by this index. The sources assert Phase 3 results without identifying a single study, so there is nothing here to read, check or weigh.",
+      "whatWouldResolveIt": "The published Phase 3 reports and their registered protocols, obtained and read, as has been done for retatrutide.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What weight, HbA1c and cardiometabolic outcomes have been measured for tirzepatide, in which populations, at which doses, and over what durations?",
+      "opportunityType": "human_evidence"
+    },
+    {
+      "gapType": "regulatory_status_unverified",
+      "statement": "Where tirzepatide is approved, for what, and since when.",
+      "why": "Two handbooks call it a marketed prescription medicine and name a brand and a manufacturer. Neither names a jurisdiction, an authority or a date, and no regulator's record has been consulted here.",
+      "whatWouldResolveIt": "A regulator's own approval record and labelling document.",
+      "verificationIssueKey": null,
+      "researchQuestion": "In which jurisdictions is tirzepatide authorised, under which indications, and what does the approved labelling say about dose escalation?",
+      "opportunityType": "regulatory_position"
+    },
+    {
+      "gapType": "conflicting_sources",
+      "statement": "Whether the reported regimen is once weekly or three times weekly.",
+      "why": "Two held sources give one injection a week, starting low and escalating to a stated ceiling. A third gives three injections a week at a fraction of that per-dose amount, for a smaller weekly total. No held source accounts for the difference.",
+      "whatWouldResolveIt": "Approved labelling, which would settle what interval has actually been studied, or a stated derivation from the source that departs from it. The cheat sheet gives neither.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What dosing interval has been studied for tirzepatide, and is there any published basis for divided weekly dosing?",
+      "opportunityType": "protocol_validation"
+    },
+    {
+      "gapType": "safety_not_established",
+      "statement": "What the reported pancreatitis, gallbladder and animal thyroid-tumour signals rest on.",
+      "why": "One uncited secondary source names all three. Without the studies behind them this index cannot say in what species, at what exposure, at what rate, or whether the finding has been seen in people.",
+      "whatWouldResolveIt": "The carcinogenicity and warnings sections of the approved labelling, and the preclinical studies the thyroid signal comes from.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What is the reported incidence of pancreatitis and gallbladder disease with tirzepatide in trials, and what is the species and exposure basis of the thyroid-tumour finding?",
+      "opportunityType": "human_safety"
+    },
+    {
+      "gapType": "scope_not_established",
+      "statement": "What tirzepatide is, chemically.",
+      "why": "No held source prints a sequence, a formula or a molecular weight. The compound is described only by its receptor activity, which cannot distinguish one dual agonist from another.",
+      "whatWouldResolveIt": "An analytical or labelling source giving the sequence and composition, which would also let this index confirm that the practitioner sources and the trial literature are describing the same molecule.",
+      "verificationIssueKey": null,
+      "researchQuestion": null,
+      "opportunityType": null
+    },
+    {
+      "gapType": "no_current_reviewed_evidence",
+      "statement": "What a systematic search of the tirzepatide literature would show.",
+      "why": "No literature screen has been run for this compound. Mentions inside the retatrutide screen are incidental results of a search run for a different compound and are not evidence about this one.",
+      "whatWouldResolveIt": "A dedicated screen using the same method as the twelve screened compounds.",
+      "verificationIssueKey": null,
+      "researchQuestion": "What is the size and composition of the human tirzepatide literature, and how much of it is primary?",
+      "opportunityType": "human_evidence"
+    }
+  ],
+  "routes": [
+    {
+      "routeKey": "subcutaneous",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "hacksmith-tirz",
+      "populationModel": "Adults, as described by the held sources: a healthy non-obese person in one schedule, and a person with obesity needing glycaemic control in another.",
+      "formulation": "Described by the cheat sheet as a 10 mg vial reconstituted with 2 ml of bacteriostatic water. The narrative sources give no formulation.",
+      "pkNotes": null,
+      "limitationsNotes": "The only route any held source describes, and all three describe weekly or thrice-weekly injection without reference to a pharmacokinetic study. No held source gives a half-life, so nothing here supports or contradicts either dosing interval."
+    }
+  ],
+  "protocols": [
+    {
+      "protocolKey": "TIRZ-PR-CAMPBELL-HEALTHY",
+      "objectiveContext": "Fat loss and appetite suppression in a person the author describes as reasonably healthy and not obese.",
+      "populationModel": "A healthy, non-obese adult, in the author's words.",
+      "routeKey": "subcutaneous",
+      "formulation": null,
+      "regulatoryContext": "A practitioner handbook's own schedule for a prescription medicine, written for a population the medicine's reported indications do not cover. Not approved labelling, and no labelling document is held by this index.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "2.5 mg for the first month, then 5 mg for the second month; the stack chapter adds that already lean individuals can continue at 2.5 mg without increase",
+      "amountUnit": "mg",
+      "frequencyText": "Once a week",
+      "timingText": null,
+      "durationText": "4 weeks at the starting amount, then a second month at the higher amount",
+      "cycleText": "The author recommends cycling it twice per year with an equal amount of time off between use cycles",
+      "titrationText": "A single step from 2.5 mg to 5 mg after four weeks, which the author says most healthy people do not need",
+      "combinationsText": "Printed in the author's stack chapter as one agent among several. The chapter does not pair it with a specific second compound in this schedule and gives no combined regimen.",
+      "monitoringText": null,
+      "contraindicationsText": null,
+      "safetyNotes": "This source gives no safety information for tirzepatide beyond a comparative remark. The only safety material held for this compound is another source's, and it is recorded on this record as a claim rather than attached to this regimen.",
+      "locationKey": "campbell-tirz-80"
+    },
+    {
+      "protocolKey": "TIRZ-PR-CAMPBELL-GLYCAEMIC",
+      "objectiveContext": "Glycaemic control in a person the author describes as obese and in serious need of it because of diabetes.",
+      "populationModel": "An obese adult with diabetes needing glycaemic control, in the author's words.",
+      "routeKey": "subcutaneous",
+      "formulation": null,
+      "regulatoryContext": "A practitioner handbook's escalation schedule for a prescription medicine in a population with diabetes. Not approved labelling. The ceiling it states is the author's, not a regulator's, and no labelling document is held by this index.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "Increasing in 2.5 mg increments, never exceeding 15 mg",
+      "amountUnit": "mg",
+      "frequencyText": "Once a week",
+      "timingText": null,
+      "durationText": "Not stated; the escalation continues at four-week intervals",
+      "cycleText": null,
+      "titrationText": "2.5 mg increments every four weeks, with a stated ceiling of 15 mg once weekly",
+      "combinationsText": null,
+      "monitoringText": "None stated by this source, in a population and at an amount where the other held source calls for monitoring of glucose and kidney function.",
+      "contraindicationsText": null,
+      "safetyNotes": "No safety information accompanies this schedule in the held copy. Recorded here so that a reader can see what it is: an escalation to 15 mg weekly in people with diabetes, printed without monitoring instructions or cautions of any kind.",
+      "locationKey": "campbell-tirz-80"
+    },
+    {
+      "protocolKey": "TIRZ-PR-HACKSMITH",
+      "objectiveContext": "Type 2 diabetes management and obesity treatment, as the source frames the compound.",
+      "populationModel": "Not specified beyond the stated uses.",
+      "routeKey": "subcutaneous",
+      "formulation": null,
+      "regulatoryContext": "A self-published secondary compilation's dosage block. Not approved labelling, and the source cites nothing for it.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "2.5 mg once weekly to start, increasing to a maximum of 15 mg per week",
+      "amountUnit": "mg",
+      "frequencyText": "Once weekly",
+      "timingText": "Independent of meal timing",
+      "durationText": "Not stated",
+      "cycleText": null,
+      "titrationText": "Gradual increase based on tolerance and therapeutic goals; no interval is given",
+      "combinationsText": "The same source lists tirzepatide in a fat loss and metabolism stack alongside MOTS-c, tesamorelin and ipamorelin, and in a metabolic-disorder list alongside retatrutide, semaglutide, cagrilintide and others. Neither list is an endorsement of the pairing and neither carries a combined regimen.",
+      "monitoringText": "The same source's safety block calls for monitoring of glucose levels and kidney function during treatment.",
+      "contraindicationsText": "The same source advises caution and medical supervision in patients with a history of thyroid cancer, pancreatitis or severe gastrointestinal conditions.",
+      "safetyNotes": "Gastrointestinal discomfort during escalation is named as common; pancreatitis, animal thyroid tumours and gallbladder disease are named as potential risks. The full statement is recorded as a claim on this record.",
+      "locationKey": "hacksmith-tirz"
+    },
+    {
+      "protocolKey": "TIRZ-PR-CHEATSHEET",
+      "objectiveContext": "Fat loss, which is the only purpose the table's own column gives.",
+      "populationModel": "Not specified. The table has no population column.",
+      "routeKey": "subcutaneous",
+      "formulation": "A 10 mg vial reconstituted with 2 ml of bacteriostatic water, giving 5 mg/ml",
+      "regulatoryContext": "A one-page quick-reference table with no citations and no stated derivation for any figure. Not approved labelling. Its frequency and per-dose amount disagree with every other held source for this compound.",
+      "evidenceTypeKey": "practitioner_reference",
+      "amountReported": "0.5 mg, which the table gives as 10 units on a 1 ml insulin syringe",
+      "amountUnit": "mg",
+      "frequencyText": "3 times per week",
+      "timingText": "AM",
+      "durationText": "8 weeks on, 8 weeks off, or until goal weight is reached",
+      "cycleText": "8 weeks on, 8 weeks off",
+      "titrationText": null,
+      "combinationsText": null,
+      "monitoringText": null,
+      "contraindicationsText": null,
+      "safetyNotes": "The table carries no safety column and this source gives no safety information for any compound in it.",
+      "locationKey": "cheatsheet-tirz-2"
+    }
+  ],
+  "disagreements": [
+    {
+      "disagreementKey": "TIRZ-DIS-FREQUENCY",
+      "topic": "How often tirzepatide is given, and how much per dose",
+      "plainLanguageText": "Two sources say one injection a week. A third says three a week, at a fraction of the amount. That is both a different schedule and a smaller weekly total, and no source here explains the difference. The figures are set out in the positions below.",
+      "candidateExplanation": "dose",
+      "explanationNotes": "The narrative sources and the table are not describing the same thing in different words. Set side by side in the positions below and converted to weekly totals, the schedules differ and so do the totals, with the table giving the smaller of the two. It offers no derivation that would let them be reconciled. A reader who met only the table would be following a schedule nothing else here describes.",
+      "resolution": "unresolved",
+      "resolutionBasis": null,
+      "resolvedAt": null,
+      "resolutionRequirement": "Approved labelling, which would settle what interval has actually been studied, or a stated derivation from the source that departs from it.",
+      "positions": [
+        {
+          "locationKey": "campbell-tirz-80",
+          "evidenceTypeKey": "practitioner_reference",
+          "positionText": "2.5 mg subcutaneously once a week for four weeks, then 5 mg once a week, with 2.5 mg increments every four weeks to a ceiling of 15 mg once weekly where glycaemic control is the objective."
+        },
+        {
+          "locationKey": "hacksmith-tirz",
+          "evidenceTypeKey": "practitioner_reference",
+          "positionText": "2.5 mg once weekly to start, increasing to a maximum of 15 mg per week, administered once a week independent of meal timing."
+        },
+        {
+          "locationKey": "cheatsheet-tirz-2",
+          "evidenceTypeKey": "practitioner_reference",
+          "positionText": "0.5 mg three times per week, in the morning, from a 10 mg vial reconstituted with 2 ml."
+        }
+      ]
+    }
+  ],
+  "regulatory": [
+    {
+      "jurisdiction": "Not established",
+      "indicationContext": "Type 2 diabetes management and obesity treatment, as the held sources describe the uses",
+      "status": "unknown",
+      "authority": "Reported by two practitioner handbooks as a prescription medicine marketed as Mounjaro by Eli Lilly; no regulator's record has been consulted by this index",
+      "locationKey": "campbell-tirz-77",
+      "checkedAt": "2026-12-07",
+      "notes": "Recorded as unknown deliberately. Both sources plainly treat the compound as an approved prescription medicine, and this index has verified nothing about that: no jurisdiction, no authority, no indication wording and no date. The status says what this library holds, not what the world contains."
+    }
+  ],
+  "products": [
+    {
+      "productKey": "TIRZ-PRD-MOUNJARO",
+      "productName": "Mounjaro",
+      "proprietaryName": "Mounjaro",
+      "manufacturer": "Eli Lilly, as both held sources name it",
+      "authority": null,
+      "jurisdiction": null,
+      "applicationNumber": null,
+      "marketingStatus": "Reported as marketed by two held practitioner sources. Not verified against any regulator's record.",
+      "presentation": null,
+      "strengthText": null,
+      "reconstitutionText": null,
+      "labelledDoseText": "No held source reproduces labelled dosing. The regimens on this record are the sources' own, and one of them is written for a population the reported indications do not cover.",
+      "storageText": null,
+      "excipientsText": null,
+      "substitutabilityNote": "No held source describes a compounded or research-chemical preparation as equivalent to this product. One notes that compounding pharmacies and research-chemical suppliers were adding further agents to tirzepatide in order not to violate the original formulation's patent, which makes any such preparation a different product and not this one.",
+      "notes": "Recorded as a product rather than folded into the molecule, because strength, presentation and labelled dosing belong to the product and this index holds none of them.",
+      "locationKey": "campbell-tirz-77"
+    }
+  ],
+  "forms": [],
+  "pharmacokinetics": [],
+  "identities": [
+    {
+      "identityKey": "TIRZ-ID-001",
+      "nameUsed": "Tirzepatide",
+      "chemicalForm": "Described only as a synthetic modification of glucose-dependent insulinotropic polypeptide with activity at both the GIP and GLP-1 receptors",
+      "sequence": null,
+      "residueCount": null,
+      "molecularWeight": null,
+      "weightBasis": null,
+      "form": "analogue",
+      "verification": "asserted_without_detail",
+      "usageContext": "The opening of the tirzepatide entry, where the compound is introduced by mechanism and brand rather than by composition.",
+      "notes": "Recorded at this verification level deliberately. Neither narrative source prints a sequence, a formula or a weight, so nothing held here distinguishes the compound from any other dual GIP/GLP-1 agonist, and nothing here confirms that the practitioner sources and the trial literature mean the same molecule.",
+      "evidenceTypeKey": "practitioner_reference",
+      "locationKey": "campbell-tirz-77"
+    }
+  ],
+  "replication": [
+    {
+      "assessmentKey": "TIRZ-REP-001",
+      "finding": "Any clinical effect of tirzepatide.",
+      "state": "not_assessed",
+      "studyCount": null,
+      "groupCount": null,
+      "countryCount": null,
+      "models": null,
+      "humanConfirmed": false,
+      "basis": "No study is held, so there is nothing to assess for replication. The sources' reference to numerous Phase 3 trials is not a replication assessment: without the studies, this index cannot say how many there were, who ran them, or whether their findings agree.",
+      "limitations": "The absence recorded here is an absence in this library and nothing more. A substantial published trial programme exists for this compound and none of it is held.",
+      "supportingRecords": null
+    }
+  ],
+  "funding": []
+}

@@ -51,6 +51,17 @@ export interface ProtocolGuide {
    * nothing is invented to make one.
    */
   readonly compoundSlugs: readonly string[];
+  /**
+   * Names the artwork prints that are deliberately left unlinked, with the
+   * reason, keyed by the exact string in `compounds`.
+   *
+   * Two different situations produce an unlinked name, and a coverage report
+   * that merges them hides the one that matters. A name with no register record
+   * is work not yet done. A name recorded here is a decision: the register
+   * holds something with a similar name and linking to it would transfer
+   * evidence between compounds that are not the same. Only the first is a gap.
+   */
+  readonly notLinked?: Readonly<Record<string, string>>;
   /** One plain sentence about what the guide lets a reader do. Never a claim. */
   readonly description: string;
   readonly state: GuideState;
@@ -77,7 +88,7 @@ export const PROTOCOL_GUIDES: readonly ProtocolGuide[] = [
     title: 'Appetite & Weight Management',
     focus: 'Appetite control · metabolic support',
     compounds: ['Tirzepatide', 'Retatrutide'],
-    compoundSlugs: ['retatrutide'],
+    compoundSlugs: ['tirzepatide', 'retatrutide'],
     description:
       'A research-focused protocol framework exploring alternative GLP-pathway approaches for appetite control and weight management support.',
     state: 'ready',
@@ -89,7 +100,7 @@ export const PROTOCOL_GUIDES: readonly ProtocolGuide[] = [
     title: 'Cellular Energy & Vitality',
     focus: 'Energize · support · restore',
     compounds: ['SS-31', 'MOTS-c', 'NAD+', '5-Amino-1MQ'],
-    compoundSlugs: ['mots-c'],
+    compoundSlugs: ['ss-31', 'mots-c', 'nad-plus', '5-amino-1mq'],
     description:
       'A research-focused protocol framework exploring mitochondrial function, cellular energy, metabolic support and vitality.',
     state: 'ready',
@@ -137,6 +148,10 @@ export const PROTOCOL_GUIDES: readonly ProtocolGuide[] = [
     focus: 'Focus · calm · cellular energy',
     compounds: ['Semax', 'Selank', 'NAD+ (nasal)'],
     compoundSlugs: ['semax', 'selank'],
+    notLinked: {
+      'NAD+ (nasal)':
+        'The register holds `nad-plus`, and no source held here describes NAD+ given intranasally. Linking the panel would hand a reader subcutaneous and intravenous amounts for a route nothing in this library covers, so the name stays unlinked until an intranasal source exists. The gap is recorded on the NAD+ record.',
+    },
     description:
       'A research-focused protocol framework exploring intranasal support for cognitive pathways, stress modulation and cellular energy.',
     state: 'ready',
@@ -149,6 +164,10 @@ export const PROTOCOL_GUIDES: readonly ProtocolGuide[] = [
     focus: 'Reproductive signaling · libido support',
     compounds: ['PT-141', 'Kisspeptin-10'],
     compoundSlugs: ['pt-141'],
+    notLinked: {
+      'Kisspeptin-10':
+        'The register holds `kisspeptin` and that is not this. Kisspeptin-10 is a short C-terminal fragment; the register record is the parent peptide. Linking the card to it would hand a reader the parent’s evidence for a fragment, so the name stays unlinked until a kisspeptin-10 record exists.',
+    },
     description:
       'A research-focused protocol framework exploring investigational peptides for sexual and reproductive health support. Two separate protocols, not automatically combined.',
     state: 'ready',

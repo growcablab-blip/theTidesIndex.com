@@ -838,6 +838,13 @@ const COMPOUND_PACKET_FILES = [
   'evidence/mots-c.json',
   'evidence/semax.json',
   'evidence/selank.json',
+  // V1 phase 8. Four records added because ready protocol cards name them and
+  // the register held nothing, so a reader following a card met plain text.
+  // Two are not peptides and say so on their own records.
+  'evidence/tirzepatide.json',
+  'evidence/ss-31.json',
+  'evidence/5-amino-1mq.json',
+  'evidence/nad-plus.json',
 ] as const;
 
 /**
