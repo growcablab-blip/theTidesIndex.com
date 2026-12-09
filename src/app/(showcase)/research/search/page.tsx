@@ -9,6 +9,7 @@ import {
   type SearchResult,
 } from '@/server/search/search-service';
 import { EXPOSED_COMPOUNDS } from '@/server/public/guide-research';
+import { FilterChip } from '@/components/showcase/research/filter-chip';
 import {
   describeKind,
   destinationFor,
@@ -69,30 +70,6 @@ function hrefWith(params: SearchParams, change: Partial<SearchParams>): string {
   if (next.human === '1') query.set('human', '1');
   const text = query.toString();
   return text === '' ? '/research/search' : `/research/search?${text}`;
-}
-
-function Chip({
-  href,
-  active,
-  children,
-}: {
-  href: string;
-  active: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'true' : undefined}
-      className={`sx-mono rounded-full border px-4 py-1.5 text-[0.6875rem] tracking-[0.1em] uppercase transition-colors ${
-        active
-          ? 'border-[var(--sx-cyan-soft)] text-[var(--sx-text)]'
-          : 'border-[var(--sx-line-strong)] text-[var(--sx-faint)] hover:text-[var(--sx-soft)]'
-      }`}
-    >
-      {children}
-    </Link>
-  );
 }
 
 function ResultRow({
@@ -265,21 +242,21 @@ export default async function SearchRoute({
               )}
 
               <div className="mt-8 flex flex-wrap gap-2.5">
-                <Chip href={hrefWith(params, { kind: '' })} active={kind === undefined}>
+                <FilterChip href={hrefWith(params, { kind: '' })} active={kind === undefined}>
                   Everything
-                </Chip>
+                </FilterChip>
                 {KIND_FILTERS.map((f) => (
-                  <Chip
+                  <FilterChip
                     key={f.key}
                     href={hrefWith(params, { kind: kind === f.key ? '' : f.key })}
                     active={kind === f.key}
                   >
                     {f.label}
-                  </Chip>
+                  </FilterChip>
                 ))}
-                <Chip href={hrefWith(params, { human: humanOnly ? '' : '1' })} active={humanOnly}>
+                <FilterChip href={hrefWith(params, { human: humanOnly ? '' : '1' })} active={humanOnly}>
                   Human evidence only
-                </Chip>
+                </FilterChip>
               </div>
 
               {results.length === 0 ? null : (

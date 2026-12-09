@@ -55,7 +55,7 @@ export function ShowcaseHeader() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-[var(--sx-cyan)] focus:px-4 focus:py-2 focus:text-[#03141c]"
+        className="sx-skip"
       >
         Skip to content
       </a>

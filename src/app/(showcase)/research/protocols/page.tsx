@@ -5,6 +5,7 @@ import { withPublicSession } from '@/server/db/session';
 import { getReadingMode } from '@/server/public/reading-mode';
 import { readProtocolLibrary, type LibraryProtocol } from '@/server/public/protocol-library';
 import { EXPOSED_COMPOUNDS, isExposedCompound } from '@/server/public/guide-research';
+import { FilterChip } from '@/components/showcase/research/filter-chip';
 import { ReadingDepth, Readout, Sources } from '@/components/showcase/research/compound-profile';
 
 /**
@@ -56,30 +57,6 @@ function hrefWith(params: Params, change: Partial<Params>): string {
   }
   const text = query.toString();
   return text === '' ? '/research/protocols' : `/research/protocols?${text}`;
-}
-
-function Chip({
-  href,
-  active,
-  children,
-}: {
-  href: string;
-  active: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'true' : undefined}
-      className={`sx-mono rounded-full border px-4 py-1.5 text-[0.6875rem] tracking-[0.1em] uppercase transition-colors ${
-        active
-          ? 'border-[var(--sx-cyan-soft)] text-[var(--sx-text)]'
-          : 'border-[var(--sx-line-strong)] text-[var(--sx-faint)] hover:text-[var(--sx-soft)]'
-      }`}
-    >
-      {children}
-    </Link>
-  );
 }
 
 /** One record, under the one source that reported it. */
@@ -241,11 +218,11 @@ export default async function ProtocolExplorerRoute({
                       {label}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2.5">
-                      <Chip href={hrefWith(params, { [key]: '' })} active={params[key] === undefined}>
+                      <FilterChip href={hrefWith(params, { [key]: '' })} active={params[key] === undefined}>
                         Any
-                      </Chip>
+                      </FilterChip>
                       {options.map((option) => (
-                        <Chip
+                        <FilterChip
                           key={option.value}
                           href={hrefWith(params, {
                             [key]: params[key] === option.value ? '' : option.value,
@@ -253,7 +230,7 @@ export default async function ProtocolExplorerRoute({
                           active={params[key] === option.value}
                         >
                           {option.label} ({option.count})
-                        </Chip>
+                        </FilterChip>
                       ))}
                     </div>
                   </div>

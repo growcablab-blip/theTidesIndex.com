@@ -104,7 +104,7 @@ as open questions in the audit, section 13.
 | 16 | Navigation | **done** |
 | 17 | Home page, building to built | **done** |
 | 18 | Research pulse | **done** |
-| 19 | Mobile, performance, accessibility | not started |
+| 19 | Mobile, performance, accessibility | **done** |
 | 20 | QA and scientific integrity | not started |
 | 21 | Full content QA | not started |
 | 22 | Public exposure | not started |
@@ -724,6 +724,53 @@ distinguished from the inference it replaced.
 
 ---
 
+### Phase 19 — measured on the running site (9 December 2026)
+
+Checked by driving the site at 375 by 812 and reading the rendered document,
+not by reading the source. Nothing in this phase is visible in a diff, which is
+why the findings are now pinned by `tests/unit/showcase-accessibility`.
+
+**Layout.** No horizontal overflow on any of the seven new pages at phone
+width, and no element wider than the viewport. Readouts stack two across, the
+reading-depth control and the facet rows wrap, and the type holds.
+
+**Contrast.** Every distinct colour, size and weight combination on the pages,
+measured against its own resolved background rather than against the token.
+Zero failures at AA. The one apparent failure was `.sx-glow-text`, whose
+`color` is transparent because the text is painted by a gradient; its four
+stops measure 19, 10.9, 5.4 and 5.9 to 1, so it passes as both large and normal
+text.
+
+**Structure.** One h1 per page, no heading-level skips, no image without alt,
+no link without an accessible name, no input without a label.
+
+**Two real defects, both fixed.**
+
+A facet chip measured 22 pixels tall, under the 24 by 24 minimum in WCAG 2.2
+target size. On a row of thirty chips that is the difference between narrowing
+a list and mis-tapping it. The chip was also written twice, once per page, so
+the second copy would not have been corrected: it is now one component.
+
+And the skip link was `sr-only focus:not-sr-only`. Those utilities set the same
+four properties, so which wins while the link is focused depends on the order
+they land in a generated stylesheet that no file here controls. For the first
+thing a keyboard user reaches that is the wrong dependency to carry: when it
+loses, the link stays one pixel square and a sighted keyboard user tabs into
+something invisible. It is now two explicit rules in one block, with
+`:focus-visible` beside `:focus`.
+
+**One left as it is.** A compound name inside a protocol card's heading is a 22
+pixel target. Forcing it taller would distort the type for a case the inline
+exception plausibly covers, and the same compound is reachable on the same page
+from a 36 pixel facet chip and from a full-width row in the compound index.
+
+**Production readiness** was run against the local database and blocks it, as
+it should: the development fixture seeds a demonstration reviewer whose
+approvals satisfy the publish gates. That check has to be run against the
+database that will serve the public, which is phase 25's.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -810,4 +857,5 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phase 17: the home page says what is open, and links it | "Taking shape" gone; what is next is only what is genuinely next |
 | 2026-12-09 | Retatrutide registry read again: nine TRIUMPH trials, 8,757 participants | 5 trials to 14; two new gaps on what four completed phase 3 trials have not reported |
 | 2026-12-09 | Phase 18: the research pulse | 18 registered trials and 162 open questions, neither of which had anywhere to be read |
+| 2026-12-09 | Phase 19: measured the running site at phone width | No overflow, no contrast failure, one h1 per page; chip target and skip link fixed |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

@@ -102,6 +102,49 @@
   color: transparent;
 }
 
+/* --- Skip link ---------------------------------------------------------- */
+
+/*
+ * Written out rather than composed from `sr-only focus:not-sr-only`.
+ *
+ * Those two utilities set the same four properties, so which one wins while
+ * the link is focused depends on the order they land in the generated
+ * stylesheet, which no file here controls. For the first thing a keyboard user
+ * reaches, that is the wrong thing to leave to utility ordering: when it loses,
+ * the link stays one pixel square and a sighted keyboard user tabs into
+ * something they cannot see. Two explicit rules in one block cannot be ordered
+ * against each other, and `:focus-visible` is listed alongside `:focus` so the
+ * link also appears for the keyboard users whose browser distinguishes them.
+ */
+.sx-skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sx-skip:focus-visible,
+.sx-skip:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  border-radius: 0.5rem;
+  background: var(--sx-cyan);
+  padding: 0.625rem 1rem;
+  color: #03141c;
+  font-weight: 600;
+}
+
 /* --- Layout ------------------------------------------------------------- */
 
 .sx-wrap {
