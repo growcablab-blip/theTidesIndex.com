@@ -244,3 +244,115 @@ export async function readSourceArtifacts(
     publicNote: str(r.public_note),
   }));
 }
+
+/**
+ * Every registered trial in the index, across compounds.
+ *
+ * A reading for the research pulse, not a record: it answers "what is being
+ * studied, and where has it got to", and it deliberately carries less than
+ * `readPeptideTrials` does. No dose arms in either reading mode, no documents,
+ * no comparisons. Those belong on the compound's own record, where a reader has
+ * the context to weigh them, and a cross-compound list is the wrong place to
+ * put a schedule.
+ *
+ * Nothing is ranked. Ordered newest start first, because a pulse is about
+ * where the research has got to, and a trial with no start date registered
+ * sorts last rather than first.
+ */
+export interface RegisteredTrialRow {
+  readonly trialKey: string;
+  readonly peptideSlug: string;
+  readonly peptideName: string;
+  readonly registryName: string;
+  readonly registryId: string;
+  readonly acronym: string | null;
+  readonly officialTitle: string;
+  readonly phase: string;
+  readonly population: string;
+  readonly comparator: string | null;
+  readonly enrolmentText: string | null;
+  readonly siteCount: number | null;
+  readonly primaryOutcome: string | null;
+  readonly sponsor: string;
+  readonly registryStatus: string;
+  readonly startDate: string | null;
+  readonly completionDate: string | null;
+  /** When the sponsor first posted structured results, if ever. */
+  readonly resultsPostedDate: string | null;
+  /** When this index last read the registry record. Not when anything happened. */
+  readonly registryCheckedAt: string;
+  /**
+   * Publications of this trial held here, however shallowly.
+   *
+   * Counted because the alternative is a page that infers it. A cross-compound
+   * reading does not carry documents, and the research pulse was written to
+   * say "no publication of it is held here" from the absence of a registry
+   * results date alone. That was false for the one phase 3 trial whose article
+   * this index does hold at abstract level: a registry with no posted results
+   * says nothing whatever about whether a journal published it.
+   */
+  readonly heldPublications: number;
+}
+
+export async function readRegisteredTrials(
+  tx: Database,
+  options: { preview?: boolean; only?: ReadonlySet<string> | undefined } = {},
+): Promise<readonly RegisteredTrialRow[]> {
+  const preview = options.preview === true;
+  const rel = (name: keyof typeof RELATIONS) => sql.raw(preview ? RELATIONS[name] : name);
+  const only = options.only;
+  const restricted =
+    only === undefined
+      ? sql``
+      : only.size === 0
+        ? sql`and false`
+        : sql`and p.slug in (${sql.join(
+            [...only].map((slug) => sql`${slug}`),
+            sql`, `,
+          )})`;
+
+  const result = await tx.execute(sql`
+    select t.trial_key, p.slug as peptide_slug, p.canonical_name as peptide_name,
+           t.registry_name, t.registry_id, t.acronym, t.official_title, t.phase,
+           t.population, t.comparator, t.enrolment_text, t.site_count,
+           t.primary_outcome, t.sponsor, t.registry_status,
+           t.start_date::text as start_date,
+           t.completion_date::text as completion_date,
+           t.results_posted_date::text as results_posted_date,
+           t.registry_checked_at::text as registry_checked_at,
+           (
+             select count(distinct d.source_id)::int
+               from ${rel('public_v_trial_documents')} d
+              where d.trial_id = t.id
+                and d.role in ('primary_publication', 'substudy_publication',
+                               'post_hoc_publication', 'secondary_publication')
+           ) as held_publications
+      from ${rel('public_v_clinical_trials')} t
+      join ${rel('public_v_peptides')} p on p.id = t.peptide_id
+     where true ${restricted}
+     order by t.start_date desc nulls last, p.canonical_name, t.registry_id
+  `);
+
+  return rows<Record<string, unknown>>(result).map((r) => ({
+    trialKey: String(r['trial_key']),
+    peptideSlug: String(r['peptide_slug']),
+    peptideName: String(r['peptide_name']),
+    registryName: String(r['registry_name']),
+    registryId: String(r['registry_id']),
+    acronym: str(r['acronym']),
+    officialTitle: String(r['official_title']),
+    phase: String(r['phase']),
+    population: String(r['population']),
+    comparator: str(r['comparator']),
+    enrolmentText: str(r['enrolment_text']),
+    siteCount: typeof r['site_count'] === 'number' ? r['site_count'] : null,
+    primaryOutcome: str(r['primary_outcome']),
+    sponsor: String(r['sponsor']),
+    registryStatus: String(r['registry_status']),
+    startDate: str(r['start_date']),
+    completionDate: str(r['completion_date']),
+    resultsPostedDate: str(r['results_posted_date']),
+    registryCheckedAt: String(r['registry_checked_at']),
+    heldPublications: Number(r['held_publications'] ?? 0),
+  }));
+}

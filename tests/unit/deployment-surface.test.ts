@@ -71,6 +71,8 @@ describe('isPublicSurfacePath', () => {
       '/research/learn',
       '/research/learn/what-is-a-peptide',
       '/research/learn/routes-of-administration/',
+      '/research/pulse',
+      '/compounds',
     ]) {
       expect(isPublicSurfacePath(path), path).toBe(true);
     }
@@ -83,6 +85,7 @@ describe('isPublicSurfacePath', () => {
       '/research/learn/../../admin',
       '/research/protocols/stacks/x',
       '/research/search/q',
+      '/research/pulse/x',
       '/research/sources/nested/key',
       '/research/sources/../../admin',
       '/research/sources/..',

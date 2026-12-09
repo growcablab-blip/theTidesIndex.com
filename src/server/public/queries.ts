@@ -25,9 +25,11 @@ import {
 import { readProtocols } from './protocol-reader';
 import {
   readPeptideTrials,
+  readRegisteredTrials,
   readSourceArtifacts,
   type ClinicalTrialRecord,
   type PublicSourceArtifact,
+  type RegisteredTrialRow,
 } from './trials';
 import { readQualityTopic, type QualityTopicReading } from './quality-topic';
 import {
@@ -1755,6 +1757,18 @@ export const getDiscovery = cache(async (): Promise<DiscoveryRow[]> =>
   asPublic((tx) => readDiscovery(tx)),
 );
 
+/**
+ * Every registered trial in the index, for the research pulse.
+ *
+ * Takes the compounds a surface may name rather than a reading mode: the row
+ * carries no amount in either mode, so the depth switch has nothing to withhold
+ * here, and the only question is which compounds this surface can speak about.
+ */
+export const listRegisteredTrials = cache(
+  async (only?: ReadonlySet<string>): Promise<readonly RegisteredTrialRow[]> =>
+    asPublic((tx) => readRegisteredTrials(tx, { only })),
+);
+
 export const getResearchQuestions = cache(async (): Promise<ResearchQuestionEntry[]> =>
   asPublic((tx) => readResearchQuestions(tx)),
 );
@@ -1774,3 +1788,4 @@ export const getLearningTopic = cache(
 
 export type { LearningTopicReading, LearningTopicSummary };
 
+export type { RegisteredTrialRow };

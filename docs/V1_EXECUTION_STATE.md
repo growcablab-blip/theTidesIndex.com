@@ -103,7 +103,7 @@ as open questions in the audit, section 13.
 | 15 | Learning / simple entry point | **done** |
 | 16 | Navigation | **done** |
 | 17 | Home page, building to built | **done** |
-| 18 | Research pulse | not started |
+| 18 | Research pulse | **done** |
 | 19 | Mobile, performance, accessibility | not started |
 | 20 | QA and scientific integrity | not started |
 | 21 | Full content QA | not started |
@@ -686,6 +686,44 @@ And all six editorial syntheses are `unpublished`. See the blockers.
 
 ---
 
+### Phase 18 — the research pulse, and a registry read again (9 December 2026)
+
+Two things this index knew and had nowhere to say.
+
+**Every registered trial, across compounds.** Eighteen records with phase,
+registered population, enrolment, sites and where each has got to. The most
+informative row on the page is a completed trial with nothing posted, and there
+are four of them.
+
+**And every recorded open question**, 162 of them, grouped by the kind of work
+that would answer it. These are not a wish list: each was written against a
+specific absence in a specific record, and each says what would close it. They
+describe work somebody could do, never anything a reader could take, which the
+suite holds.
+
+The cross-compound reading deliberately carries less than the per-compound one:
+no dose arms in either reading depth, no documents, no comparisons. A schedule
+belongs on a record where a reader has the context to weigh it, and a list
+across compounds is the wrong place for one.
+
+**Before that, the retatrutide registry was read again**, because the pulse
+would otherwise have shown a compound's research as five trials when the
+registry lists fourteen. See its own commit: nine named TRIUMPH trials, 8,757
+registered participants, four completed, and two new gaps recording what four
+completed phase 3 obesity trials have not reported. The task that asked for the
+refresh named five TRIUMPH trials; there are nine, and nine are recorded.
+
+**One defect this page introduced and the suite now prevents.** The rows said
+"no publication of it is held here", inferred from the absence of a registry
+results date. That is false for TRANSCEND-T2D-1, whose article this index holds
+at abstract level: a registry with no posted results says nothing whatever
+about whether a journal published the trial. Publications held are now counted
+in the query, and an integration case fails unless some trial has a held
+publication and no posted results — without one, a count cannot be
+distinguished from the inference it replaced.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -698,6 +736,7 @@ And all six editorial syntheses are `unpublished`. See the blockers.
 | lint, typecheck, unit, protocol library integration, production build | 9 Dec 2026 | clean; 718 unit tests across 51 files; the gated library reads nothing outside its list and no amount at simple depth; both new routes build |
 | lint, typecheck, unit, production build | 9 Dec 2026 | clean; 726 unit tests across 52 files; no amount in any of the 166 foundation statements; both foundations routes build |
 | lint, typecheck, unit, build, read on the running site | 9 Dec 2026 | clean; 726 unit tests; `/compounds` lists 28 records with 1 profile published, the explorer shows 9 protocols under the gate, search returns 18 records of which 16 open, foundations reads 166 statements |
+| lint, typecheck, unit, pulse + packet + record integration, build | 9 Dec 2026 | clean; 728 unit tests across 52 files; 18 trials read across compounds, no amount in any field, publications counted rather than inferred; 162 open questions all stated as research |
 
 Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
 29 September 2026): 455 unit tests across 33 files, 435 integration tests across
@@ -769,4 +808,6 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phase 15: foundations on the public surface, 10 topics | Source statement, synthesis and open question kept visibly apart |
 | 2026-12-09 | Phase 16: a compound index, and a navigation that is the product | 28 records listed with true counts; 5 real pages in the chrome |
 | 2026-12-09 | Phase 17: the home page says what is open, and links it | "Taking shape" gone; what is next is only what is genuinely next |
+| 2026-12-09 | Retatrutide registry read again: nine TRIUMPH trials, 8,757 participants | 5 trials to 14; two new gaps on what four completed phase 3 trials have not reported |
+| 2026-12-09 | Phase 18: the research pulse | 18 registered trials and 162 open questions, neither of which had anywhere to be read |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

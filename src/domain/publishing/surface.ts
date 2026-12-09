@@ -74,6 +74,12 @@ export function isPublicSurfacePath(pathname: string): boolean {
    * profile route's own gate decides which slug resolves.
    */
   if (path === '/compounds') return true;
+  /*
+   * The research pulse. It names every registered trial and every recorded
+   * open question, across compounds, and links only to records this surface
+   * serves. It carries no amount in either reading depth.
+   */
+  if (path === '/research/pulse') return true;
   if (/^\/research\/learn\/[a-z0-9-]+$/.test(path)) return true;
   // At least one alphanumeric, so a key made only of dots cannot be formed.
   if (/^\/research\/sources\/[A-Za-z0-9._-]*[A-Za-z0-9][A-Za-z0-9._-]*$/.test(path)) return true;
