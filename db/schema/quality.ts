@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import {
   boolean,
+  check,
   date,
   index,
   integer,
@@ -48,6 +49,20 @@ export const qualityTopics = pgTable(
     whatItDoesNotProve: text(),
     /** Misreadings seen in practice, stated plainly. */
     commonMisinterpretations: text(),
+
+    /**
+     * Why this topic holds no source-linked statement, where it holds none.
+     *
+     * Added in migration 0033. The page's empty state used to say one sentence
+     * on every empty topic, which told a reader the whole area was uniformly
+     * half-read. It is not: some references are held as defective copies, some
+     * were never acquired though they are published openly, and one would need
+     * a monograph this index has no lawful copy of. Both columns together or
+     * neither, enforced by a constraint: an absence with no named route to
+     * closing it is an excuse rather than a record.
+     */
+    notYetRecordedStatement: text(),
+    notYetRecordedResolution: text(),
 
     /**
      * The date up to which sources were surveyed for this topic.
@@ -114,5 +129,11 @@ export const qualityTopics = pgTable(
   (t) => [
     index('quality_topics_review_state_idx').on(t.reviewState),
     index('quality_topics_publication_state_idx').on(t.publicationState),
+    // An absence with no named route to closing it is an excuse, and a route
+    // with nothing it closes is an orphan.
+    check(
+      'quality_topics_absence_stated_with_resolution',
+      sql`(${t.notYetRecordedStatement} is null) = (${t.notYetRecordedResolution} is null)`,
+    ),
   ],
 );

@@ -220,7 +220,16 @@ export async function seedTaxonomies(db: SeedDb): Promise<void> {
   // fabrication the editorial policy forbids.
   await db
     .insert(schema.qualityTopics)
-    .values(seedData.qualityTopics)
+    .values(
+      seedData.qualityTopics.map(({ notYetRecorded, ...topic }) => ({
+        ...topic,
+        // Flattened rather than stored as a nested value: the register keeps
+        // the two halves together because they are one decision, and the table
+        // keeps them apart because a constraint can only check columns.
+        notYetRecordedStatement: notYetRecorded?.statement ?? null,
+        notYetRecordedResolution: notYetRecorded?.whatWouldResolveIt ?? null,
+      })),
+    )
     .onConflictDoUpdate({
       target: schema.qualityTopics.qualityKey,
       set: {
@@ -228,6 +237,8 @@ export async function seedTaxonomies(db: SeedDb): Promise<void> {
         slug: sql`excluded.slug`,
         family: sql`excluded.family`,
         sortOrder: sql`excluded.sort_order`,
+        notYetRecordedStatement: sql`excluded.not_yet_recorded_statement`,
+        notYetRecordedResolution: sql`excluded.not_yet_recorded_resolution`,
       },
     });
 }

@@ -56,6 +56,15 @@ export interface QualityTopicReading extends QualityTopicRecordState {
   readonly whatItProves: string | null;
   readonly whatItDoesNotProve: string | null;
   readonly commonMisinterpretations: string | null;
+  /**
+   * Why this topic holds no statement, where it holds none.
+   *
+   * Carried from the register through migration 0033. Null on a topic that has
+   * claims, and both halves are present together or not at all — a database
+   * constraint sees to that, so the page does not have to handle one without
+   * the other.
+   */
+  readonly notYetRecorded: { readonly statement: string; readonly whatWouldResolveIt: string } | null;
   readonly claims: readonly PublicClaim[];
   readonly gaps: readonly EvidenceGap[];
   readonly relationships: readonly TopicRelationship[];
@@ -109,7 +118,8 @@ export async function readQualityTopic(
     await tx.execute(sql`
       select id, quality_key, name, slug, short_description, simple_summary,
              practitioner_summary, what_it_proves, what_it_does_not_prove,
-             common_misinterpretations, version, needs_update, review_state,
+             common_misinterpretations, not_yet_recorded_statement,
+             not_yet_recorded_resolution, version, needs_update, review_state,
              published_at::text as published_at,
              last_reviewed_at::text as last_reviewed_at,
              evidence_cutoff_at::text as evidence_cutoff_at,
@@ -229,6 +239,14 @@ export async function readQualityTopic(
     whatItProves: str(topic.what_it_proves),
     whatItDoesNotProve: str(topic.what_it_does_not_prove),
     commonMisinterpretations: str(topic.common_misinterpretations),
+    notYetRecorded:
+      typeof topic.not_yet_recorded_statement === 'string' &&
+      typeof topic.not_yet_recorded_resolution === 'string'
+        ? {
+            statement: topic.not_yet_recorded_statement,
+            whatWouldResolveIt: topic.not_yet_recorded_resolution,
+          }
+        : null,
 
     version: Number(topic.version),
     publishedAt: str(topic.published_at),

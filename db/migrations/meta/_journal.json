@@ -232,6 +232,13 @@
       "when": 1789181385681,
       "tag": "0032_stable_identity_for_rebuilt_relations",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1789181445681,
+      "tag": "0033_quality_topic_records_its_own_absence",
+      "breakpoints": true
     }
   ]
 }

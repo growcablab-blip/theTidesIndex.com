@@ -60,28 +60,44 @@
     "name": "Residual solvents",
     "slug": "residual-solvents",
     "sortOrder": 90,
-    "family": "chemical-physical"
+    "family": "chemical-physical",
+    "notYetRecorded": {
+      "statement": "No source on residual solvents is held, so this index cannot say which solvents a peptide synthesis leaves behind, at what level, or what level is acceptable.",
+      "whatWouldResolveIt": "ICH Q3C, Impurities: Guideline for Residual Solvents, which is published openly, together with the pharmacopoeial method chapter it is applied through."
+    }
   },
   {
     "qualityKey": "ph",
     "name": "pH",
     "slug": "ph",
     "sortOrder": 95,
-    "family": "chemical-physical"
+    "family": "chemical-physical",
+    "notYetRecorded": {
+      "statement": "No source on the pH of a peptide preparation is held. The formulation review this index registers for stability has no copy held at all, and the held freeze-drying paper names pH only in a list of stress factors, without a method or a range.",
+      "whatWouldResolveIt": "A pharmacopoeial general chapter on pH determination, and a formulation reference held in full rather than cited from an abstract."
+    }
   },
   {
     "qualityKey": "water-content",
     "name": "Water content / moisture",
     "slug": "water-content",
     "sortOrder": 100,
-    "family": "chemical-physical"
+    "family": "chemical-physical",
+    "notYetRecorded": {
+      "statement": "No source on determining water content is held. The held freeze-drying paper mentions residual moisture three times in passing, with no method, no limit and no measurement, which is not enough to say anything about a lyophilised vial.",
+      "whatWouldResolveIt": "A pharmacopoeial water-determination chapter covering Karl Fischer titration and loss on drying, and a lyophilisation specification that states a residual-moisture limit."
+    }
   },
   {
     "qualityKey": "heavy-metals",
     "name": "Heavy metals / elemental impurities",
     "slug": "heavy-metals",
     "sortOrder": 105,
-    "family": "chemical-physical"
+    "family": "chemical-physical",
+    "notYetRecorded": {
+      "statement": "No source on elemental impurities is held, so this index cannot say which metals reach a peptide from catalysts, reagents or equipment, or what level is permitted.",
+      "whatWouldResolveIt": "ICH Q3D, Guideline for Elemental Impurities, which is published openly, together with the pharmacopoeial chapters on elemental impurity limits and procedures."
+    }
   },
   {
     "qualityKey": "gmp-cgmp",
@@ -137,7 +153,11 @@
     "name": "Global manufacturing / supplier qualification",
     "slug": "global-manufacturing",
     "sortOrder": 180,
-    "family": "manufacturing"
+    "family": "manufacturing",
+    "notYetRecorded": {
+      "statement": "Nothing held establishes where peptides sold outside a prescription route are actually manufactured. The manufacturing guidance this index holds states expectations of a manufacturer and audits nobody, and no held source traces a supply chain, names a facility or reports an inspection.",
+      "whatWouldResolveIt": "Inspection records or import alerts from a named competent authority, or published investigative work that traces named suppliers to named facilities."
+    }
   },
   {
     "qualityKey": "coa-literacy",

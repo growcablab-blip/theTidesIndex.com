@@ -1,0 +1,213 @@
+{
+  "packetKey": "gmp-cgmp",
+  "qualityKey": "gmp-cgmp",
+  "note": "Extracted from SRC-017 (ICH Q7, Step 4, 2000), sections 1.1 to 1.3 and 2.1 to 2.2 (printed pages; file page minus 6). Q7 is the only general manufacturing guidance this index holds in full. The held copy of EudraLex Volume 4 is Annex 1, sterile manufacture, which supports the sterility topic and says nothing about GMP in general; the volume's own chapters are not held. Nothing here establishes anything about any particular manufacturer, and the gaps say so.",
+  "topic": {
+    "shortDescription": "What the held manufacturing guidance actually covers, what it leaves out, and why the letters GMP on a listing are a claim about a system rather than a property of a vial.",
+    "simpleSummary": "Good manufacturing practice is a set of expectations about how a company is organised: that quality is somebody's defined responsibility, that the people who judge a batch are independent of the people who made it, that nothing is released before it has been evaluated, and that what was done is written down as it happens. The international guide this index holds applies to active pharmaceutical ingredients intended for human medicines, and whether a given material counts as one depends on how it is legally classified where it is made or used. The guide is not a certificate, and it is not something a vial can carry. Reading the word on a listing tells you what the seller chose to write; it does not tell you which guidance was followed, by whom, or whether anybody checked.",
+    "practitionerSummary": "ICH Q7 s. 1.1 states its objective as guidance on GMP for the manufacture of APIs under an appropriate system for managing quality, defines 'manufacturing' to include receipt of materials through to distribution, treats 'current good manufacturing practices' and 'good manufacturing practices' as equivalent, and uses 'should' for recommendations expected to apply unless shown inapplicable. Section 1.2 makes applicability turn on legal classification as an API in the region of manufacture or use. Section 1.3 limits scope to APIs for human medicinal products, covers sterile APIs only up to the point immediately prior to sterilisation, and excludes vaccines, whole cells, whole blood and plasma, plasma derivatives and gene therapy APIs, as well as medical gases and bulk-packaged medicinal products. Section 2.13 requires a quality unit independent of production fulfilling both QA and QC; s. 2.22 states its main responsibilities should not be delegated and lists releasing or rejecting all APIs first among them. Section 2.17 forbids release or use before satisfactory evaluation by that unit, save under defined systems such as quarantine release. Sections 2.15 and 2.16 require contemporaneous records and documented, investigated deviations. Section 1.3 also states that GMP stringency should increase as the process proceeds from early API steps, and that choosing to validate a step does not define it as critical.",
+    "whatItProves": "That GMP, as this guide states it, is a documented system with an independent quality unit, defined release authority, contemporaneous records and investigated deviations, and that its scope is tied to a material's legal classification rather than to any product category a seller names.",
+    "whatItDoesNotProve": "It does not establish that any particular peptide was made under it, does not certify anybody, gives no numerical acceptance criteria for any attribute, and does not cover the sterilisation of sterile APIs or the manufacture of finished medicinal products. It says nothing about materials sold for research use, whose classification this index has not established in any jurisdiction.",
+    "commonMisinterpretations": "That 'GMP' or 'cGMP' on a product page is a grade, like a purity figure, or a certification somebody awarded. In this guide the two terms mean the same thing, neither is a mark conferred by a body, and the guide applies where a material is classified as an API rather than wherever a seller writes the letters."
+  },
+  "locations": [
+    {
+      "key": "q7-1-1-objective",
+      "sourceKey": "SRC-017",
+      "locatorText": "s. 1.1, p. 1",
+      "pageStart": 1,
+      "chapter": "1. Introduction",
+      "section": "1.1 Objective"
+    },
+    {
+      "key": "q7-1-2-applicability",
+      "sourceKey": "SRC-017",
+      "locatorText": "s. 1.2, p. 1",
+      "pageStart": 1,
+      "chapter": "1. Introduction",
+      "section": "1.2 Regulatory Applicability"
+    },
+    {
+      "key": "q7-1-3-scope",
+      "sourceKey": "SRC-017",
+      "locatorText": "s. 1.3, pp. 1-2",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "chapter": "1. Introduction",
+      "section": "1.3 Scope"
+    },
+    {
+      "key": "q7-2-1-principles",
+      "sourceKey": "SRC-017",
+      "locatorText": "s. 2.1, p. 4",
+      "pageStart": 4,
+      "chapter": "2. Quality Management",
+      "section": "2.1 Principles"
+    },
+    {
+      "key": "q7-2-2-quality-unit",
+      "sourceKey": "SRC-017",
+      "locatorText": "s. 2.2, p. 4",
+      "pageStart": 4,
+      "chapter": "2. Quality Management",
+      "section": "2.2 Responsibilities of the Quality Unit(s)"
+    }
+  ],
+  "claims": [
+    {
+      "claimKey": "GMP-001",
+      "claimText": "ICH Q7 states its objective as providing guidance on good manufacturing practice for the manufacture of active pharmaceutical ingredients under an appropriate system for managing quality, defines manufacturing to include everything from receipt of materials through production, packaging, quality control and release to storage and distribution, and treats the terms current good manufacturing practices and good manufacturing practices as equivalent for its own purposes.",
+      "plainLanguageText": "The guide covers the whole chain from materials arriving to the product leaving, and it treats GMP and cGMP as the same thing.",
+      "claimCategory": "regulatory-scope",
+      "importance": "critical",
+      "interpretationNotes": "Q7 s. 1.1. The equivalence of the two terms is stated in the guide itself, which matters because the two are often presented as different grades.",
+      "uncertaintyText": "A statement about this guide's own terminology. Other jurisdictions may use the terms differently.",
+      "evidence": [
+        {
+          "locationKey": "q7-1-1-objective",
+          "evidenceTypeKey": "regulatory_reference",
+          "interpretation": "Objective, the definition of manufacturing, the equivalence of GMP and cGMP, and the meaning of 'should' as a recommendation expected to apply unless shown inapplicable.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The document is the authority for what it states — labelling, a standard or a stated method — rather than an account of research reported elsewhere."
+        }
+      ]
+    },
+    {
+      "claimKey": "GMP-002",
+      "claimText": "ICH Q7 applies to the manufacture of active pharmaceutical ingredients for use in human medicinal products, and its scope expressly stops short of several things: it covers sterile ingredients only up to the point immediately before they are rendered sterile, and it excludes vaccines, whole cells, whole blood and plasma, plasma derivatives and gene therapy ingredients, as well as medical gases and bulk-packaged medicinal products.",
+      "plainLanguageText": "The guide stops at the point where a sterile ingredient is actually sterilised, and several whole categories are outside it.",
+      "claimCategory": "regulatory-scope",
+      "importance": "critical",
+      "interpretationNotes": "Q7 s. 1.3. The sterilisation boundary is the one most likely to surprise a reader: sterilisation and aseptic processing are governed by medicinal-product GMP, which this index does not hold.",
+      "uncertaintyText": "What governs the excluded steps is named by Q7 but not held here.",
+      "evidence": [
+        {
+          "locationKey": "q7-1-3-scope",
+          "evidenceTypeKey": "regulatory_reference",
+          "interpretation": "Scope limited to APIs for human medicinal products; sterile APIs covered only up to the point immediately prior to being rendered sterile; the listed exclusions.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The document is the authority for what it states — labelling, a standard or a stated method — rather than an account of research reported elsewhere."
+        }
+      ]
+    },
+    {
+      "claimKey": "GMP-003",
+      "claimText": "ICH Q7 states there should be a quality unit independent of production that fulfils both quality assurance and quality control responsibilities, that its main responsibilities should not be delegated and should be described in writing, and that the first of those responsibilities is releasing or rejecting all active pharmaceutical ingredients.",
+      "plainLanguageText": "The people who decide whether a batch is good are supposed to be separate from the people who made it.",
+      "claimCategory": "gmp-expectation",
+      "importance": "high",
+      "interpretationNotes": "Q7 ss. 2.13, 2.20-2.22. The unit may be separate QA and QC groups or a single individual, depending on the size of the organisation; independence from production is the requirement, not headcount.",
+      "uncertaintyText": "An expectation on a manufacturer, not a fact about any manufacturer.",
+      "evidence": [
+        {
+          "locationKey": "q7-2-2-quality-unit",
+          "evidenceTypeKey": "regulatory_reference",
+          "interpretation": "An independent quality unit covering QA and QC; main responsibilities written down and not delegated; release or rejection of all APIs.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The document is the authority for what it states — labelling, a standard or a stated method — rather than an account of research reported elsewhere."
+        }
+      ]
+    },
+    {
+      "claimKey": "GMP-004",
+      "claimText": "ICH Q7 states that no materials should be released or used before the satisfactory completion of evaluation by the quality unit, unless appropriate systems are in place to allow such use, and that all quality-related activities should be recorded at the time they are performed, with any deviation from established procedures documented and explained and critical deviations investigated.",
+      "plainLanguageText": "Nothing is supposed to be used before it has been checked, and what was done is supposed to be written down as it happens rather than afterwards.",
+      "claimCategory": "gmp-expectation",
+      "importance": "high",
+      "interpretationNotes": "Q7 ss. 2.15-2.17. Contemporaneous recording is what makes a batch record evidence rather than recollection.",
+      "uncertaintyText": "An expectation on a manufacturer, not a fact about any manufacturer.",
+      "evidence": [
+        {
+          "locationKey": "q7-2-1-principles",
+          "evidenceTypeKey": "regulatory_reference",
+          "interpretation": "No release or use before satisfactory evaluation, save under defined systems; contemporaneous records; documented and investigated deviations.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The document is the authority for what it states — labelling, a standard or a stated method — rather than an account of research reported elsewhere."
+        }
+      ]
+    },
+    {
+      "claimKey": "GMP-005",
+      "claimText": "ICH Q7 makes its own applicability depend on legal classification: it states that materials may vary as to their legal classification as an active pharmaceutical ingredient, and that where a material is classified as one in the region or country in which it is manufactured or used, it should be manufactured according to the guide.",
+      "plainLanguageText": "Whether the guide applies to a material depends on how that material is classified where it is made or used, not on what it is called in a listing.",
+      "claimCategory": "regulatory-scope",
+      "importance": "critical",
+      "interpretationNotes": "Q7 s. 1.2. Read together with s. 1.3, this is the sentence that decides whether the rest of the guide has anything to say about a given substance.",
+      "uncertaintyText": "The classification of research-use peptides in any jurisdiction is not established by any source this index holds.",
+      "evidence": [
+        {
+          "locationKey": "q7-1-2-applicability",
+          "evidenceTypeKey": "regulatory_reference",
+          "interpretation": "Classification as an API varies by region; where a material is so classified where it is made or used, the guide applies.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The document is the authority for what it states — labelling, a standard or a stated method — rather than an account of research reported elsewhere."
+        }
+      ]
+    },
+    {
+      "claimKey": "GMP-006",
+      "claimText": "Because this guide describes a documented system of organisation, records and independent release decisions, and because it confers nothing and names no certifying body, the letters GMP on a product listing describe a claim about how a manufacturer says it works rather than a tested property of the material in the container.",
+      "plainLanguageText": "The letters describe a way of working that somebody claims to follow. They are not a measurement of what is in the vial.",
+      "claimCategory": "reading-a-result",
+      "importance": "critical",
+      "interpretationNotes": "An interpretation resting on Q7 ss. 1.1 to 2.22 read together, not a sentence the guide prints. Recorded as a reading so that it cannot be mistaken for a quotation. What the guide does contain is an expectation of systems and records; what it does not contain is any mark, grade or certificate.",
+      "uncertaintyText": "Whether any particular seller follows any particular guidance is outside everything this index holds, and no held source audits a vendor.",
+      "evidence": [
+        {
+          "locationKey": "q7-1-1-objective",
+          "evidenceTypeKey": "regulatory_reference",
+          "relationship": "contextualizes",
+          "interpretation": "The guide states recommendations for a quality system; it does not establish a certification scheme or a grade that attaches to a container.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The document is the authority for what it states — labelling, a standard or a stated method — rather than an account of research reported elsewhere."
+        }
+      ]
+    },
+    {
+      "claimKey": "GMP-007",
+      "claimText": "ICH Q7 states that the stringency of good manufacturing practice in the manufacture of an active pharmaceutical ingredient should increase as the process proceeds from early steps towards final steps, and that the fact a company chooses to validate a process step does not by itself make that step critical.",
+      "plainLanguageText": "Controls are expected to tighten as the process gets closer to the finished ingredient, and validating a step is not the same as declaring it important.",
+      "claimCategory": "process-principle",
+      "importance": "medium",
+      "interpretationNotes": "Q7 s. 1.3. The second half is a caution against reading a validation report as a statement about criticality.",
+      "uncertaintyText": "Where the boundary falls for any specific synthesis is a case-by-case judgement the guide leaves to the manufacturer.",
+      "evidence": [
+        {
+          "locationKey": "q7-1-3-scope",
+          "evidenceTypeKey": "regulatory_reference",
+          "interpretation": "Increasing stringency through the process; validation of a step does not define it as critical.",
+          "primaryTrace": "primary_source_is_cited",
+          "primaryTraceNote": "The document is the authority for what it states — labelling, a standard or a stated method — rather than an account of research reported elsewhere."
+        }
+      ]
+    }
+  ],
+  "notYetSupported": [
+    {
+      "statement": "What good manufacturing practice requires for a finished peptide medicinal product, as opposed to an active ingredient.",
+      "why": "ICH Q7 limits itself to active pharmaceutical ingredients and intermediates, and explicitly hands sterilisation and aseptic processing to medicinal-product guidance. The held copy of EudraLex Volume 4 is Annex 1 on sterile manufacture; the volume's general chapters are not held.",
+      "whatWouldResolveIt": "The general chapters of EU GMP, or an equivalent national GMP code for medicinal products.",
+      "gapType": "scope_not_established"
+    },
+    {
+      "statement": "Whether peptides sold for research use are classified as active pharmaceutical ingredients in any jurisdiction.",
+      "why": "ICH Q7 makes its own applicability turn on that classification and does not make it. No held source states a classification for research-use material anywhere.",
+      "whatWouldResolveIt": "A regulator's own position on the classification of research-use peptides in a named jurisdiction.",
+      "researchQuestion": "How are peptides sold for research use classified in each major jurisdiction, and does any manufacturing guidance apply to them as a result?",
+      "opportunityType": "regulatory_position",
+      "gapType": "regulatory_status_unverified"
+    },
+    {
+      "statement": "Whether any particular supplier operates a quality system of the kind this guide describes.",
+      "why": "Nothing in this index audits a manufacturer, and no held source reports an inspection of one.",
+      "whatWouldResolveIt": "An inspection record, a certificate from a named competent authority, or an audit report.",
+      "gapType": "chain_of_custody_unknown"
+    },
+    {
+      "statement": "Numerical acceptance criteria for any quality attribute.",
+      "why": "ICH Q7 states expectations about systems and records and gives no numbers; it also says it is not intended to modify pharmacopoeial requirements, which is where such limits live.",
+      "whatWouldResolveIt": "The relevant pharmacopoeial monographs and the product specification they are applied through.",
+      "gapType": "numerical_threshold_not_established"
+    }
+  ]
+}

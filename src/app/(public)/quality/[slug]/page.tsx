@@ -474,10 +474,27 @@ export default async function QualityTopicPage({
                 </div>
 
                 {topic.claims.length === 0 ? (
+                  /*
+                   * The reason comes off the record, not out of this component.
+                   * One sentence used to stand for every empty topic, which
+                   * said the whole area was uniformly half-read; it is not, and
+                   * the differences are the useful part. Where a topic has no
+                   * recorded reason the wording stays general, which is itself
+                   * a signal: `npm run qa:quality-coverage` lists exactly those.
+                   */
                   <EmptyState
                     headline="No source-linked statement has been recorded for this topic yet."
-                    detail="Analytical statements need a compendial or methods source at an exact page. Several of the references this section depends on are held only as partial copies and are awaiting replacement."
+                    detail={
+                      topic.notYetRecorded?.statement ??
+                      "Analytical statements need a compendial or methods source at an exact page, and no source this index holds supports one here."
+                    }
                   >
+                    {topic.notYetRecorded === null ? null : (
+                      <p className="mb-3">
+                        <span className="font-medium">What would close it:</span>{" "}
+                        {topic.notYetRecorded.whatWouldResolveIt}
+                      </p>
+                    )}
                     <p>
                       The{" "}
                       <Link

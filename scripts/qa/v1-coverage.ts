@@ -37,6 +37,11 @@ const evidenceClassByKey = new Map<string, EvidenceClass>(
 );
 
 /** Compound slugs a finished guide links to, with the guides that do it. */
+/** How many source-linked statements each quality topic holds, from the packets. */
+const qualityClaimCount = new Map<string, number>(
+  seedData.evidencePackets.map((p) => [p.qualityKey, p.claims.length]),
+);
+
 const guideLinks = new Map<string, string[]>();
 for (const guide of PROTOCOL_GUIDES.filter(isGuideReady)) {
   for (const slug of guide.compoundSlugs) {
@@ -297,6 +302,59 @@ function markdown(rows: readonly CoverageRow[]): string {
     );
     out.push('');
     for (const w of [...new Set(withheld)].sort()) out.push(w);
+  }
+  out.push('');
+
+  /*
+   * The quality area, held to the same rule as the guides.
+   *
+   * A quality topic with no source-linked statement is not a defect: no source
+   * this index holds supports one, and inventing content is the thing the
+   * editorial policy exists to forbid. What is a defect is an empty topic that
+   * does not say why it is empty, because the page then falls back to general
+   * wording and a reader cannot tell a document nobody acquired from a
+   * defective copy from a monograph nobody can lawfully obtain.
+   */
+  out.push('## Quality topics');
+  out.push('');
+  const withStatements: string[] = [];
+  const explained: string[] = [];
+  const unexplained: string[] = [];
+  for (const topic of [...seedData.qualityTopics].sort((a, b) => a.sortOrder - b.sortOrder)) {
+    const claims = qualityClaimCount.get(topic.qualityKey) ?? 0;
+    if (claims > 0) {
+      withStatements.push(`- **${topic.name}** — ${String(claims)} statements`);
+      continue;
+    }
+    if (topic.notYetRecorded === null) {
+      unexplained.push(`- **${topic.name}** (${topic.qualityKey})`);
+      continue;
+    }
+    explained.push(`- **${topic.name}** — ${topic.notYetRecorded.statement}`);
+  }
+  out.push(
+    `${String(withStatements.length)} of ${String(seedData.qualityTopics.length)} topics carry source-linked statements. ${String(explained.length)} record why they carry none. ${String(unexplained.length)} do neither.`,
+  );
+  out.push('');
+  out.push('### Carrying statements');
+  out.push('');
+  for (const w of withStatements) out.push(w);
+  out.push('');
+  out.push('### Empty, with the reason recorded');
+  out.push('');
+  if (explained.length === 0) out.push('None.');
+  else for (const e of explained) out.push(e);
+  out.push('');
+  out.push('### Empty, with no reason recorded');
+  out.push('');
+  if (unexplained.length === 0) {
+    out.push('None. Every empty topic says what is missing and what would close it.');
+  } else {
+    out.push(
+      'Each of these renders general wording a reader cannot act on. A recorded reason names the document that would close it.',
+    );
+    out.push('');
+    for (const u of unexplained) out.push(u);
   }
   out.push('');
   return out.join('\n');

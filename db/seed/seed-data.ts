@@ -79,6 +79,30 @@ const qualityTopicSchema = z.object({
     .nullable()
     .default(null),
   sortOrder: z.number().int().default(0),
+  /**
+   * Why this topic holds no source-linked statement yet, where it holds none.
+   *
+   * The page already had an honest empty state, and it said the same sentence
+   * on every empty topic: that several references are held as partial copies
+   * and are awaiting replacement. For some topics that is exactly true. For
+   * others no copy is held at all, and for one the material a reader would
+   * need is a pharmacopoeial monograph this index has no lawful copy of. One
+   * sentence for three situations tells a reader the area is uniformly
+   * half-finished, which is both wrong and less useful than the truth.
+   *
+   * So the reason is recorded per topic, as data rather than as prose in a
+   * component, and `scripts/qa/quality-coverage.ts` holds every topic to
+   * having either statements or a reason. Absent on a topic that has claims.
+   */
+  notYetRecorded: z
+    .object({
+      /** What is missing, in a reader's terms. */
+      statement: z.string().min(1),
+      /** What would close it: a named document, not a vague aspiration. */
+      whatWouldResolveIt: z.string().min(1),
+    })
+    .nullable()
+    .default(null),
 });
 
 const aliasSchema = z.object({
@@ -738,6 +762,12 @@ const EVIDENCE_PACKET_FILES = [
   'evidence/storage-stability.json',
   'evidence/batch-traceability.json',
   'evidence/transport-excursions.json',
+  // V1 phase 11. Two of the eight quality topics that held nothing. Both rest
+  // only on sources held in full and usable: ICH Q7 for manufacturing, and the
+  // one analytical methods reference this index holds whole.
+  'evidence/gmp-cgmp.json',
+  'evidence/mass-spectrometry.json',
+  'evidence/administration-delivery.json',
 ] as const;
 
 /**

@@ -70,3 +70,38 @@ A record exists that the printed name does not resolve to: a similar name for a 
 - **Kisspeptin-10** (Sexual / Reproductive) — The register holds `kisspeptin` and that is not this. Kisspeptin-10 is a short C-terminal fragment; the register record is the parent peptide. Linking the card to it would hand a reader the parent’s evidence for a fragment, so the name stays unlinked until a kisspeptin-10 record exists.
 - **NAD+ (nasal)** (Brain / Stress / Energy) — The register holds `nad-plus`, and no source held here describes NAD+ given intranasally. Linking the panel would hand a reader subcutaneous and intravenous amounts for a route nothing in this library covers, so the name stays unlinked until an intranasal source exists. The gap is recorded on the NAD+ record.
 
+## Quality topics
+
+16 of 21 topics carry source-linked statements. 5 record why they carry none. 0 do neither.
+
+### Carrying statements
+
+- **Peptide synthesis / SPPS** — 8 statements
+- **Purification** — 5 statements
+- **Identity testing** — 7 statements
+- **HPLC / chromatographic purity** — 7 statements
+- **Mass spectrometry** — 7 statements
+- **Peptide content / assay** — 6 statements
+- **Sterility** — 11 statements
+- **Bacterial endotoxin** — 5 statements
+- **GMP / cGMP** — 7 statements
+- **Lyophilisation** — 5 statements
+- **Formulation / excipients** — 28 statements
+- **Administration / delivery** — 6 statements
+- **Storage / stability** — 6 statements
+- **Transportation / temperature excursions** — 3 statements
+- **Lot / batch traceability** — 6 statements
+- **Reading a certificate of analysis** — 7 statements
+
+### Empty, with the reason recorded
+
+- **Residual solvents** — No source on residual solvents is held, so this index cannot say which solvents a peptide synthesis leaves behind, at what level, or what level is acceptable.
+- **pH** — No source on the pH of a peptide preparation is held. The formulation review this index registers for stability has no copy held at all, and the held freeze-drying paper names pH only in a list of stress factors, without a method or a range.
+- **Water content / moisture** — No source on determining water content is held. The held freeze-drying paper mentions residual moisture three times in passing, with no method, no limit and no measurement, which is not enough to say anything about a lyophilised vial.
+- **Heavy metals / elemental impurities** — No source on elemental impurities is held, so this index cannot say which metals reach a peptide from catalysts, reagents or equipment, or what level is permitted.
+- **Global manufacturing / supplier qualification** — Nothing held establishes where peptides sold outside a prescription route are actually manufactured. The manufacturing guidance this index holds states expectations of a manufacturer and audits nobody, and no held source traces a supply chain, names a facility or reports an inspection.
+
+### Empty, with no reason recorded
+
+None. Every empty topic says what is missing and what would close it.
+

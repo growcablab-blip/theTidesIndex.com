@@ -95,8 +95,8 @@ as open questions in the audit, section 13.
 | 7 | Practitioner quick reference | **done** |
 | 8 | Content completeness across the index | **done** |
 | 9 | LaValle / Campbell / Tremblay coverage | **done** |
-| 10 | Combinations and stacks | done |
-| 11 | Quality | not started |
+| 10 | Combinations and stacks | **done** |
+| 11 | Quality | **done** |
 | 12 | Sources | not started |
 | 13 | Search and discovery | not started |
 | 14 | Protocol explorer | not started |
@@ -469,6 +469,62 @@ packet is written instead of when it is seeded.
 
 ---
 
+### Phase 11 — quality (9 December 2026)
+
+Twenty-one quality topics; eight held no source-linked statement. The page
+already handled that honestly, and it handled all eight identically, with one
+sentence written into the component: that several references are held as
+partial copies awaiting replacement.
+
+That sentence was true of some of those topics and false of the rest, and the
+direction of the error flattered the index. Three situations were being merged:
+a reference held as a defective copy that nothing may rest on, a document
+published openly that nobody has acquired, and a pharmacopoeial monograph this
+index has no lawful copy of. Only the first is awaiting replacement.
+
+**Three of the eight now carry records, built only on sources held in full and
+marked usable.**
+
+- **Mass spectrometry**, from the one analytical methods reference this index
+  holds whole. Seven statements, including the chapter's own blunt one: that
+  homogeneity cannot be proven directly, and is only ever demonstrated by a
+  failure to demonstrate heterogeneity under conditions where it would show.
+  That sentence is what makes every purity figure a statement about what was
+  looked for. The chapter also calls mass spectrometry the best and most
+  informative method available and warns against using it alone; both are
+  recorded, unresolved, because the tension is the useful part.
+- **GMP / cGMP**, from ICH Q7. Seven statements, and the two a reader needs
+  most are the ones about scope: the guide applies where a material is
+  classified as an active pharmaceutical ingredient in the region where it is
+  made or used, and it covers sterile ingredients only up to the point
+  immediately before they are sterilised. The guide itself treats GMP and cGMP
+  as equivalent terms, which disposes of the idea that one is a higher grade.
+- **Administration / delivery**, from the formulation chapter of a held
+  textbook. Six statements, and the one that matters to this index's own
+  compound records: formulation is highly dependent on the specific protein and
+  one solution does not fit all. A route is a property of a preparation, not of
+  a compound, which is why a source reporting an oral or nasal peptide
+  establishes nothing about the same route for a different one.
+
+**The other five say why they are empty, on the record rather than in the
+component.** Migration 0033 puts two columns on a quality topic: what is
+missing, and what would close it. A database constraint requires both or
+neither, because an absence with no named route out of it is an excuse and a
+route with nothing it closes is an orphan. The five are residual solvents, pH,
+water content, heavy metals and global manufacturing; two of those name openly
+published ICH guidelines that simply have not been acquired, two name
+pharmacopoeial chapters, and the fifth says plainly that nothing held
+establishes where this material is made, and that the manufacturing guidance
+this index holds audits nobody.
+
+`npm run qa:v1-coverage` now reports the quality area alongside the compounds:
+16 of 21 topics carry statements, 5 record why they carry none, and none does
+neither. `tests/unit/quality-coverage.test.ts` holds that, and also holds the
+converse — a reason left on a topic that has since gained statements is a stale
+note nobody reads, and fails.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -476,6 +532,7 @@ packet is written instead of when it is seeded.
 | lint, typecheck, unit | 7 Dec 2026 | see section 10, recorded on completion |
 | lint, typecheck, unit | 9 Dec 2026 | clean; 658 unit tests across 47 files |
 | lint, typecheck, unit, combination + seed integration | 9 Dec 2026 | clean; 695 unit tests across 48 files; every combination renders both depths |
+| lint, typecheck, unit, migration + quality integration | 9 Dec 2026 | clean; 703 unit tests across 49 files; migration 0033 applies, schema parity holds, quality area seeds and renders |
 
 Reference figures from the last recorded full run (`UX_REVAMP_PHASE_1_REPORT.md`,
 29 September 2026): 455 unit tests across 33 files, 435 integration tests across
@@ -536,4 +593,6 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phase 10: six combination records registered, subtitle rule derived from the packets | 7 combinations, each resting on a held report of its own members |
 | 2026-12-09 | Phase 10: `/combinations/[slug]` on the public surface, exposure passed into the reading | Nothing reachable at the current exposure, asserted; 695 unit tests pass |
 | 2026-12-09 | Phase 10: integration run caught two unseedable phase 8 gaps | Both completed; `packetGapSchema` now checks the pairing on parse |
+| 2026-12-09 | Phase 11: mass spectrometry, GMP and administration topics built from held usable sources | 16 of 21 quality topics carry statements, up from 13 |
+| 2026-12-09 | Phase 11: migration 0033, a quality topic records its own absence | The other 5 name what is missing and what would close it; none is unexplained |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

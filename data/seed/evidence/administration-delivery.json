@@ -1,0 +1,163 @@
+{
+  "packetKey": "administration-delivery",
+  "qualityKey": "administration-delivery",
+  "note": "Extracted from SRC-007 (Advances in the Discovery and Development of Peptide Therapeutics, Future Science, 2015), chapter 9 by Lene Jørgensen, printed pages 156-157; the held copy's file pages run five ahead of the printed ones. The chapter is about formulation, and the section used here is its treatment of routes other than injection. Nothing held states a bioavailability figure for any peptide by any alternative route, and nothing held describes the contents of any product sold for oral or nasal use. Both are recorded as gaps.",
+  "topic": {
+    "shortDescription": "Why a route of administration is a formulation problem rather than a choice, and why a route that works for one peptide establishes nothing about another.",
+    "simpleSummary": "Most peptides are given by injection because injection is the route that does not have to be solved. Everything else has to be engineered. The held reference describes the alternatives under study as pulmonary, oral, oromucosal and nasal, and treats each as a delivery system to be developed rather than a container to be swapped: for oral and inhaled routes the usual approach is to dry the peptide together with carriers, absorption enhancers and stabilisers. The same chapter states plainly that one solution does not fit all, and that which excipients and which formulation type get used is most often based on prior experience with that particular molecule. So a source reporting that one peptide is taken by mouth or sprayed into the nose is reporting something about that preparation, not about the route, and certainly not about a different peptide by the same route.",
+    "practitionerSummary": "Jørgensen, ch. 9, p. 156: there is substantial interest in delivery systems that make protein delivery possible through routes other than the traditional parenteral ones, the alternatives being mainly pulmonary, oral, oromucosal and nasal; for oral and pulmonary delivery the main trend is drying the protein together with carriers, absorption enhancers and other stabilisers. Designing such a system is described as depending on both the route and the desired mode of action, with interaction with the protein, release, permeation of barriers, structural changes, stability and the toxicity and biodegradability of the system's own components all among the factors. Page 157 lists final tests before a formulation is useful: whether the materials used for administration cause unwanted effects, whether the formulation alters on administration, and whether excipient purity causes long-term stability problems; it states that formulation is highly dependent on the specific protein and that excipient and formulation type are most frequently based on prior experience, and that the best choice is usually a compromise between protein stability, the patient's requirements including pH and tonicity, the way of delivery, and in vivo effects.",
+    "whatItProves": "That reaching a peptide to the body by a route other than injection is a design problem with named, interacting constraints, and that the solution is specific to the molecule rather than general to the route.",
+    "whatItDoesNotProve": "It gives no bioavailability figure for any peptide by any route, names no product, and establishes nothing about whether a particular preparation sold for oral, nasal or sublingual use delivers anything. It does not say that any alternative route has been made to work for any specific peptide.",
+    "commonMisinterpretations": "That a route is a property of a compound, so that an oral version of a peptide exists because somebody sells capsules. The chapter treats the route as a property of the formulation, and the index's compound records keep route claims attached to the preparation a source describes for exactly this reason."
+  },
+  "locations": [
+    {
+      "key": "jorgensen-ch9-156-routes",
+      "sourceKey": "SRC-007",
+      "locatorText": "ch. 9, p. 156",
+      "pageStart": 156,
+      "chapter": "9. Advances in peptide formulations",
+      "section": "Formulations for other routes of administration"
+    },
+    {
+      "key": "jorgensen-ch9-157-final-steps",
+      "sourceKey": "SRC-007",
+      "locatorText": "ch. 9, p. 157",
+      "pageStart": 157,
+      "chapter": "9. Advances in peptide formulations",
+      "section": "Final steps and summary"
+    }
+  ],
+  "claims": [
+    {
+      "claimKey": "ADM-001",
+      "claimText": "The held reference describes delivery by any route other than the traditional parenteral ones as requiring a delivery system to be developed, and names the alternatives under active interest as mainly pulmonary, oral, oromucosal and nasal.",
+      "plainLanguageText": "Anything other than injection has to be engineered. The routes being worked on are the lungs, the mouth, the lining of the mouth and the nose.",
+      "claimCategory": "route-feasibility",
+      "importance": "critical",
+      "interpretationNotes": "Jørgensen p. 156. The framing is the substance here: the chapter treats these routes as problems being worked on rather than as options available.",
+      "uncertaintyText": "The chapter is from 2015 and reports trends in development; it does not say which routes have since been made to work for which peptides.",
+      "evidence": [
+        {
+          "locationKey": "jorgensen-ch9-156-routes",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Huge interest in developing new and novel delivery systems for routes other than parenteral; alternatives mainly pulmonary, oral, oromucosal and nasal.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "ADM-002",
+      "claimText": "For oral and pulmonary delivery, the held reference states that the main trend is to dry the protein together with carriers, absorption enhancers and other stabilisers in order to make delivery possible.",
+      "plainLanguageText": "To get a peptide in by mouth or by inhaling it, the usual approach is to dry it with other substances that help it survive and cross the barrier.",
+      "claimCategory": "formulation-principle",
+      "importance": "high",
+      "interpretationNotes": "Jørgensen p. 156. An absorption enhancer is part of the delivery system rather than an inert addition, which is why the chapter raises the toxicity of the system's own components.",
+      "uncertaintyText": "No specific carrier or enhancer is named or quantified in the passage used.",
+      "evidence": [
+        {
+          "locationKey": "jorgensen-ch9-156-routes",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Drying the protein with carriers, adsorption enhancers and other stabilisers as the main trend for oral and pulmonary delivery.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "ADM-003",
+      "claimText": "The held reference states that designing a useful delivery system depends on both the route of administration and the desired mode of action, and lists the factors to take into account as interaction with the protein, release, permeation of barriers, structural changes, stability, and whether the components of the delivery system are themselves non-toxic and biodegradable.",
+      "plainLanguageText": "The things that have to work together are the peptide, its release, getting through the body's barriers, keeping its shape, keeping it stable, and the safety of everything added to achieve that.",
+      "claimCategory": "formulation-principle",
+      "importance": "high",
+      "interpretationNotes": "Jørgensen p. 156. The last factor is the one most easily forgotten: an enhancer that solves absorption is itself a substance being administered.",
+      "uncertaintyText": "The chapter lists the factors and does not rank them or give criteria for any.",
+      "evidence": [
+        {
+          "locationKey": "jorgensen-ch9-156-routes",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "The named factors: interaction with the protein, release, permeation of barriers, structural changes, stability, and non-toxicity and biodegradability of the delivery system's components.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "ADM-004",
+      "claimText": "The held reference lists among the final steps in obtaining a usable formulation: testing whether the materials used for administration cause unwanted effects, testing whether the formulation alters upon administration, and testing whether the purity of the excipients causes long-term stability problems.",
+      "plainLanguageText": "Before a formulation counts as finished, somebody checks what the syringe or bag does to it, what happens when it is given, and whether the added ingredients degrade it over time.",
+      "claimCategory": "quality-checkpoint",
+      "importance": "high",
+      "interpretationNotes": "Jørgensen p. 157. These are tests of the act of administration rather than of the vial, which is a category of checking that a certificate of analysis does not cover.",
+      "uncertaintyText": "Whether any of these tests has been performed for any peptide sold outside a licensed product is established by nothing held here.",
+      "evidence": [
+        {
+          "locationKey": "jorgensen-ch9-157-final-steps",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Compatibility with administration materials such as infusion bags, alteration on administration including interaction with plasma, and excipient purity as a long-term stability factor.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "ADM-005",
+      "claimText": "The held reference states that peptide and protein formulation is highly dependent on the specific protein and that one solution does not fit all, and that the excipient and formulation type chosen are most frequently based on prior experience with that molecule rather than derived from the route.",
+      "plainLanguageText": "What works for one peptide does not carry across to another, and the choices are usually made from experience with that particular one.",
+      "claimCategory": "application-dependence",
+      "importance": "critical",
+      "interpretationNotes": "Jørgensen p. 157, chapter summary. This is the statement that stops a route claim generalising: it is why this index records a route against the preparation a source describes and not against the compound.",
+      "uncertaintyText": "The chapter asserts this as formulation practice and does not quantify how often a formulation transfers between molecules.",
+      "evidence": [
+        {
+          "locationKey": "jorgensen-ch9-157-final-steps",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Formulation highly dependent on the specific protein, one solution does not fit all; excipient and formulation type most frequently based on prior experience.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "ADM-006",
+      "claimText": "The held reference states that a successful formulation has to consider the stability of the protein, the requirements of the person receiving it including pH and tonicity, the way of delivery and the in vivo effects, and that the best choice is most often a compromise between all of these rather than an optimum for any one.",
+      "plainLanguageText": "A formulation is a compromise. Making it more stable can make it harder to give, and the other way round.",
+      "claimCategory": "formulation-principle",
+      "importance": "medium",
+      "interpretationNotes": "Jørgensen p. 157. Recorded because it explains why two preparations of the same peptide can differ legitimately rather than one being wrong.",
+      "uncertaintyText": "The compromise is described qualitatively; no criteria are given for judging one.",
+      "evidence": [
+        {
+          "locationKey": "jorgensen-ch9-157-final-steps",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Protein stability, patient requirements such as pH and tonicity, way of delivery and in vivo effects, with the best choice usually a compromise.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    }
+  ],
+  "notYetSupported": [
+    {
+      "statement": "What fraction of a peptide reaches the circulation by any route other than injection.",
+      "why": "The held chapter describes the problem of alternative routes and reports no bioavailability for any peptide by any of them. No held source gives such a figure.",
+      "whatWouldResolveIt": "Pharmacokinetic studies comparing routes for a named peptide, held in full.",
+      "researchQuestion": "For each peptide reported by an oral, nasal or sublingual route, what fraction of the amount given reaches the circulation, and in what species has that been measured?",
+      "opportunityType": "human_pharmacokinetics",
+      "gapType": "route_not_established"
+    },
+    {
+      "statement": "What is in any particular preparation sold for oral, nasal or sublingual use.",
+      "why": "The chapter establishes that carriers and absorption enhancers are part of such a system; nothing held states what any specific product contains.",
+      "whatWouldResolveIt": "A full formulation statement or a certificate of analysis covering excipients for a named product.",
+      "gapType": "formulation_unspecified"
+    },
+    {
+      "statement": "What a compendial or regulatory standard requires of a nasal, oral or sublingual peptide preparation.",
+      "why": "The held manufacturing guidance covers active ingredients and stops before the finished product; no dosage-form standard is held.",
+      "whatWouldResolveIt": "The relevant pharmacopoeial dosage-form chapters, or medicinal-product guidance for those routes.",
+      "gapType": "scope_not_established"
+    }
+  ]
+}

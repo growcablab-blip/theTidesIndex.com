@@ -1,0 +1,205 @@
+{
+  "packetKey": "mass-spectrometry",
+  "qualityKey": "mass-spectrometry",
+  "note": "Extracted from SRC-006 (Grant, Synthetic Peptides: A User's Guide, 2nd edition, 2002), chapter 4, printed pages 223-232; the held copy's file pages run eleven ahead of the printed ones. The chapter's own table of advantages and limitations is the spine of this topic. No compendial mass spectrometry method and no acceptance criterion for mass accuracy is held, so this topic states what the technique can and cannot show and stops there.",
+  "topic": {
+    "shortDescription": "What a mass number on a certificate does and does not settle, from the one analytical reference this index holds in full.",
+    "simpleSummary": "A mass spectrometer weighs the molecules in a sample very accurately, so it is the quickest way to find out whether what was made has the mass of what was intended. It is good at catching a peptide that is missing a piece or carrying an extra one. Two things it is not good at: it does not reliably tell you how much of each species is present, and it can destroy or reverse some of the very modifications you might be looking for. The held textbook is blunter still about the underlying question. Purity is not something a test can prove. It is only ever demonstrated by failing to find impurity, under conditions where impurity would have shown up. A matching mass is a strong result and it is not a clean bill of health.",
+    "practitionerSummary": "Grant ch. 4, table 4-1: mass spectrometry provides accurate peptide mass, can indicate heterogeneity and can give sequence information; its listed limitations are that it is not reliable for quantitation and may destroy or reverse some adducts. The surrounding text states that mass spectrometry is not generally a quantitative technique, so conclusions of relative homogeneity drawn from mass analysis can be misleading, while noting that within a mixture from a single synthesis run the apparent relative level of species is fairly indicative of yield. The chapter states that analytical reverse-phase HPLC and mass spectrometry are the two most useful techniques for indicating the initial quality of a synthesis and represent the minimum that should always be performed on each synthetic peptide, and that relying on any single technique exclusively can lead to incorrect conclusions, giving amino-terminally blocked peptides as a case that is wholly invisible to Edman sequencing. It also gives a worked example of a defect mass spectrometry detects readily: aspartimide formation in Fmoc chemistry, where piperidine attack on the succinimidyl ring yields piperidide adducts at a fixed mass increment above the expected peptide, seen most often in Asp-Gly and Asp-Ala sequences with ester-protected Asp side chains.",
+    "whatItProves": "That a mass measurement establishes the mass of the species present and can reveal deletions, additions and certain adducts, and that it is one of the two analyses this reference regards as the minimum for any synthetic peptide.",
+    "whatItDoesNotProve": "It does not establish how much of each species is present, does not distinguish heterogeneous species on its own, and can destroy or reverse some adducts so that they are not seen at all. It establishes no threshold: nothing held states what mass accuracy a certificate should report or what deviation should fail a batch.",
+    "commonMisinterpretations": "That a correct mass means a pure peptide. The two questions are different: mass answers what is there, purity answers how much else is there, and the reference states that homogeneity cannot be proven directly by any single test."
+  },
+  "locations": [
+    {
+      "key": "grant-ch4-223-table",
+      "sourceKey": "SRC-006",
+      "locatorText": "ch. 4, table 4-1, p. 223",
+      "pageStart": 223,
+      "chapter": "4. Evaluation of the Synthetic Product",
+      "section": "Table 4-1 Advantages and limitations of analytical techniques"
+    },
+    {
+      "key": "grant-ch4-224-complementary",
+      "sourceKey": "SRC-006",
+      "locatorText": "ch. 4, p. 224",
+      "pageStart": 224,
+      "chapter": "4. Evaluation of the Synthetic Product",
+      "section": "Analytical techniques used in a complementary fashion"
+    },
+    {
+      "key": "grant-ch4-225-homogeneity",
+      "sourceKey": "SRC-006",
+      "locatorText": "ch. 4, p. 225",
+      "pageStart": 225,
+      "chapter": "4. Evaluation of the Synthetic Product",
+      "section": "Homogeneity and Purification"
+    },
+    {
+      "key": "grant-ch4-231-aspartimide",
+      "sourceKey": "SRC-006",
+      "locatorText": "ch. 4, p. 231",
+      "pageStart": 231,
+      "chapter": "4. Evaluation of the Synthetic Product",
+      "section": "Aspartimide formation and piperidide adducts"
+    },
+    {
+      "key": "grant-ch4-232-minimum",
+      "sourceKey": "SRC-006",
+      "locatorText": "ch. 4, p. 232",
+      "pageStart": 232,
+      "chapter": "4. Evaluation of the Synthetic Product",
+      "section": "Analysis of the Synthetic Product"
+    }
+  ],
+  "claims": [
+    {
+      "claimKey": "MS-001",
+      "claimText": "The held analytical reference lists mass spectrometry as providing an accurate peptide mass, as able to indicate heterogeneity, and as able to give sequence information, and lists its limitations as being unreliable for quantitation and liable to destroy or reverse some adducts.",
+      "plainLanguageText": "It weighs the molecules accurately and can show that more than one thing is present. It is not a reliable way to measure how much.",
+      "claimCategory": "analytical-principle",
+      "importance": "high",
+      "interpretationNotes": "Grant table 4-1, which sets each technique's advantages against its limitations in the author's own columns.",
+      "uncertaintyText": "A textbook's summary of technique capability, not a validated method statement.",
+      "evidence": [
+        {
+          "locationKey": "grant-ch4-223-table",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Table 4-1 rows for mass spectrometry: accurate peptide mass, can indicate heterogeneity, can give sequence information; may destroy or reverse some adducts, not quantitative.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "MS-002",
+      "claimText": "The reference states that mass spectrometry is not generally a quantitative technique, and that conclusions about relative homogeneity drawn from mass analysis can therefore be misleading, while adding that within a mixture of related species from a single synthesis run the apparent relative level of those species is fairly indicative of their yield.",
+      "plainLanguageText": "The size of a peak is not a measurement of how much is there, though within one synthesis it is a rough guide.",
+      "claimCategory": "method-limitations",
+      "importance": "critical",
+      "interpretationNotes": "Grant p. 224. The qualification matters as much as the limitation: the author is not saying peak heights are meaningless, he is saying they are not a measurement.",
+      "uncertaintyText": "Where the line falls between a rough guide and a measurement is not quantified by the source.",
+      "evidence": [
+        {
+          "locationKey": "grant-ch4-224-complementary",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Not generally quantitative, so homogeneity conclusions from mass analysis can mislead; within one synthesis run, apparent relative levels are fairly indicative of yield.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "MS-003",
+      "claimText": "The reference states that homogeneity is not a characteristic that can be proven directly, that there is no single test which when met automatically indicates a clean single species, and that homogeneity is instead demonstrated by an inability to demonstrate heterogeneity under conditions where it should be detected if present.",
+      "plainLanguageText": "Purity is never proven. It is only ever shown by failing to find impurity, using methods that would have found it.",
+      "claimCategory": "reading-a-result",
+      "importance": "critical",
+      "interpretationNotes": "Grant p. 225. The most consequential sentence in the chapter for anybody reading a certificate: it makes every purity figure a statement about what was looked for.",
+      "uncertaintyText": "What conditions would detect a given impurity depends on the impurity and the method, and the source leaves that to the analyst's judgement and experience.",
+      "evidence": [
+        {
+          "locationKey": "grant-ch4-225-homogeneity",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Homogeneity cannot be proven directly; it is demonstrated by an inability to demonstrate heterogeneity, given reasonable attempts under conditions where it would show.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "MS-004",
+      "claimText": "The reference states that sequence analysis and mass spectrometry come as close as any techniques to addressing homogeneity and covalent structure in a single step, but that relying on them exclusively can lead to incorrect conclusions about a sample, and gives as an example that peptides blocked to Edman chemistry at their amino terminus are completely invisible to sequence analysis.",
+      "plainLanguageText": "One technique on its own can miss things entirely. A peptide blocked at one end simply does not appear in a sequencing result.",
+      "claimCategory": "complementary-techniques",
+      "importance": "high",
+      "interpretationNotes": "Grant p. 224. The blocked-peptide example is the clearest case in the chapter of a defect that is not merely under-reported but absent from the result.",
+      "uncertaintyText": "How often such blocking occurs in commercial synthesis is not stated.",
+      "evidence": [
+        {
+          "locationKey": "grant-ch4-224-complementary",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "The techniques are used in a complementary fashion; exclusive reliance can mislead; amino-terminally blocked peptides are invisible to sequence analysis.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "MS-005",
+      "claimText": "The reference states that analytical reverse-phase HPLC and mass spectrometry are the two most useful and effective techniques for indicating the initial quality of a synthesis, that both are relatively easy to perform, and that together they represent the minimum that should always be performed for each synthetic peptide.",
+      "plainLanguageText": "Two analyses are described as the floor for any synthetic peptide: a separation and a mass measurement.",
+      "claimCategory": "quality-checkpoint",
+      "importance": "high",
+      "interpretationNotes": "Grant p. 232. A statement about what should be done, from a methods reference rather than a regulator; it is not a compendial requirement.",
+      "uncertaintyText": "No held source makes this a requirement, and nothing here establishes what any supplier performs.",
+      "evidence": [
+        {
+          "locationKey": "grant-ch4-232-minimum",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "HPLC and mass spectrometry as the two most useful techniques and the minimum to be performed on each synthetic peptide; HPLC assesses complexity, mass spectrometry gives masses to compare against the expected product.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "MS-006",
+      "claimText": "The reference describes a specific synthesis defect that mass spectrometry detects readily: in Fmoc chemistry, piperidine can react with the cyclic imide formed by aspartimide formation to give piperidide adducts at a fixed mass increment above the expected peptide, seen most often in Asp-Gly and Asp-Ala sequences where the aspartate side chain is ester protected, and more extensively the earlier in the synthesis it occurs.",
+      "plainLanguageText": "One well-known side reaction leaves the peptide slightly heavier than it should be, in a predictable way that a mass measurement picks up.",
+      "claimCategory": "impurity-origin",
+      "importance": "medium",
+      "interpretationNotes": "Grant p. 231. Recorded because it is a worked case where a mass result is informative about chemistry rather than merely confirmatory; the mass increment is on the citation.",
+      "uncertaintyText": "The source describes the chemistry and does not state how commonly it occurs in commercial material.",
+      "evidence": [
+        {
+          "locationKey": "grant-ch4-231-aspartimide",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Piperidine attack on the succinimidyl ring yields both forms of piperidide, giving an adduct 67 mass units larger than the expected peptide mass, easily seen by mass spectrometry; most often Asp-Gly and Asp-Ala with ester-protected Asp, worse the earlier it occurs.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    },
+    {
+      "claimKey": "MS-007",
+      "claimText": "The reference states that mass spectrometry has advanced considerably since its first edition and is today used routinely, and sometimes exclusively, as the best and most informative method for analysing synthetic peptides, while the same chapter sets out why exclusive reliance on any single technique can produce incorrect conclusions.",
+      "plainLanguageText": "The same chapter calls it the most informative method available and warns against using it alone.",
+      "claimCategory": "method-capability",
+      "importance": "medium",
+      "interpretationNotes": "Grant p. 224. Both statements are the author's and they are recorded together rather than resolved, because the tension is the useful part: the technique's standing does not remove its limitations.",
+      "uncertaintyText": "The edition is from 2002 and instrumentation has moved on; no later methods reference is held in full to say how far.",
+      "evidence": [
+        {
+          "locationKey": "grant-ch4-224-complementary",
+          "evidenceTypeKey": "academic_reference",
+          "interpretation": "Routine and sometimes exclusive use as the best and most informative method, stated on the same page as the caution against exclusive reliance and the statement that it is not quantitative.",
+          "primaryTrace": "cited_not_obtained",
+          "primaryTraceNote": "A secondary source. Where it cites primary literature it does so by superscript, link or not at all, and none of those citations has been obtained and read by this index."
+        }
+      ]
+    }
+  ],
+  "notYetSupported": [
+    {
+      "statement": "What mass accuracy a certificate of analysis should report, and what deviation from the expected mass should fail a batch.",
+      "why": "The held reference describes what the technique shows and sets no criterion. No compendial method or specification is held.",
+      "whatWouldResolveIt": "A pharmacopoeial general chapter on mass spectrometry, or a product specification applying one.",
+      "gapType": "numerical_threshold_not_established"
+    },
+    {
+      "statement": "Which mass spectrometric method a given reported mass was obtained by, and whether that method could have seen the adducts this reference describes.",
+      "why": "A reported mass on a vendor document rarely names the instrument, the ionisation method or the conditions, and the reference states that some adducts may be destroyed or reversed in the measurement itself.",
+      "whatWouldResolveIt": "The method section of the analysis, or a specification stating the method to be used.",
+      "gapType": "chain_of_custody_unknown"
+    },
+    {
+      "statement": "How the modern instrumentation in routine use compares with what this reference describes.",
+      "why": "The held edition is from 2002 and says itself that the technique had advanced considerably by then. No later methods reference is held in full.",
+      "whatWouldResolveIt": "A current analytical methods reference for peptide characterisation, held in full.",
+      "researchQuestion": "What does current peptide mass spectrometry resolve that the methods of twenty years ago did not, and does that change which impurities go undetected?",
+      "opportunityType": "product_characterisation",
+      "gapType": "source_missing"
+    }
+  ]
+}
