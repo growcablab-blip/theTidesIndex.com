@@ -108,8 +108,8 @@ as open questions in the audit, section 13.
 | 20 | QA and scientific integrity | **done** |
 | 21 | Full content QA | **done** |
 | 22 | Public exposure | not started |
-| 23 | Old experience retirement | not started |
-| 24 | SEO and indexability preparation | not started |
+| 23 | Old experience retirement | **done**, except the deployment itself |
+| 24 | SEO and indexability preparation | **done** |
 | 25 | Production release | not started |
 
 ---
@@ -823,6 +823,48 @@ across the index.
 
 ---
 
+### Phases 23 and 24 — one experience, and a sitemap that describes it (9 December 2026)
+
+**The sitemap described the wrong site.** It was built from the research
+application's routes whatever the deployment was: `/peptides/<slug>`,
+`/learn/<slug>`, `/quality/<slug>`, `/sources/<key>`, `/protocols/stacks/<slug>`
+and fourteen fixed pages. On the public service the path allowlist refuses
+every one of those and rewrites it to `/not-in-index`. Of roughly two hundred
+URLs it would have submitted on the day indexing was opened, exactly one — the
+home page — would have resolved.
+
+That is the worst thing a sitemap can be, because it is read by something that
+will not look at the page first: the result is not a wrong page but a crawler's
+report of soft 404s, found out after the URLs are submitted.
+
+It now branches on the same surface value the proxy reads, and the public
+branch lists what the public surface serves: the compound index, the protocol
+explorer, Foundations, the source register, the pulse, search, the finished
+guides, the released compound profiles, the combination records whose members
+are released, every foundations topic and every source record. Every derived
+path is filtered through `isPublicSurfacePath` before it reaches the file, so a
+refused path cannot be listed even if a slug arrives in an unexpected shape.
+
+**Nothing on the public surface links off it.** Every internal link in the
+showcase tree, including the ones built from a template literal, was read out
+and checked against the same predicate. All pass. This is a shared-component
+hazard rather than a hypothetical one: a link written while thinking about the
+research service renders perfectly in development and lands a member of the
+public on "not in the index", with nothing failing anywhere.
+
+**The indexing switch was already right** and needed nothing. Indexing stays
+off until `TIDES_ALLOW_INDEXING=1` *and* a public https origin are both set,
+`robots.txt` disallows everything while it is off, and it advertises no sitemap
+while disallowing — the mixed signal it would otherwise send.
+
+**What phase 23 cannot finish here.** Retiring the old experience as a
+*deployment* is Ian's: the research application runs as its own Railway service
+and the decision to retire, restrict or keep it is an account action, not a
+code change. What this phase could do — make the public surface whole, stop it
+pointing at the other one, and stop the sitemap advertising it — is done.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -911,4 +953,5 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phase 18: the research pulse | 18 registered trials and 162 open questions, neither of which had anywhere to be read |
 | 2026-12-09 | Phase 19: measured the running site at phone width | No overflow, no contrast failure, one h1 per page; chip target and skip link fixed |
 | 2026-12-09 | Phases 20-21: ran every QA harness and regenerated every report | 247 locators resolved, 0 failed; a stale generated finding made self-deriving; 88 records published through the gates |
+| 2026-12-09 | Phases 23-24: read the sitemap and every showcase link against the surface | The sitemap described the research application; on the public service all but one of its URLs were refusals |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |
