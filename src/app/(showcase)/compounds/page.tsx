@@ -67,11 +67,11 @@ export default async function CompoundIndexRoute() {
             <Readout value={String(protocols)} label="Source-reported protocols" />
             <Readout
               value={String(open.length)}
-              label="Profiles published"
+              label="Profiles you can open"
               detail={
                 open.length === compounds.length
                   ? 'All of them'
-                  : `of ${String(compounds.length)}, one reviewed record at a time`
+                  : `of ${String(compounds.length)}. The rest are held here, and open one reviewed record at a time`
               }
             />
           </dl>

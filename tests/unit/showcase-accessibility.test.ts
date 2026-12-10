@@ -25,7 +25,7 @@ describe('the public surface', () => {
     const classes = /className=\{`([^`]*)`/.exec(chip)?.[1] ?? '';
     expect(classes).not.toBe('');
     expect(classes).toMatch(/min-h-\[1\.75rem\]/);
-    expect(classes, 'py-1.5 measured 22px tall on a phone').not.toMatch(/py-1\.5/);
+    expect(classes, 'py-1.5 measured 22px tall on a phone').not.toMatch(/py-1\.5/);
   });
 
   /*

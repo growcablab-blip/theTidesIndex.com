@@ -10,7 +10,7 @@ Nothing on this list is obtained by bypassing a paywall. Where a full text canno
 
 | | |
 |---|---|
-| Registered sources | 220 |
+| Registered sources | 229 |
 | Not held in full | 131 |
 | P1 — core, already cited | 91 |
 | P2 — core, not yet cited | 11 |

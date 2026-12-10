@@ -33,15 +33,31 @@ describe('trials, artifacts and gap resolution (0026)', () => {
     await closeTestDb(db);
   });
 
-  it('records five retatrutide trials, each once', async () => {
+  /*
+   * Each trial once, however many documents describe it.
+   *
+   * The listed ids are the five early-phase and type 2 diabetes records this
+   * suite's other cases reach into. They are asserted as a subset rather than
+   * as the whole set: reading the registry again adds trials, and a list that
+   * had to be edited for that would be a chore rather than a guard. What is
+   * guarded is the invariant, which is that a substudy or a post hoc analysis
+   * is a document of a trial and never a trial of its own.
+   */
+  it('records each retatrutide trial once, however many documents describe it', async () => {
     const trials = await readPeptideTrials(db, 'retatrutide', 'practitioner', { preview: true });
-    expect(trials.map((t) => t.registryId).sort()).toEqual([
+    const ids = trials.map((t) => t.registryId);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of [
       'NCT03841630',
       'NCT04143802',
       'NCT04867785',
       'NCT04881760',
       'NCT06354660',
-    ]);
+    ]) {
+      expect(ids, id).toContain(id);
+    }
+    // The nine named TRIUMPH trials, read from the registry on 9 December 2026.
+    expect(trials.filter((t) => (t.acronym ?? '').startsWith('TRIUMPH-')).length).toBe(9);
     const obesity = trials.find((t) => t.registryId === 'NCT04881760');
     const substudy = obesity?.documents.find((d) => d.sourceKey === 'SRC-051');
     expect(substudy?.role).toBe('substudy_publication');

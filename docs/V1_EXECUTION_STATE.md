@@ -105,8 +105,8 @@ as open questions in the audit, section 13.
 | 17 | Home page, building to built | **done** |
 | 18 | Research pulse | **done** |
 | 19 | Mobile, performance, accessibility | **done** |
-| 20 | QA and scientific integrity | not started |
-| 21 | Full content QA | not started |
+| 20 | QA and scientific integrity | **done** |
+| 21 | Full content QA | **done** |
 | 22 | Public exposure | not started |
 | 23 | Old experience retirement | not started |
 | 24 | SEO and indexability preparation | not started |
@@ -771,6 +771,58 @@ database that will serve the public, which is phase 25's.
 
 ---
 
+### Phases 20 and 21 — the checks, and what running them found (9 December 2026)
+
+Every harness in the repository was run against the local database, and the
+four generated reports were regenerated rather than read.
+
+**Publication-surface integrity.** 1035 rows across 14 publishable relations,
+936 published, and a deterministic re-seed preserves every one.
+
+**Patient dose scan.** No dose-shaped string in any patient payload, across 32
+compound pages and 7 combination pages.
+
+**Evidence locators.** 247 resolved, 0 failed. The 416 skipped are the records
+held as an abstract, as a registry snapshot or as an interview transcript,
+which have no page for a locator to resolve against.
+
+**The register's hold states are honest.** 106 sources say `held` and only 33
+name a file in `sources/`. The other 73 are registry snapshots, regulatory
+labels pulled live from openFDA, and open-access full text retrieved from
+Europe PMC and pinned by identifier, date and hash. Each is held; none is held
+as a PDF.
+
+**A generated report had gone stale, and regenerated stale.** The guide
+reconciliation said four compounds named on published cards had no record at
+all. That was true when it was written and false four phases later, and because
+it was a hard-coded paragraph it reprinted unchanged with that day's date on
+it. Three per-panel notes said the same thing. The paragraph is now read from
+the live guide register, so it reports the two names that register deliberately
+leaves unlinked, with the reasons it gives, and it cannot outlive what it
+describes. The three notes now say what the records hold.
+
+**Four complete records were never published.** Tirzepatide, SS-31, NAD+ and
+5-Amino-1MQ were built in phase 8 to close B-5, and left at the default
+publication state: structurally complete, counted as complete by the coverage
+report, and absent from the public views. `npm run db:publish-library` put them
+and 84 other records through the real gates. Nothing was forced: each row was
+an ordinary write, every trigger ran, and the five refusals are the five empty
+quality topics, refused for the reason they should be refused, that a quality
+topic needs both what it proves and what it does not prove.
+
+That is a per-database operation, not a seed value. **It has not been run
+against production**, and phase 25 must run it there.
+
+**One word on the compound index was wrong.** It counted the records a reader
+can open and labelled them "profiles published", while the database calls all
+32 published. The page now says profiles you can open.
+
+**Content coverage.** 32 compound records, 32 structurally complete, 0
+incomplete, 20 linked from a published guide. 124 source-reported protocols
+across the index.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -858,4 +910,5 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Retatrutide registry read again: nine TRIUMPH trials, 8,757 participants | 5 trials to 14; two new gaps on what four completed phase 3 trials have not reported |
 | 2026-12-09 | Phase 18: the research pulse | 18 registered trials and 162 open questions, neither of which had anywhere to be read |
 | 2026-12-09 | Phase 19: measured the running site at phone width | No overflow, no contrast failure, one h1 per page; chip target and skip link fixed |
+| 2026-12-09 | Phases 20-21: ran every QA harness and regenerated every report | 247 locators resolved, 0 failed; a stale generated finding made self-deriving; 88 records published through the gates |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |

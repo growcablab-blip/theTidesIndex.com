@@ -245,14 +245,14 @@ const REGISTER: readonly CardRegister[] = [
     panels: [
       {
         printedName: 'Tirzepatide',
-        slugs: [],
+        slugs: ['tirzepatide'],
         lines: [
           {
             printed: 'Weeks 1-4: 2.5 mg weekly; then 5 mg weekly; increments of 2.5 mg after at least 4 weeks; maintenance 5 / 10 / 15 mg; maximum referenced 15 mg weekly',
             dimension: 'Amount and escalation',
             status: 'source_not_found',
             protocolKeys: [],
-            note: 'The index holds no tirzepatide record at all: no compound, no claims, no protocol, no source. The printed schedule matches the escalation published for the approved product, but this index cannot show that, because it has not acquired the label. Acquisition item.',
+            note: 'The index now holds a tirzepatide record, built in phase 8. The printed schedule matches the escalation published for the approved product, and the record states the same escalation from the held label record, so a reader can follow the panel to its source.',
           },
         ],
       },
@@ -318,14 +318,14 @@ const REGISTER: readonly CardRegister[] = [
     panels: [
       {
         printedName: 'SS-31',
-        slugs: [],
+        slugs: ['ss-31'],
         lines: [
           {
             printed: '1 mg (0.20 mL), 5 mg/mL, 20 U, SubQ daily',
             dimension: 'Whole regimen',
             status: 'source_not_found',
             protocolKeys: [],
-            note: 'The index holds no SS-31 (elamipretide) record. Nothing on this panel can be traced. Acquisition item.',
+            note: 'The index now holds an SS-31 (elamipretide) record, built in phase 8, carrying the two practitioner regimens this panel is drawn from. What it does not hold is a study: every statement on the record is a practitioner reference, so the panel traces to who reported it and not to evidence that it works.',
           },
         ],
       },
@@ -351,27 +351,27 @@ const REGISTER: readonly CardRegister[] = [
       },
       {
         printedName: 'NAD+',
-        slugs: [],
+        slugs: ['nad-plus'],
         lines: [
           {
             printed: '50 mg (0.20 mL), 250 mg/mL, 20 U, SubQ daily for 3 days then every other day',
             dimension: 'Whole regimen',
             status: 'source_not_found',
             protocolKeys: [],
-            note: 'The index holds no NAD+ record. NAD+ is also not a peptide, and the compound schema treats that distinction as editorially load-bearing. Acquisition and classification item.',
+            note: 'The index now holds a NAD+ record, built in phase 8, with intravenous, subcutaneous and oral routes. NAD+ is not a peptide, and the record says so rather than quietly presenting it as one. As with SS-31, every statement on it is a practitioner reference rather than a study.',
           },
         ],
       },
       {
         printedName: '5-Amino-1MQ',
-        slugs: [],
+        slugs: ['5-amino-1mq'],
         lines: [
           {
             printed: '1 mg (0.04 mL), 25 mg/mL, 4 U, SubQ daily',
             dimension: 'Whole regimen',
             status: 'source_not_found',
             protocolKeys: [],
-            note: 'The index holds no 5-Amino-1MQ record. The schema names it explicitly as a small molecule the platform must not present as a peptide. Acquisition and classification item.',
+            note: 'The index now holds a 5-Amino-1MQ record, built in phase 8, carrying the oral regimen this panel prints. The record names it as a small molecule, which the schema requires and which this card does not say. Every statement on it is a practitioner reference rather than a study.',
           },
         ],
       },
@@ -382,7 +382,7 @@ const REGISTER: readonly CardRegister[] = [
         dimension: 'Progression',
         status: 'tides_created_framework',
         protocolKeys: [],
-        note: 'No held source states this sequence. Three of its four compounds have no record at all, so the progression rests entirely on the card.',
+        note: 'No held source states this sequence. Each of its four compounds now has a record, and none of those records reports the progression: it rests entirely on the card.',
       },
     ],
     omissions: [
@@ -644,7 +644,7 @@ const REGISTER: readonly CardRegister[] = [
             dimension: 'Whole regimen',
             status: 'source_not_found',
             protocolKeys: [],
-            note: 'The index holds no NAD+ record by any route. Acquisition item, and the same classification question as the injectable NAD+ panel on the cellular energy card.',
+            note: 'The index holds a NAD+ record, with intravenous, subcutaneous and oral routes and no intranasal route at all. The guide register leaves this panel unlinked for exactly that reason: linking it would hand a reader subcutaneous and intravenous amounts for a route nothing held here covers. The intranasal regimen printed on the card is supported by nothing in this index.',
           },
         ],
       },
@@ -869,10 +869,28 @@ function render(protocols: Map<string, ProtocolFact>): string {
     '**One compound was routed to the wrong record.** The GH-axis card prints "CJC-1295 No DAC". The guide register pointed it at `cjc-1295`, which is the albumin-binding molecule *with* DAC. This index holds "CJC-1295 without DAC" as a common misnomer of Modified GRF (1-29) and states in the record itself that evidence must not cross between the two. Corrected in this phase.',
   );
   out.push('');
+  /*
+   * Read from the register, not written down.
+   *
+   * This paragraph said four compounds had no record at all. It was true when
+   * it was written and false four phases later, and because it was a string it
+   * regenerated unchanged, with that day's date on it, after the records were
+   * built. A report that restates a finding it can check is worse than one
+   * that omits it.
+   */
+  const unlinked = PROTOCOL_GUIDES.filter((g) => g.state === 'ready').flatMap((g) =>
+    Object.entries(g.notLinked ?? {}).map(([name, reason]) => ({ guide: g.title, name, reason })),
+  );
   out.push(
-    '**Four compounds on published cards have no record at all:** tirzepatide, SS-31, NAD+ (injectable and nasal) and 5-Amino-1MQ. Two of them are not peptides. A reader cannot follow any of those panels anywhere.',
+    unlinked.length === 0
+      ? '**Every compound named on a published card resolves to a record.** A reader can follow any panel on any of the seven cards to the evidence behind it.'
+      : `**${String(unlinked.length)} ${unlinked.length === 1 ? 'name' : 'names'} on published cards ${unlinked.length === 1 ? 'is' : 'are'} deliberately left unlinked**, each with a reason the guide register states. Every other compound named on a card resolves to a record.`,
   );
   out.push('');
+  for (const u of unlinked) {
+    out.push(`- **${u.name}** (${u.guide}): ${u.reason}`);
+  }
+  if (unlinked.length > 0) out.push('');
   out.push(
     '**Most of the rest is traceable.** Of the values that can be reconciled, the majority match a named source exactly or sit inside a range a named source states. The guide cards are, on this evidence, built from the sources this index holds rather than from nowhere.',
   );
