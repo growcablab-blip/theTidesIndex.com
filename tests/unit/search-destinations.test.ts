@@ -18,7 +18,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { describeKind, destinationFor, PUBLIC_ENTITY_TYPES } from '@/domain/showcase/search-destinations';
-import { EXPOSED_COMPOUNDS } from '@/server/public/guide-research';
+import { EXPOSED_COMPOUNDS, HELD_COMPOUNDS } from '@/server/public/guide-research';
 
 const exposed = new Set(['bpc-157']);
 
@@ -110,19 +110,25 @@ describe('a search result on the public surface', () => {
 
   /*
    * The live gate, asserted rather than assumed, as the combination suite does.
-   * One exposed compound means almost every compound result is unlinked today.
-   * That is correct and temporary, and this fails when the list widens, which
-   * is the moment to look at what the search starts opening.
+   * This case named bpc-157 as the one linked compound while the exposure list
+   * held it alone; it now reads the list instead, so widening the list again
+   * changes what is checked rather than what fails. A held compound still has
+   * to come back without a destination: the search is allowed to find a record
+   * the surface cannot open, and a result that says so is the whole point, but
+   * a link to a page that answers 404 is not.
    */
-  it('links only bpc-157 at the current exposure', () => {
-    expect([...EXPOSED_COMPOUNDS]).toEqual(['bpc-157']);
-    expect(
-      destinationFor({ entityType: 'peptide', slug: 'bpc-157', peptideSlug: null }, EXPOSED_COMPOUNDS)
-        .href,
-    ).not.toBeNull();
-    expect(
-      destinationFor({ entityType: 'peptide', slug: 'tb-500', peptideSlug: null }, EXPOSED_COMPOUNDS)
-        .href,
-    ).toBeNull();
+  it('links a served compound and refuses a held one', () => {
+    for (const slug of EXPOSED_COMPOUNDS) {
+      expect(
+        destinationFor({ entityType: 'peptide', slug, peptideSlug: null }, EXPOSED_COMPOUNDS).href,
+        slug,
+      ).not.toBeNull();
+    }
+    for (const slug of HELD_COMPOUNDS.keys()) {
+      expect(
+        destinationFor({ entityType: 'peptide', slug, peptideSlug: null }, EXPOSED_COMPOUNDS).href,
+        slug,
+      ).toBeNull();
+    }
   });
 });

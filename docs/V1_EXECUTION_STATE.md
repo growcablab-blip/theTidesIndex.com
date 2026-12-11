@@ -12,14 +12,15 @@ section; do not rewrite history, append to it.
 
 | | |
 |---|---|
-| Last updated | 7 December 2026 |
-| Development trunk | `main` |
-| Trunk commit at last update | fast-forwarded to `098cd81` |
+| Last updated | 10 December 2026 |
+| Development trunk | `main`, now pushed to `origin/main` |
+| Trunk commit at last update | `66796bb`, with phase 22 on top |
 | Public release branch | `public-holding-experience` (deploys thetidesindex.com) |
 | Research release branch | `phase-a-foundation` (deploys the Railway research service) |
 | Archive tag | `archive/phase-a-foundation-2026-09-29` at `23c1f19` |
-| Phase in progress | Phase 1 — document and stabilise |
-| Next exact action | Write `V1_SOURCE_ACQUISITION.md` and `V1_CONTENT_COVERAGE.md`, then update `PUBLIC_DEPLOYMENT.md` |
+| Phases done | 0 to 24, except the deployment halves of 22 and 23 |
+| Phase in progress | Phase 25 — production release |
+| Next exact action | Ian's: the release itself. Production secrets, `db:publish-library` against the production database, and the decision on the research service. Nothing further can be built for it here |
 
 ### Branching rule for this build
 
@@ -107,7 +108,7 @@ as open questions in the audit, section 13.
 | 19 | Mobile, performance, accessibility | **done** |
 | 20 | QA and scientific integrity | **done** |
 | 21 | Full content QA | **done** |
-| 22 | Public exposure | not started |
+| 22 | Public exposure | **done**: 31 of 32 records served, 1 held with its reason |
 | 23 | Old experience retirement | **done**, except the deployment itself |
 | 24 | SEO and indexability preparation | **done** |
 | 25 | Production release | not started |
@@ -865,6 +866,61 @@ pointing at the other one, and stop the sitemap advertising it — is done.
 
 ---
 
+### Phase 22 — public exposure (10 December 2026)
+
+The library had been published for a day and served for one compound. Thirty-two
+records existed, every one structurally complete, every one reachable in the
+research application, and thirty-one of them answered 404 on the public domain.
+`/compounds` listed all of them with true counts and told a reader of each that
+it was "published once reviewed" — a sentence that was accurate when the list
+was everything and had become the reason the site read as a shop window.
+
+The owner's instruction closed B-8: the index is to work as a research database.
+So the list widened to thirty-one, and the thing worth recording is the one that
+did not.
+
+**KPV is held, and the hold has a reason of its own.** The Recovery card prints
+500 mcg subcutaneously once daily; the single source this index holds for KPV
+states 500 mcg orally, twice daily. The amount agrees and the route and the
+frequency do not, and nothing held here settles which describes what. That is
+B-1, and it was a reconciliation finding while the record was invisible. Serving
+the record makes it something else: the card is already public, so a reader
+following KPV from the guide would arrive at a different route and a different
+frequency for the same compound, with the page unable to say why. One of the two
+is wrong and this index cannot say which, which is the mandate's own stop
+condition rather than a judgement call.
+
+**The hold had to carry its reason, not inherit the library's.** `HELD_COMPOUNDS`
+is a map rather than a set, a reason is required, and a case refuses a reason
+that says only "awaiting review" — true of all thirty-two records and therefore
+not a reason to hold one of them while serving the rest. `/compounds` prints
+the record's own reason where it used to print the general sentence.
+
+**The list is still written out by hand.** Deriving it from the library would
+mean a record built next month becomes public because it was built, and exposure
+is the one thing on this surface that should not happen as a side effect. The
+cost of a hand-written list is that it falls behind silently, so
+`tests/unit/compound-exposure.test.ts` holds the set and the held map against
+the library and fails if any record is unaccounted for in either direction.
+
+**Three existing cases failed, which was the point of writing them.** Each had
+recorded the state under one exposed compound and said in its own comment that
+widening the list would fail it and that the failure was the moment to look at
+what the widening published. The combination suite asserted no combination was
+reachable; the search suite asserted only `bpc-157` linked; the guide suite
+asserted the Recovery guide alone carried a research block. All three now assert
+the property instead of the snapshot: every combination offered stands on two
+served members, every served compound links and every held one does not, and the
+guides that show a research block are exactly the seven finished guides.
+
+**What the surface serves now.** Thirty-one compound profiles, the combination
+records whose members are served, and a research block on every finished guide,
+so a card that names a compound leads to the record behind it. What it still
+does not claim is a scientific review: no record carries one, and every reading
+says so.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -914,13 +970,13 @@ Acquisition queue in `docs/V1_SOURCE_ACQUISITION.md`. The pre-existing queue in
 
 | # | Blocker | Owner action needed | Workaround in use |
 |---|---|---|---|
-| B-1 | KPV card panel conflicts with the only held KPV source on route and frequency | Decide whether the card is wrong, the extract is wrong, or a second source exists | Recorded in `docs/V1_GUIDE_PROTOCOL_RECONCILIATION.md`; neither side changed |
+| B-1 | KPV card panel conflicts with the only held KPV source on route and frequency | Decide whether the card is wrong, the extract is wrong, or a second source exists | Recorded in `docs/V1_GUIDE_PROTOCOL_RECONCILIATION.md`; neither side changed. Since phase 22 it is also the one reason a record is held back: `HELD_COMPOUNDS` carries the conflict as the KPV record's stated reason, and `/compounds` prints it |
 | ~~B-5~~ | **Closed 8 December 2026.** All four now hold a record built from held sources, and the two non-peptides are classed `small_molecule` on their own records, which say so in plain words | None | — |
 | B-6 | `patient_visibility` is false on every protocol, so simple mode shows no regimen at all | Confirm or reverse, as `docs/OWNER_DECISIONS.md` §4 asks | Simple mode states the count and the boundary instead of showing an empty section |
 | B-2 | No human scientific review has been recorded on any compound | Decide whether owner-authorised publication remains the only route | Records are published and labelled "Human review: not yet", as the 24 September amendment permits |
 | B-3 | Research-service URL and liveness unknown | Supply the Railway preview URL | Work proceeds against the local PGlite database |
 | B-7 | All 6 editorial syntheses are `unpublished`, so the foundations pages show none | Review and publish them, or say they stay internal. These are the only statements anywhere on the site written in this index's own voice rather than a source's, which is why publishing them is not a build decision | The sections are hidden when empty and the readouts say "none published", rather than claiming the area is complete |
-| B-8 | 1 of 28 published compound records is served on the public surface | Decide how far the editorial exposure list opens, given B-2: no record carries a human scientific review | `/compounds` lists all 28 with true counts and says of each unexposed one that it is held and published once reviewed |
+| ~~B-8~~ | **Closed 10 December 2026**, on the owner's instruction that the index is to work as a full research database. 31 of the 32 records are served; the one held record is KPV, and the hold is B-1 rather than caution in general | None | — |
 | B-4 | 95 sources at abstract level | Purchase decision, already answered in principle (D-05): sources are obtained when named specifically | Claims are limited to what the abstract supports, and say so |
 
 None of these blocks the build.
@@ -955,3 +1011,5 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-09 | Phases 20-21: ran every QA harness and regenerated every report | 247 locators resolved, 0 failed; a stale generated finding made self-deriving; 88 records published through the gates |
 | 2026-12-09 | Phases 23-24: read the sitemap and every showcase link against the surface | The sitemap described the research application; on the public service all but one of its URLs were refusals |
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |
+| 2026-12-10 | Full suite run in five shards after the single-process run exhausted memory | 94 files, 1,189 tests, all passed; the fault is Windows WASM teardown, not the tests |
+| 2026-12-10 | Phase 22: exposure widened to 31 of 32 records on the owner's instruction | KPV held on B-1, with its own stated reason; three snapshot cases rewritten as properties |

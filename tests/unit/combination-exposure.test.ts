@@ -66,16 +66,28 @@ describe('the combination exposure gate', () => {
   });
 
   /*
-   * What the live site offers today, asserted rather than assumed. The
-   * exposure list is one compound, so no combination page is reachable on the
-   * public surface and no link to one is drawn. When the list widens, this
-   * case fails and has to be read again — which is the right moment to look at
-   * what the widening publishes.
+   * What the live site offers, asserted rather than assumed. This case used to
+   * record that no combination was reachable, because the exposure list held
+   * one compound; it said it would fail when the list widened and that the
+   * failure was the moment to look at what the widening published. It widened
+   * to thirty-one, so what is asserted now is the threshold holding against
+   * the real list rather than a constructed one: every combination the surface
+   * offers stands on two served members, and a held member never counts as one.
    */
-  it('reaches no combination on the public surface at the current exposure', () => {
-    expect([...EXPOSED_COMPOUNDS]).toEqual(['bpc-157']);
+  it('offers a combination only where two of its compounds are served', () => {
+    const offered = new Set<string>();
     for (const member of members) {
-      expect(stacksForCompoundWithin(member, EXPOSED_COMPOUNDS), member).toEqual([]);
+      for (const stack of stacksForCompoundWithin(member, EXPOSED_COMPOUNDS)) {
+        expect(EXPOSED_COMPOUNDS.has(member), member).toBe(true);
+        const definition = STACK_DEFINITIONS.find((s) => s.slug === stack.slug);
+        if (definition === undefined) throw new Error(`unregistered combination ${stack.slug}`);
+        const served = definition.memberSlugs.filter((s) => EXPOSED_COMPOUNDS.has(s));
+        expect(served.length, stack.slug).toBeGreaterThanOrEqual(2);
+        offered.add(stack.slug);
+      }
     }
+    // A combination is reachable now. Were this zero the threshold above would
+    // pass without having been applied to anything.
+    expect(offered.size).toBeGreaterThan(0);
   });
 });

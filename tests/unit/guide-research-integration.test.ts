@@ -18,7 +18,11 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PROTOCOL_GUIDES, isGuideReady } from '@/domain/showcase/protocol-guides';
 import { isPublicSurfacePath } from '@/domain/publishing/surface';
-import { isExposedCompound } from '@/server/public/guide-research';
+import { seedData } from '@db/seed/seed-data';
+import { HELD_COMPOUNDS, isExposedCompound } from '@/server/public/guide-research';
+
+/** Every compound the library holds, so a guide naming something else is told apart. */
+const LIBRARY = new Set(seedData.peptides.map((peptide) => peptide.slug));
 
 interface SeedPeptide {
   readonly slug: string;
@@ -149,17 +153,48 @@ describe('which guides show the research block', () => {
     (g) => g.slug,
   );
 
-  it('is exactly the Recovery guide today', () => {
-    expect(showing).toEqual(['recovery-protocol']);
+  /*
+   * This was one guide. It is now every finished guide, which is the change the
+   * exposure list was widened to make: a card that names a compound leads to
+   * the record behind it instead of ending at the artwork. Listed rather than
+   * counted, because each entry is a visible change to a page the owner
+   * approved, and a guide appearing or disappearing from this list should have
+   * to be read.
+   */
+  it('is every finished guide', () => {
+    expect([...showing].sort()).toEqual(
+      [
+        'appetite-weight-protocol',
+        'brain-stress-energy-protocol',
+        'cellular-energy-protocol',
+        'gh-axis-protocol',
+        'recovery-protocol',
+        'sexual-reproductive-protocol',
+        'sleep-circadian-protocol',
+      ].sort(),
+    );
+    expect(showing.sort()).toEqual(
+      PROTOCOL_GUIDES.filter(isGuideReady)
+        .map((g) => g.slug)
+        .sort(),
+    );
   });
 
-  it('leaves every other guide as its artwork alone', () => {
+  /*
+   * A guide showing a block does not mean every compound on it resolves. The
+   * Recovery card names KPV, whose record is held because the card and the one
+   * held source disagree on route and frequency; the block has to come back
+   * without it. A block that quietly included a held compound would be the
+   * exposure list leaking through the guide instead of through the route.
+   */
+  it('draws no compound the surface holds back', () => {
     for (const guide of PROTOCOL_GUIDES.filter(isGuideReady)) {
-      if (guide.slug === 'recovery-protocol') continue;
-      expect(
-        guide.compoundSlugs.some(isExposedCompound),
-        `${guide.slug} would gain a research block`,
-      ).toBe(false);
+      for (const slug of guide.compoundSlugs.filter((c) => !isExposedCompound(c))) {
+        expect(HELD_COMPOUNDS.has(slug) || !LIBRARY.has(slug), `${guide.slug} → ${slug}`).toBe(true);
+      }
     }
+    const recovery = PROTOCOL_GUIDES.find((g) => g.slug === 'recovery-protocol');
+    if (recovery === undefined) throw new Error('the Recovery guide is not registered');
+    expect(recovery.compoundSlugs.filter(isExposedCompound)).not.toContain('kpv');
   });
 });

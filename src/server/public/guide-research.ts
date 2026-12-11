@@ -31,14 +31,89 @@ import { rows, str } from './shapes';
 /**
  * Compounds whose profile the public surface serves.
  *
- * One, deliberately. BPC-157 is the first integration: it leads the Recovery
- * guide and carries the most complete record in the index. Nothing else is
- * exposed until this one has been reviewed.
+ * Thirty-one of the thirty-two records the library holds. The list is written
+ * out rather than derived, because exposure is the one thing on this surface
+ * that should never happen by accident: a record is served because a line was
+ * added for it. `tests/unit/compound-exposure.test.ts` asserts that this set
+ * and `HELD_COMPOUNDS` together account for every record in the library, so a
+ * new record can neither slip into public view nor silently vanish from it.
+ *
+ * The bar for a slug being here is that its record is structurally complete:
+ * every claim attributed, every protocol tied to the source reporting it, every
+ * known gap stated. The bar is deliberately not "the evidence is strong" — a
+ * compound with one source is a finished page when the page says so, and
+ * twenty-one of these are labelled LIMITED EVIDENCE for exactly that reason.
+ *
+ * What exposure is not is a scientific review. No record in the index carries
+ * one, every reading says "Human review: not yet", and widening this list does
+ * not change that or pretend otherwise.
  */
-export const EXPOSED_COMPOUNDS: ReadonlySet<string> = new Set(['bpc-157']);
+export const EXPOSED_COMPOUNDS: ReadonlySet<string> = new Set([
+  '5-amino-1mq',
+  'aod-9604',
+  'ara-290',
+  'bpc-157',
+  'cjc-1295',
+  'dsip',
+  'epitalon',
+  'ghk-cu',
+  'ipamorelin',
+  'kisspeptin',
+  'larazotide',
+  'll-37',
+  'mgf',
+  'mod-grf-1-29',
+  'mots-c',
+  'nad-plus',
+  'pnc-27',
+  'pt-141',
+  'retatrutide',
+  'selank',
+  'semaglutide',
+  'semax',
+  'sermorelin',
+  'ss-31',
+  'tb-500',
+  'tesamorelin',
+  'thymosin-alpha-1',
+  'thymosin-beta-4',
+  'thymulin',
+  'tirzepatide',
+  'vip',
+]);
+
+/**
+ * Records the index holds and publishes but does not serve here, and why.
+ *
+ * A reason is required and has to be about this record. "Not reviewed yet" is
+ * true of all thirty-two and is therefore not a reason to hold one of them.
+ */
+export const HELD_COMPOUNDS: ReadonlyMap<string, string> = new Map([
+  [
+    'kpv',
+    'The Recovery guide card prints 500 mcg subcutaneously once daily. The one source ' +
+      'this index holds for KPV states 500 mcg orally, twice daily. The amount matches; ' +
+      'the route and the frequency do not, and nothing held here establishes which of ' +
+      'the two is describing what. The card is already public, so serving the record ' +
+      'beside it would put a reader in front of two different routes for one compound ' +
+      'with no means of telling them apart, which is worse than either alone. It opens ' +
+      'when a second source settles the route or the card is corrected.',
+  ],
+]);
 
 export function isExposedCompound(slug: string): boolean {
   return EXPOSED_COMPOUNDS.has(slug);
+}
+
+/**
+ * Why a record the index holds is not served here, or null when it is served.
+ *
+ * A page that lists a held record should be able to say what is holding it. The
+ * alternative, one sentence covering every held record, was accurate while the
+ * list was everything and says nothing now that it is one.
+ */
+export function heldReason(slug: string): string | null {
+  return HELD_COMPOUNDS.get(slug) ?? null;
 }
 
 /** A compound as a guide lists it: enough to decide whether to link, and what to say. */

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { EXPOSED_COMPOUNDS, readPublishedCompounds } from '@/server/public/guide-research';
+import { EXPOSED_COMPOUNDS, heldReason, readPublishedCompounds } from '@/server/public/guide-research';
 import { Readout } from '@/components/showcase/research/compound-profile';
 import { stacksForCompoundWithin } from '@/server/public/stacks';
 
@@ -71,7 +71,11 @@ export default async function CompoundIndexRoute() {
               detail={
                 open.length === compounds.length
                   ? 'All of them'
-                  : `of ${String(compounds.length)}. The rest are held here, and open one reviewed record at a time`
+                  : `of ${String(compounds.length)}. ${
+                      compounds.length - open.length === 1
+                        ? 'One record is held'
+                        : `${String(compounds.length - open.length)} records are held`
+                    }, and this page says what holds it`
               }
             />
           </dl>
@@ -130,8 +134,9 @@ export default async function CompoundIndexRoute() {
                       {facts.join(' · ')}
                     </p>
                     {compound.exposed ? null : (
-                      <p className="mt-2.5 text-xs leading-relaxed text-[var(--sx-faint)]">
-                        Held in the index. The record is published once it has been reviewed.
+                      <p className="mt-2.5 max-w-[72ch] text-xs leading-relaxed text-[var(--sx-faint)]">
+                        {heldReason(compound.slug) ??
+                          'Held in the index. The record is published once it has been reviewed.'}
                       </p>
                     )}
                   </>
