@@ -95,6 +95,16 @@ export function isPublicSurfacePath(pathname: string): boolean {
   if (path === '/research/quality') return true;
   if (/^\/research\/quality\/[a-z0-9-]+$/.test(path)) return true;
   /*
+   * What the index says about itself: how a statement gets published, what it
+   * will and will not say, and where it has been wrong. No record, no
+   * compound, no amount. These were readable only in the research
+   * application, which meant the public surface asserted a great deal about
+   * evidence and nothing about the standards behind it.
+   */
+  if (path === '/research/methodology') return true;
+  if (path === '/research/editorial-policy') return true;
+  if (path === '/research/corrections') return true;
+  /*
    * The compound index. It lists every published record, exposed or not, with
    * counts that are true either way, and links only the exposed ones; the
    * profile route's own gate decides which slug resolves.

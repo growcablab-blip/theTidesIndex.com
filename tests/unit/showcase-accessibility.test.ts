@@ -8,11 +8,12 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { SHOWCASE_NAV } from '@/components/showcase/showcase-chrome';
+import { ABOUT_LINKS, SHOWCASE_NAV } from '@/components/showcase/showcase-chrome';
 import { isPublicSurfacePath } from '@/domain/publishing/surface';
 
 const css = readFileSync('src/app/(showcase)/showcase.css', 'utf8');
 const chip = readFileSync('src/components/showcase/research/filter-chip.tsx', 'utf8');
+const chrome = readFileSync('src/components/showcase/showcase-chrome.tsx', 'utf8');
 
 describe('the public surface', () => {
   /*
@@ -58,8 +59,38 @@ describe('the public surface', () => {
 
   it('offers the whole product in the navigation, not one page of it', () => {
     const labels = SHOWCASE_NAV.map((i) => i.label);
-    for (const expected of ['Compounds', 'Protocols', 'Foundations', 'Sources', 'Search']) {
+    for (const expected of [
+      'Compounds',
+      'Protocols',
+      'Quality',
+      'Foundations',
+      'Sources',
+      'Search',
+    ]) {
       expect(labels, expected).toContain(expected);
     }
+  });
+
+  /*
+   * The three pages that describe the index itself. They are in the footer
+   * rather than the navigation, which is the right place for something a
+   * reader looks for once, and also the place nobody checks — so the list is
+   * asserted here, and asserted to be served, since a footer link to the
+   * refusal page is worse than no footer link.
+   */
+  it('offers what the index says about itself', () => {
+    const labels = ABOUT_LINKS.map(([, label]) => label);
+    expect(labels).toEqual(['Methodology', 'Editorial policy', 'Corrections']);
+    for (const [href, label] of ABOUT_LINKS) {
+      expect(isPublicSurfacePath(href), `${label} → ${href}`).toBe(true);
+    }
+  });
+
+  /*
+   * And the footer actually renders them. The list being right and unused is
+   * exactly the failure the list was introduced to prevent.
+   */
+  it('renders the about links in the footer', () => {
+    expect(chrome).toMatch(/ABOUT_LINKS\.map/);
   });
 });

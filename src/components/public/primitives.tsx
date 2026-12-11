@@ -204,17 +204,12 @@ export function NotRecorded({ what }: { what?: string }) {
   );
 }
 
-export function formatDate(value: string | null): string {
-  if (!value) return 'Not recorded';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Not recorded';
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
-}
+/*
+ * Moved to `@/domain/presentation/dates`, where both surfaces can read it, and
+ * re-exported because twenty-four files import it from here and none of them
+ * is wrong to.
+ */
+export { formatDate } from '@/domain/presentation/dates';
 
 /**
  * A summary from the record, as paragraphs.

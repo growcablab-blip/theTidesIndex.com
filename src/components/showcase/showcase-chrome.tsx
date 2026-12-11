@@ -19,6 +19,17 @@ import Link from 'next/link';
  * the whole navigation properly; these two are here because the work of phases
  * 12 and 13 is otherwise unreachable.
  */
+/*
+ * What the index says about itself. Kept beside the navigation it is not part
+ * of, so that a page added to one and forgotten in the other is visible in a
+ * single file rather than in two.
+ */
+export const ABOUT_LINKS = [
+  ['/research/methodology', 'Methodology'],
+  ['/research/editorial-policy', 'Editorial policy'],
+  ['/research/corrections', 'Corrections'],
+] as const;
+
 export const SHOWCASE_NAV = [
   { href: '/compounds', label: 'Compounds' },
   { href: '/research/protocols', label: 'Protocols' },
@@ -149,6 +160,29 @@ export function ShowcaseFooter() {
         </div>
 
         <div className="sx-divider mt-16" />
+
+        {/*
+         * The three pages that describe the index itself. In the footer rather
+         * than the navigation because a reader looks for them once, when
+         * deciding whether to trust any of this, and because a ten-item top
+         * nav is how a nav stops being read. They were reachable only in the
+         * research application until now, so the public surface asserted a
+         * great deal about evidence and nothing about the standards behind it.
+         */}
+        <nav aria-label="About this index" className="mt-8">
+          <ul className="flex flex-wrap gap-x-7 gap-y-3">
+            {ABOUT_LINKS.map(([href, label]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="sx-mono text-[0.68rem] tracking-[0.14em] text-[var(--sx-faint)] uppercase transition-colors hover:text-[var(--sx-cyan-soft)]"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-[78ch] text-xs leading-relaxed text-[var(--sx-faint)]">

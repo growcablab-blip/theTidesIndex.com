@@ -94,6 +94,29 @@
   text-wrap: pretty;
 }
 
+/*
+ * A link inside running prose.
+ *
+ * Every link on the site until now sat in a list, a card or the chrome, where
+ * its surroundings make it obviously a link. The pages that describe the index
+ * itself are the first with links inside sentences, and in a paragraph of
+ * --sx-soft text a colour change alone is weak: it has to survive a reader who
+ * cannot distinguish the two colours. So the underline is always drawn, offset
+ * clear of the descenders, and hover changes its weight as well as the colour.
+ */
+.sx-link {
+  color: var(--sx-cyan-soft);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.sx-link:hover {
+  color: #eaffff;
+  text-decoration-thickness: 2px;
+}
+
 /* Luminous text: a gradient clipped to the glyphs. */
 .sx-glow-text {
   background: linear-gradient(100deg, #eaffff 0%, var(--sx-cyan) 38%, var(--sx-blue) 70%, var(--sx-violet) 100%);

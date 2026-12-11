@@ -78,6 +78,9 @@ const PUBLIC_STATIC_PATHS: readonly string[] = [
   '/research/pulse',
   '/research/search',
   '/research/quality',
+  '/research/methodology',
+  '/research/editorial-policy',
+  '/research/corrections',
 ];
 
 async function publicSurfacePaths(): Promise<readonly string[]> {

@@ -921,6 +921,56 @@ says so.
 
 ---
 
+### Phase 22c — what the index says about itself (11 December 2026)
+
+Three pages existed only in the research application: how a statement gets
+published, what this index will and will not say, and where it has been wrong.
+The public surface therefore asserted a great deal about evidence and nothing
+about the standards behind it, which is the one thing a clinician deciding
+whether to trust any of this would look for first.
+
+`/research/methodology`, `/research/editorial-policy` and
+`/research/corrections`, in the footer rather than the navigation: a reader
+looks for them once, and a ten-item top nav is how a nav stops being read.
+`ABOUT_LINKS` sits beside `SHOWCASE_NAV` so a page added to one and forgotten
+in the other is visible in one file, and two cases hold the list against the
+allowlist and against the footer actually rendering it.
+
+**Written for this surface rather than shared with the other one.** The prose in
+the research application is accurate and was not ported as prose: every internal
+link in those three pages pointed at `/corrections`, `/evidence`, `/coverage`
+and `/sources`, all of which answer 404 on the public surface. Four of the five
+have no counterpart here at all. So the divergence between the two copies is
+mostly the links, which is precisely what a shared content module would have had
+to carry per-surface, and the research copies are scheduled for retirement. Two
+copies, recorded here, resolving when the old surface goes.
+
+**What could not be ported, and is not claimed.** The methodology page links to
+an evidence browser and the policy page to a coverage page; neither exists on
+this surface. Rather than link to them, the vocabulary they would have explained
+is stated inline — a statement's lane is named in the sentence that mentions it.
+Nothing on these three pages asserts a count: they describe the index, and the
+figures belong on the pages that read them.
+
+`formatDate` moved from the research application's presentation primitives to
+`src/domain/presentation/dates.ts`. The corrections record is the first page on
+this surface to print a date, and reaching across to a component module of the
+other surface for a pure string function is the kind of dependency that makes a
+surface hard to retire. Twenty-four files import it from the old path, so that
+path re-exports it.
+
+`.sx-link` was added for the same reason: these are the first pages here with
+links inside sentences, and in a paragraph of soft grey a colour change alone is
+not enough, so the underline is always drawn.
+
+**Checked by crawling.** From the home page, with `TIDES_SURFACE=public` and the
+library published locally, 320 distinct internal paths were reached and every
+one answered 200. Nothing the sitemap advertises is unreachable by navigation,
+and the nine paths reached that the sitemap does not list are the guide artwork
+and the two icons.
+
+---
+
 ### Phase 22b — the quality area reaches the public surface (11 December 2026)
 
 Phase 11 built twenty-one quality topics and brought sixteen of them to the
@@ -1025,9 +1075,6 @@ seam is written down rather than discovered.
 
 | Research path | What it is | Public counterpart |
 |---|---|---|
-| `/methodology` | How the index decides what counts as evidence | none |
-| `/editorial-policy` | What it will and will not publish | none |
-| `/corrections` | What has been corrected, and when | none |
 | `/coverage` | What the index holds and does not | partly, in each area's own readouts |
 | `/evidence` | Every statement, browsable by evidence class | partly, through search and the compound records |
 | `/reference` | Practitioner quick reference across compounds | the per-compound quick reference, from phase 7 |
@@ -1036,9 +1083,11 @@ seam is written down rather than discovered.
 | `/learn/figures`, `/learn/publications` | Figures and publications indexes | none |
 | `/quality/sequence-to-vial`, `/quality/certificate-of-analysis` | Two long-form readings of the quality register | the register and its topics |
 
-The first three are the ones a reader judging whether to trust the index would
-look for, and they are the next thing worth building on this surface. The rest
-are second readings of records that are already reachable.
+Methodology, the editorial policy and the corrections record were on this list
+and were the three a reader judging whether to trust the index would look for.
+They were built on the public surface on 11 December and are in the footer. What
+is left is second readings of records that are already reachable, plus
+`/coverage` and the two indexes under `/learn`.
 
 ---
 
@@ -1099,3 +1148,5 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-11 | Phase 22b: the quality area built on the public surface, 21 topics | Reading map moved to the domain; the 11 topics the map does not reach now listed |
 | 2026-12-11 | Migration 0035: the register states a recorded absence | The 5 topics holding no statement say what is missing and what would close it, without being published |
 | 2026-12-11 | `/sitemap.xml` was refused by the public allowlist; a test asserted the refusal | Fixed; all 308 public URLs fetched and answering 200 |
+| 2026-12-11 | Phase 22c: methodology, editorial policy and corrections built on the public surface | In the footer, links rewritten for this surface; `formatDate` moved to the domain |
+| 2026-12-11 | Crawled the public surface from the home page | 320 internal paths reached, every one 200; nothing advertised is unreachable |
