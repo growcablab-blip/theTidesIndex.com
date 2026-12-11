@@ -1299,6 +1299,21 @@ export interface QualityRegisterEntry {
   readonly gapCount: number;
   readonly relationshipCount: number;
   /**
+   * Why this topic holds no statement, where it holds none.
+   *
+   * Both halves together or neither, which a database constraint sees to, so a
+   * reader never gets "nothing is recorded" without "and this would close it".
+   * Null on a topic that has statements.
+   *
+   * It reaches the register rather than the topic view because a topic in this
+   * state cannot be published — the gate wants what it proves and what it does
+   * not, and a topic with no source has neither — so the published view can
+   * never carry it. Migration 0035.
+   */
+  readonly notYetRecorded:
+    | { readonly statement: string; readonly whatWouldResolveIt: string }
+    | null;
+  /**
    * The open verification issue blocking this topic, where one exists.
    *
    * "Nobody has written this yet" and "the source this needs cannot currently be
@@ -1308,12 +1323,29 @@ export interface QualityRegisterEntry {
   readonly openIssueKey: string | null;
 }
 
+/**
+ * The two halves of a recorded absence, or null.
+ *
+ * The constraint behind migration 0033 keeps them together in the database, so
+ * one without the other means something has gone wrong upstream rather than
+ * that half the sentence should be shown. Both or neither here too.
+ */
+function absence(
+  statement: unknown,
+  resolution: unknown,
+): { readonly statement: string; readonly whatWouldResolveIt: string } | null {
+  const left = str(statement);
+  const right = str(resolution);
+  if (left === null || right === null) return null;
+  return { statement: left, whatWouldResolveIt: right };
+}
+
 export const listQualityRegister = cache(async (): Promise<QualityRegisterEntry[]> =>
   asPublic(async (tx) => {
     const result = await tx.execute(sql`
       select id, quality_key, name, slug, family, review_state, is_published,
              needs_update, claim_count, gap_count, relationship_count,
-             open_issue_key
+             open_issue_key, not_yet_recorded_statement, not_yet_recorded_resolution
       from public_v_quality_register
       order by sort_order, name
     `);
@@ -1330,6 +1362,7 @@ export const listQualityRegister = cache(async (): Promise<QualityRegisterEntry[
       gapCount: Number(r.gap_count),
       relationshipCount: Number(r.relationship_count),
       openIssueKey: str(r.open_issue_key),
+      notYetRecorded: absence(r.not_yet_recorded_statement, r.not_yet_recorded_resolution),
     }));
   }),
 );

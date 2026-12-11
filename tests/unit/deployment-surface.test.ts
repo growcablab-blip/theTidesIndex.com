@@ -97,6 +97,20 @@ describe('isPublicSurfacePath', () => {
     }
   });
 
+  /*
+   * `/sitemap.xml` was in the list below, asserted as refused, and that is how
+   * the omission survived phases 23 and 24. The sitemap route was rewritten to
+   * describe whichever surface is deployed, a suite was written over every
+   * path it emits, and the file itself was being rewritten to the not-found
+   * page on the public domain — while `robots.txt` advertises it as soon as
+   * indexing is enabled. A test can hold a defect in place as firmly as it
+   * holds a decision, and the only difference is whether anyone asks what the
+   * assertion is for.
+   */
+  it('serves its own sitemap', () => {
+    expect(isPublicSurfacePath('/sitemap.xml')).toBe(true);
+  });
+
   it('refuses every research, search and admin route', () => {
     for (const path of [
       '/reference',
@@ -115,7 +129,6 @@ describe('isPublicSurfacePath', () => {
       '/admin',
       '/admin/sign-in',
       '/dev/review-packet/x',
-      '/sitemap.xml',
       '/guides',
       '/guides/a/b',
       '/guides/../admin',

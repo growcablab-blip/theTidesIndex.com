@@ -13,7 +13,7 @@ import {
   isReadable,
   stateLabel,
   type QualityDimension,
-} from './quality-dimensions';
+} from '@/domain/quality/dimensions';
 
 export const dynamic = 'force-dynamic';
 

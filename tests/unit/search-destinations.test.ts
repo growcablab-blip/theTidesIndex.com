@@ -32,7 +32,12 @@ describe('a search result on the public surface', () => {
   it('keeps an unexposed compound, unlinked, and says the index holds it', () => {
     const d = destinationFor({ entityType: 'peptide', slug: 'tb-500', peptideSlug: null }, exposed);
     expect(d.href).toBeNull();
-    expect(d.withheld).toMatch(/held in the index/i);
+    // About this index rather than about the compound, which is the rule the
+    // suite exists to hold. The exact sentence changed when the exposure list
+    // widened; what it has to keep doing is name the index as what is holding
+    // the record, and point at where the reason is written down.
+    expect(d.withheld).toMatch(/held/i);
+    expect(d.withheld).toMatch(/compound index/i);
     // Never a statement about the compound: "not published" is about this
     // index, "does not exist" would be about the world.
     expect(d.withheld).not.toMatch(/does not exist|no record|unknown compound/i);
@@ -76,7 +81,10 @@ describe('a search result on the public surface', () => {
   });
 
   it('opens nothing for a kind this surface does not serve', () => {
-    for (const entityType of ['quality_topic', 'publication']) {
+    // `quality_topic` was here until the quality area was built. The surface
+    // serves it now, so what is left in this case is the kind that is in the
+    // search enum and has no page anywhere on this surface.
+    for (const entityType of ['publication']) {
       const d = destinationFor({ entityType, slug: 'sterility', peptideSlug: null }, exposed);
       expect(d.href, entityType).toBeNull();
       expect(d.withheld, entityType).toBeTruthy();
@@ -85,12 +93,20 @@ describe('a search result on the public surface', () => {
 
   /*
    * And the page never asks for those kinds, so that message is a fallback
-   * rather than something a reader meets. A quality topic is a finished record
-   * on the other surface; a search result that cannot open it would be the
-   * clearest possible signal that there are two Tides experiences.
+   * rather than something a reader meets. This is the case that said a quality
+   * topic was "a finished record on the other surface" and that a result which
+   * could not open it would be the clearest possible signal that there are two
+   * Tides experiences. That was right, and the answer was to build the area
+   * rather than to keep asking for less.
    */
   it('searches only the kinds it can serve', () => {
-    expect([...PUBLIC_ENTITY_TYPES]).toEqual(['peptide', 'claim', 'protocol', 'source']);
+    expect([...PUBLIC_ENTITY_TYPES]).toEqual([
+      'peptide',
+      'claim',
+      'protocol',
+      'quality_topic',
+      'source',
+    ]);
     for (const entityType of PUBLIC_ENTITY_TYPES) {
       const d = destinationFor(
         { entityType, slug: 'bpc-157', peptideSlug: 'bpc-157' },

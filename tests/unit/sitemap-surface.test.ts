@@ -14,6 +14,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { isPublicSurfacePath } from '@/domain/publishing/surface';
+import { seedData } from '@db/seed/seed-data';
 import { EXPOSED_COMPOUNDS } from '@/server/public/guide-research';
 import { PROTOCOL_GUIDES } from '@/domain/showcase/protocol-guides';
 
@@ -89,5 +90,27 @@ describe('the sitemap', () => {
     for (const guide of PROTOCOL_GUIDES) {
       expect(isPublicSurfacePath(`/guides/${guide.slug}`), guide.slug).toBe(true);
     }
+    for (const topic of seedData.qualityTopics) {
+      expect(isPublicSurfacePath(`/research/quality/${topic.slug}`), topic.slug).toBe(true);
+    }
+  });
+
+  /*
+   * The quality area reached the public surface after the sitemap did, and the
+   * sitemap's two path lists are maintained by hand. A page that is served and
+   * absent from the sitemap is not broken, which is exactly why it goes
+   * unnoticed, so the static list is asserted to carry it.
+   */
+  it('advertises the quality area on the public surface', () => {
+    expect(listedPaths('PUBLIC_STATIC_PATHS')).toContain('/research/quality');
+  });
+
+  /*
+   * Topic paths are derived, and the derivation has a filter of its own: a
+   * topic holding no statement has no page to open, so it must not be
+   * advertised even though the allowlist serves the path shape.
+   */
+  it('advertises only the topics a reader can open', () => {
+    expect(source).toMatch(/quality\.filter\(\(t\) => isReadable\(t\)\)/);
   });
 });

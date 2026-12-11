@@ -21,8 +21,25 @@ export function currentSurface(env: Record<string, string | undefined> = process
   return env.TIDES_SURFACE?.trim().toLowerCase() === 'public' ? 'public' : 'research';
 }
 
-/** Exact paths the public surface serves, beyond the guide and compound pages. */
-const PUBLIC_EXACT = new Set(['/', '/robots.txt', '/icon.png', '/apple-icon.png']);
+/**
+ * Exact paths the public surface serves, beyond the guide and compound pages.
+ *
+ * `/sitemap.xml` is here because it was not, and the omission was invisible:
+ * the route exists, it builds, it was rewritten in phase 23 to describe
+ * whichever surface is deployed, and a unit suite checks every path it would
+ * emit. None of that could catch the file itself being refused by this
+ * allowlist and rewritten to the not-found page, which is what a crawler
+ * fetching it on the public domain got. `robots.txt` advertises it once
+ * indexing is enabled, so the public site would have pointed every crawler at
+ * a 404.
+ */
+const PUBLIC_EXACT = new Set([
+  '/',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/icon.png',
+  '/apple-icon.png',
+]);
 
 /**
  * Whether the public surface serves this path.
@@ -68,6 +85,15 @@ export function isPublicSurfacePath(pathname: string): boolean {
    * exposure list applies: a topic is public exactly when it is published.
    */
   if (path === '/research/learn') return true;
+  /*
+   * Quality and testing. What an analytical test establishes about a peptide
+   * preparation: no compound, no amount, nobody's regimen, so the editorial
+   * exposure list has nothing to say about it either. A topic is public
+   * exactly when it is published, and the five that hold no statement are
+   * reachable on purpose, because each records what is missing.
+   */
+  if (path === '/research/quality') return true;
+  if (/^\/research\/quality\/[a-z0-9-]+$/.test(path)) return true;
   /*
    * The compound index. It lists every published record, exposed or not, with
    * counts that are true either way, and links only the exposed ones; the

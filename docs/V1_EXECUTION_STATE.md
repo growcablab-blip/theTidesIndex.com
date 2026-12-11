@@ -18,7 +18,7 @@ section; do not rewrite history, append to it.
 | Public release branch | `public-holding-experience` (deploys thetidesindex.com) |
 | Research release branch | `phase-a-foundation` (deploys the Railway research service) |
 | Archive tag | `archive/phase-a-foundation-2026-09-29` at `23c1f19` |
-| Phases done | 0 to 24, except the deployment halves of 22 and 23 |
+| Phases done | 0 to 24, except the deployment half of 23 |
 | Phase in progress | Phase 25 — production release |
 | Next exact action | Ian's: the release itself. Production secrets, `db:publish-library` against the production database, and the decision on the research service. Nothing further can be built for it here |
 
@@ -921,6 +921,63 @@ says so.
 
 ---
 
+### Phase 22b — the quality area reaches the public surface (11 December 2026)
+
+Phase 11 built twenty-one quality topics and brought sixteen of them to the
+point of carrying source-linked statements. Every one of them was reachable in
+the research application and nowhere else. So the public face of an index whose
+argument is "what a test establishes, and what it does not" could say what a
+compound is reported to do and nothing at all about whether the vial contains
+it. That is the largest single thing the two experiences did not share, and the
+content for it was already written and published.
+
+**What was built.** `/research/quality` and `/research/quality/[slug]` in the
+showcase chrome, a Quality entry in the navigation, the area in the sitemap and
+in search, and the reading map moved out of the research route folder into
+`src/domain/quality/dimensions.ts` so both surfaces read one copy. The two
+functions that report a topic's state were typed against the register row the
+research application reads; narrowing them to the four fields they look at is
+what let the module stop importing the server layer at all.
+
+**Three things the page got wrong first, each found by looking at it.**
+
+The reading map is twelve dimensions over ten topics and the register holds
+twenty-one. The first version showed the map and nothing else, so eleven topics
+were absent from a page whose own readout counted them — including every one of
+the five that hold no statement, since none of those is a mapped dimension. A
+closing section now lists the rest of the register in its own order.
+
+A topic that records its own absence had no page to open. Migration 0033 gave a
+topic two sentences — what is missing, and what would close it — and put them on
+`public_v_quality_topics`, which serves published topics only. A topic in that
+state cannot be published: the gate wants what it proves and what it does not,
+and a topic with no source has neither. So the feature built to say "this index
+holds nothing on this" was readable to nobody, and the first version of the row
+told a reader the topic recorded it, which would have sent them to a 404.
+Migration 0035 carries the two columns on `public_v_quality_register` instead,
+which already serves every non-demonstration topic whether published or not.
+The sentences are now stated on the row. The publication gate was not touched;
+lowering it to surface a sentence would have traded what the gate protects for
+the thing it is in the way of.
+
+**And `/sitemap.xml` was refused on the public surface.** The route exists,
+builds, was rewritten in phase 23 to describe whichever surface is deployed, and
+has a unit suite over every path it emits. None of that reaches the question of
+whether the file itself is on the allowlist, and it was not: a crawler fetching
+it on the public domain got the not-found page, while `robots.txt` advertises it
+as soon as indexing is enabled. `tests/unit/deployment-surface.test.ts` had
+`/sitemap.xml` in its list of refused paths, asserted, which is how the omission
+survived two phases of sitemap work. A test holds a defect exactly as firmly as
+it holds a decision.
+
+**Checked by fetching, not by reasoning.** With `TIDES_SURFACE=public` and the
+full library published locally, all 308 URLs the public sitemap advertises were
+fetched: every one answered 200. The old paths (`/quality`, `/peptides`,
+`/search`) answer 404 on that surface, `/compounds/kpv` answers 404, and
+`/research/quality/ph` answers 404 while its absence is stated on the index.
+
+---
+
 ## 6 · BASELINE TEST RESULTS
 
 | Run | Date | Result |
@@ -952,10 +1009,36 @@ of the build:
   4 subscription required, 4 unavailable.
 - 19 quality topics recognised, 4 written.
 - 1 combination definition for 7 published guides.
-- `EXPOSED_COMPOUNDS` contains one slug: `bpc-157`.
+- `EXPOSED_COMPOUNDS` contained one slug, `bpc-157`, until phase 22; **31 of 32 now**, with KPV held on B-1.
 - Every compound named on a ready guide card now either links to a record or is
   recorded as deliberately unlinked with the reason, in
   `docs/V1_CONTENT_COVERAGE.md`.
+
+### What the research application still holds that the public surface does not
+
+The two experiences share one codebase and one database, and every compound
+record, protocol, source, foundation topic, combination and quality topic now
+has a route on both. These are the pages that exist only in the research
+application. None of them is a record: each is either a page about the index
+itself or a second way of reading records that are already public. Listed so the
+seam is written down rather than discovered.
+
+| Research path | What it is | Public counterpart |
+|---|---|---|
+| `/methodology` | How the index decides what counts as evidence | none |
+| `/editorial-policy` | What it will and will not publish | none |
+| `/corrections` | What has been corrected, and when | none |
+| `/coverage` | What the index holds and does not | partly, in each area's own readouts |
+| `/evidence` | Every statement, browsable by evidence class | partly, through search and the compound records |
+| `/reference` | Practitioner quick reference across compounds | the per-compound quick reference, from phase 7 |
+| `/routes` | Routes of administration compared | the routes section on each compound record |
+| `/research` | An overview of the research engine | the home page |
+| `/learn/figures`, `/learn/publications` | Figures and publications indexes | none |
+| `/quality/sequence-to-vial`, `/quality/certificate-of-analysis` | Two long-form readings of the quality register | the register and its topics |
+
+The first three are the ones a reader judging whether to trust the index would
+look for, and they are the next thing worth building on this surface. The rest
+are second readings of records that are already reachable.
 
 ---
 
@@ -1013,3 +1096,6 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-07 | Phase 0 preflight | Superset confirmed; trunk consolidated to `main`; debris removed |
 | 2026-12-10 | Full suite run in five shards after the single-process run exhausted memory | 94 files, 1,189 tests, all passed; the fault is Windows WASM teardown, not the tests |
 | 2026-12-10 | Phase 22: exposure widened to 31 of 32 records on the owner's instruction | KPV held on B-1, with its own stated reason; three snapshot cases rewritten as properties |
+| 2026-12-11 | Phase 22b: the quality area built on the public surface, 21 topics | Reading map moved to the domain; the 11 topics the map does not reach now listed |
+| 2026-12-11 | Migration 0035: the register states a recorded absence | The 5 topics holding no statement say what is missing and what would close it, without being published |
+| 2026-12-11 | `/sitemap.xml` was refused by the public allowlist; a test asserted the refusal | Fixed; all 308 public URLs fetched and answering 200 |

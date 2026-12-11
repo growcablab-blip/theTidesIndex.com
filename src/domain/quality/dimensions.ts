@@ -1,8 +1,49 @@
-import type { QualityMarkKind } from '@/components/public/quality-marks';
-import type { QualityRegisterEntry } from '@/server/public/queries';
-
 /**
  * The twelve dimensions of "what quality means", as a reading map.
+ *
+ * This sat beside the research application's own quality route, which was fine
+ * while that route was the only one reading it. Two surfaces read it now, and a
+ * module in one route folder imported by another is the kind of dependency that
+ * makes a route hard to retire. So it lives here, in the domain, and knows
+ * about neither surface.
+ *
+ * `QualityMarkKind` moved with it. The dimension keys and the icon names are
+ * one vocabulary, and it was declared in the icon component, which meant this
+ * map depended on a component in order to name its own rows.
+ */
+
+/** The twelve dimensions, which are also the names of their icons. */
+export type QualityMarkKind =
+  | 'sequence'
+  | 'synthesis'
+  | 'purification'
+  | 'identity'
+  | 'content'
+  | 'sterility'
+  | 'endotoxin'
+  | 'fill-finish'
+  | 'lyophilisation'
+  | 'batch'
+  | 'documentation'
+  | 'custody';
+
+/**
+ * What the two readings below need of a topic, and no more.
+ *
+ * They were typed against the register row the research application reads.
+ * Narrowing them to the four fields they actually look at is what lets this
+ * module stop importing the server layer: the register row still satisfies it,
+ * structurally, so nothing at either call site changes.
+ */
+export interface QualityTopicState {
+  readonly isPublished: boolean;
+  readonly reviewState: string;
+  readonly claimCount: number;
+  readonly openIssueKey: string | null;
+}
+
+/**
+ * The reading map itself.
  *
  * Structure only, like a pathway: which topic a reader should open for each
  * dimension, and where it sits in the sequence-to-vial story. The line beside
@@ -154,12 +195,12 @@ export const QUALITY_MOVEMENTS: readonly DimensionMovement[] = [
 ];
 
 /** A topic is readable once it has evidence behind it or has been published. */
-export function isReadable(entry: QualityRegisterEntry | undefined): boolean {
+export function isReadable(entry: QualityTopicState | undefined): boolean {
   return entry !== undefined && (entry.isPublished || entry.claimCount > 0);
 }
 
 /** The real state, in words, never dressed up as completeness. */
-export function stateLabel(entry: QualityRegisterEntry): { label: string; tone: 'ready' | 'open' } {
+export function stateLabel(entry: QualityTopicState): { label: string; tone: 'ready' | 'open' } {
   if (entry.isPublished) return { label: 'Published', tone: 'ready' };
   if (entry.reviewState === 'ready_for_scientific_review') {
     return { label: 'Written — awaiting scientific review', tone: 'ready' };

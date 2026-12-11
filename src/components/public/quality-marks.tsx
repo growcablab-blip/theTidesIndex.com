@@ -6,19 +6,15 @@
  * system (1.6 stroke, currentColor, sea-glass fills) and carrying no values.
  */
 
-export type QualityMarkKind =
-  | 'sequence'
-  | 'synthesis'
-  | 'purification'
-  | 'identity'
-  | 'content'
-  | 'sterility'
-  | 'endotoxin'
-  | 'fill-finish'
-  | 'lyophilisation'
-  | 'batch'
-  | 'documentation'
-  | 'custody';
+/*
+ * The kinds are the quality dimensions, declared with the reading map that
+ * names them rather than here. This component draws twelve icons; it is not
+ * where the index decides what the twelve dimensions are. Re-exported because
+ * callers that want an icon's name should not have to know that.
+ */
+import type { QualityMarkKind } from '@/domain/quality/dimensions';
+
+export type { QualityMarkKind };
 
 export function QualityMark({
   kind,

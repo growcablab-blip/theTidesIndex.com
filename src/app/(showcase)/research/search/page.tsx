@@ -26,11 +26,14 @@ import {
  *
  * Two decisions shape the page.
  *
- * It searches only the kinds of record this surface can serve — compounds,
- * the statements and reported protocols read on a compound's record, and the
- * source register. Quality topics and the learning area are indexed and are
- * not on this surface yet, so asking for them would produce results that open
- * nothing, which is how a reader finds out there are two Tides experiences.
+ * It searches only the kinds of record this surface can serve — compounds, the
+ * statements and reported protocols read on a compound's record, the quality
+ * topics, and the source register. Quality topics were indexed and unreachable
+ * here until the area was built, so asking for them would have produced results
+ * that open nothing, which is how a reader finds out there are two Tides
+ * experiences. The learning area is still in that position: indexed, with no
+ * document of its own in the search index, so it is found through its topics'
+ * own page rather than here.
  *
  * And a result whose compound is not published yet still appears, unlinked,
  * saying that the record is held and not published. The alternative is to drop
@@ -53,6 +56,7 @@ const KIND_FILTERS: readonly { readonly key: SearchEntityType; readonly label: s
   { key: 'peptide', label: 'Compounds' },
   { key: 'claim', label: 'Statements' },
   { key: 'protocol', label: 'Reported protocols' },
+  { key: 'quality_topic', label: 'Quality topics' },
   { key: 'source', label: 'Sources' },
 ];
 
@@ -168,9 +172,9 @@ export default async function SearchRoute({
             Every result is a <span className="sx-glow-text">record.</span>
           </h1>
           <p className="sx-lede mt-7 max-w-[58ch]">
-            Compounds, the statements and reported protocols read on their records, and the source
-            register. Nothing here is generated: a result exists because a record exists, and it
-            opens onto that record.
+            Compounds, the statements and reported protocols read on their records, the quality
+            topics, and the source register. Nothing here is generated: a result exists because a
+            record exists, and it opens onto that record.
           </p>
 
           {/* A plain GET form: a search that needs JavaScript to run is a

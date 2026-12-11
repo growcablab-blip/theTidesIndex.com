@@ -10,6 +10,7 @@ import { listPublishedStacks } from '@/server/public/stacks';
 import { EXPOSED_COMPOUNDS } from '@/server/public/guide-research';
 import { PROTOCOL_GUIDES, isGuideReady } from '@/domain/showcase/protocol-guides';
 import { currentSurface, isPublicSurfacePath } from '@/domain/publishing/surface';
+import { isReadable } from '@/domain/quality/dimensions';
 
 /**
  * The sitemap, built from the database rather than from a hand-kept list, and
@@ -76,13 +77,15 @@ const PUBLIC_STATIC_PATHS: readonly string[] = [
   '/research/sources',
   '/research/pulse',
   '/research/search',
+  '/research/quality',
 ];
 
 async function publicSurfacePaths(): Promise<readonly string[]> {
-  const [foundations, sources, stacks] = await Promise.all([
+  const [foundations, sources, stacks, quality] = await Promise.all([
     listLearningTopics(),
     listSources(),
     listPublishedStacks(),
+    listQualityRegister(),
   ]);
 
   return [
@@ -96,6 +99,12 @@ async function publicSurfacePaths(): Promise<readonly string[]> {
       .map((s) => `/combinations/${s.slug}`),
     ...foundations.map((t) => `/research/learn/${t.slug}`),
     ...sources.map((s) => `/research/sources/${s.sourceKey}`),
+    /*
+     * The same test the quality index applies before it draws a link. A topic
+     * holding no statement is reachable and worth reading — it records what is
+     * missing — but it is not a page to send a crawler to.
+     */
+    ...quality.filter((t) => isReadable(t)).map((t) => `/research/quality/${t.slug}`),
   ];
 }
 

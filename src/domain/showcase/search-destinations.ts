@@ -18,8 +18,28 @@
  * tested without a database and the page cannot drift from the route's gate.
  */
 
-/** The entity types the public surface can serve at all. */
-export const PUBLIC_ENTITY_TYPES = ['peptide', 'claim', 'protocol', 'source'] as const;
+/**
+ * The entity types the public surface can serve at all.
+ *
+ * `quality_topic` was left out while the quality area existed only in the
+ * research application: asking for a kind of record the surface had no page for
+ * would have produced exactly the dead end this module exists to prevent. The
+ * area is public now, so it is in.
+ *
+ * `claim` and `protocol` are in the search enum and are never indexed as
+ * documents of their own — a compound's statements and regimens are folded into
+ * its own document's text, which is how searching for a regimen finds the
+ * compound that reports it. They stay listed because asking for them is
+ * harmless and removing them would read as a decision that they can never be
+ * served.
+ */
+export const PUBLIC_ENTITY_TYPES = [
+  'peptide',
+  'claim',
+  'protocol',
+  'quality_topic',
+  'source',
+] as const;
 
 export interface Destination {
   /** Where it opens, or null when the public surface holds no page for it. */
@@ -56,13 +76,29 @@ export function destinationFor(
       // exactly when the database says it is.
       return { href: `/research/sources/${result.slug}`, withheld: null };
 
+    case 'quality_topic':
+      /*
+       * No exposure list stands in front of these either. A quality topic
+       * carries no compound, no amount and nobody's regimen: it is what an
+       * analytical test can establish, and it is public exactly when the
+       * database says it is.
+       */
+      return { href: `/research/quality/${result.slug}`, withheld: null };
+
     case 'peptide':
       return exposed.has(result.slug)
         ? { href: `/compounds/${result.slug}`, withheld: null }
         : {
             href: null,
+            /*
+             * This said the index "is opened one reviewed record at a time",
+             * which described the surface while one compound was served and
+             * stopped being true at thirty-one. A held record now has a reason
+             * of its own, printed on the compound index, so the reader is sent
+             * to it rather than told a general policy.
+             */
             withheld:
-              'This compound’s record is held in the index and is not published yet. The index is opened one reviewed record at a time.',
+              'This compound’s record is held rather than served here. The compound index says what is holding it.',
           };
 
     case 'claim':
@@ -100,6 +136,8 @@ export function describeKind(entityType: string): string {
       return 'Statement';
     case 'protocol':
       return 'Reported protocol';
+    case 'quality_topic':
+      return 'Quality topic';
     case 'source':
       return 'Source';
     default:
