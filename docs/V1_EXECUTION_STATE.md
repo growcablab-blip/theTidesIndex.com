@@ -1150,3 +1150,82 @@ Append one line per meaningful action. Newest at the bottom.
 | 2026-12-11 | `/sitemap.xml` was refused by the public allowlist; a test asserted the refusal | Fixed; all 308 public URLs fetched and answering 200 |
 | 2026-12-11 | Phase 22c: methodology, editorial policy and corrections built on the public surface | In the footer, links rewritten for this surface; `formatDate` moved to the domain |
 | 2026-12-11 | Crawled the public surface from the home page | 320 internal paths reached, every one 200; nothing advertised is unreachable |
+| 2026-12-12 | Fourteen `V1:` commits pushed to `origin/main` | `66796bb..65bb1f7`; the public exposure list now ships with the code |
+| 2026-12-12 | Left a local public-surface service running for the owner to inspect | A corrupt `.next` cache had every route answering 500; cleared, 311 sitemap URLs serving again |
+
+---
+
+## 11 · LEFT RUNNING FOR THE OWNER
+
+Two local services were left up on the build machine on 12 December so the owner
+can read the public surface as a visitor sees it, without running anything.
+They are development servers on loopback addresses. They hold no production
+data, nothing reaches them from outside this machine, and either can be closed
+at any time with no consequence.
+
+| What | Address | Started by |
+|---|---|---|
+| Database, PGlite in process | `postgres://postgres:postgres@127.0.0.1:5433/postgres` | `npm run db:dev` |
+| The public service | `http://localhost:3000` | `TIDES_SURFACE=public npm run dev` |
+
+`TIDES_SURFACE=public` is the point. It is the surface a visitor would get, so
+the three gates are all live: the path allowlist refuses the research
+application, `EXPOSED_COMPOUNDS` decides which records exist, and the database
+publish gates decide what is in them. The research application is not reachable
+from this service, by design. To read it instead, stop this server and start one
+without the variable.
+
+### What is worth looking at
+
+| Path | What it should show |
+|---|---|
+| `/compounds` | 31 of 32 profiles open, and a stated reason for the one that is not |
+| `/compounds/kpv` | 404. Held under B-1. The reason prints on the index row above |
+| `/compounds/tirzepatide` | A complete record: protocols by source, evidence, routes, quality, combinations |
+| `/research/quality` | 21 topics, 16 carrying statements, and 5 that say what is missing |
+| `/research/quality/ph` | 404 by design. That topic has no source, so it cannot be published. Its absence is stated on the index, not behind a link |
+| `/research/protocols` | Every source-reported protocol, filterable, never averaged |
+| `/research/search` | One field over compounds, statements, protocols, quality topics and sources |
+| `/research/methodology` | How a statement reaches a page, and the four things kept apart |
+| `/guides/recovery-protocol` | A guide card with the research records behind it |
+| `/sitemap.xml` | 311 URLs. Every one answers 200 |
+| `/quality`, `/peptides`, `/search` | 404. Old paths, refused on this surface |
+
+### Five things to decide
+
+Nothing below is a defect. Each is a judgement that belongs to the owner, and
+each is visible to a reader right now. The first four are the open blockers in
+section 9 that a visitor can see for themselves; the fifth is a source finding
+recorded in the reconciliation report.
+
+1. **B-7** Six editorial syntheses are unpublished. They are the only statements
+   on the site written in this index's own voice. Everything a visitor currently
+   reads is attributed to a source.
+2. **B-2** No record carries a human scientific review. Every reading says
+   "Human review: not yet", which is honest and is also what a clinician will
+   look for first.
+3. **B-1** KPV. The Recovery card prints 500 mcg subcutaneously once daily; the
+   one source held says 500 mcg orally, twice daily. The amount agrees, the
+   route and frequency do not. Either a second source settles it or the card is
+   corrected; until then the record stays shut.
+4. **B-6** `patient_visibility` is false on every protocol, so the simple
+   reading shows no regimen at all. It states the count and the boundary
+   instead of showing an empty section, which is honest but is not what the
+   simple reading was for.
+5. The Campbell cheat sheet's NAD+ row is internally inconsistent by about
+   1.7 times. The sheet is a held source, not a published statement, so nothing
+   on the site repeats the error, but the row cannot be read into a claim as it
+   stands.
+
+One more is not a decision but is waiting: TRIUMPH-4 posted registry results on
+9 December. They are held and have not been read into any claim.
+
+### If the service is not answering
+
+Every route returning 500, including the paths that should 404, means the build
+cache is corrupt rather than the code being wrong. The signature is
+`Can't resolve '@vercel/turbopack-next/internal/font/google/font'`, which looks
+like a failed font download and is not one. Stop the server, delete `.next`,
+start it again. This happened once on 12 December after a long test run held the
+machine at its memory limit, and clearing the cache was the whole fix.
+
